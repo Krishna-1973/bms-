@@ -1,0 +1,59 @@
+{% from "_macros.html" import brand_head, brand_foot %}
+{% from "_facts.html" import facts_block %}
+{% from "_gap.html" import report_header, scorecards, layer_block, finding_register, strategy_logic, g36_clauses, write_conflicts, domain_delivery, strategy_readiness, subsystem_coverage, sensor_register, ai_safety, closed_loop, write_point_table, method_block, final_notes %}
+{% set R = v.R %}{% set T = dict(gap_blocks) %}
+{% set AI = (v.x.gap_rows or [])|selectattr('source', 'equalto', 'ai')|list %}
+<article class="report brand gapr" id="rep2" data-template="{{ template_version }}">
+{{ brand_head(v, title) }}
+{{ report_header(v, template_version) }}
+<p class="gintro">Each layer traces from what the optimisation design requires, through what the BMS exposes, to what the manual says is running and what the {{ 'bills show' if R.billSrc == 'bills' else 'energy figures show' }}. Savings are attached to strategies (System layer) and tariff items only; point gaps show the value they unlock, which overlaps and is not additive.</p>
+{{ scorecards(v) }}
+
+{% call layer_block(v, 'D', T['D']) %}
+<h4>Strategy logic completeness</h4>
+<p class="meta">✓ role present · ✗ required but missing · · not required. Docs = guard-rails, fallback, KPI and commissioning test. Manual = what the building manual says is running.</p>
+{{ strategy_logic(v, req_ctrl) }}
+{% if v.g3 and R.g36 %}{{ g36_clauses(v) }}{% endif %}
+<h4>Write conflicts &amp; arbitration</h4>
+{{ write_conflicts(v) }}
+{% endcall %}
+
+{% call layer_block(v, 'S', T['S']) %}
+<h4>Domain delivery</h4>
+{{ domain_delivery(v) }}
+<h4>Strategy readiness</h4>
+{{ strategy_readiness(v) }}
+{% endcall %}
+
+{% call layer_block(v, 'B', T['B']) %}
+<h4>Coverage by subsystem</h4>
+{{ subsystem_coverage(v) }}
+{% endcall %}
+
+{% call layer_block(v, 'N', T['N']) %}
+<h4>All missing sensors</h4>
+<p class="meta">{{ R.senMapped }} of {{ R.rPtsN }} read points mapped, {{ R.senVer }} verified, {{ R.missSen|length }} missing.</p>
+{{ sensor_register(v) }}
+{% endcall %}
+
+{% call layer_block(v, 'C', T['C']) %}
+<h4>{{ 'G36 safety & alarm points' if v.g3 else 'AI safety layer' }}</h4>
+{{ ai_safety(v) }}
+<h4>Closed-loop check (control strategies)</h4>
+{{ closed_loop(v) }}
+<h4>Write points</h4>
+{{ write_point_table(v) }}
+{% endcall %}
+
+{% if AI %}
+<section class="dimsec gblk" id="g-findings"><div class="dimsec-h"><h3>{{ T['findings'] }}</h3><span class="meta">{{ AI|length }} validated finding{{ '' if AI|length == 1 else 's' }} drafted from cited document excerpts; none raises an evidence status</span></div>
+{{ finding_register(v, AI) }}
+</section>
+{% endif %}
+
+{{ facts_block(v) }}
+{{ method_block(v) }}
+{{ final_notes(v) }}
+
+{{ brand_foot(v, title) }}
+</article>

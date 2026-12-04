@@ -1,0 +1,5 @@
+/* WeasyPrint fallback only: Chromium draws the footer from its own template. */
+@page{@bottom-left{content:"Confidential";font-family:Inter,Helvetica,Arial,sans-serif;font-size:8pt;color:#787878}
+  @bottom-right{content:"Page " counter(page) " of " counter(pages);font-family:Inter,Helvetica,Arial,sans-serif;font-size:8pt;color:#787878}}
+@page wide{@bottom-left{content:"Confidential";font-family:Inter,Helvetica,Arial,sans-serif;font-size:8pt;color:#787878}
+  @bottom-right{content:"Page " counter(page) " of " counter(pages);font-family:Inter,Helvetica,Arial,sans-serif;font-size:8pt;color:#787878}}

@@ -1,0 +1,205 @@
+{% from "_macros.html" import brand_head, brand_foot %}
+{% from "_sections.html" import narrative %}
+{% from "_facts.html" import facts_block %}
+{% set R = v.R %}{% set no_cap = v.no_cap %}{% set np = v.np %}{% set rec = v.rec() %}{% set why = v.why() %}{% set qa = v.qa() %}
+{% set Q = v.quantified %}{% set Pr = v.priced %}{% set rows = v.x.gap_rows or [] %}{% set Bd = v.x.building or {} %}
+{% set head %}<thead><tr><th>Indicator</th><th class="num">Measured</th><th class="num">Target</th><th>Status</th></tr></thead>{% endset %}
+<article class="report brand xr xexec" id="rep1">
+
+{# ------------------------------------------------------------------ page 1: decision summary #}
+<section class="xpage first" aria-label="Summary">
+{{ brand_head(v, title) }}
+<dl class="xinfo">
+  <div><dt>Framework</dt><dd>{{ v.x.framework_label or v.B.long }}</dd></div>
+  <div><dt>Location</dt><dd>{{ Bd.address or 'Not stated' }}</dd></div>
+  <div><dt>Assessment date</dt><dd>{{ v.date_long }}</dd></div>
+  <div><dt>Report version</dt><dd>{% if v.x.version %}v{{ v.x.version }}{% else %}Preview (not stored){% endif %}</dd></div>
+  <div><dt>Building</dt><dd>{{ R.S.name }}</dd></div>
+  <div><dt>Project</dt><dd>{{ v.x.project_name or '—' }}</dd></div>
+  <div class="wide"><dt>Analysis ID</dt><dd class="mono">{{ v.x.run_id or '—' }}</dd></div>
+</dl>
+
+<div class="rep-head">
+  <div><div class="eyebrow">{{ v.B.short }} point analysis · HVAC &amp; BMS value discovery</div><h2>{{ R.S.name }}</h2>
+    <div class="meta">{% if R.S.area and R.S.area > 0 %}{{ v.fmt(R.S.area) }} m² · {% endif %}{% if R.S.hoursSet %}{{ v.fmt(R.S.hours) }} occupied h/week · {% endif %}based on {{ v.src_txt() }} and {{ R.reqN }} required BMS points ({{ v.B.short }})</div></div>
+  <div class="xrec"><span class="chip {{ rec.c }}">{{ rec.t }}</span><span class="meta">{{ rec.d }}</span></div>
+</div>
+
+<div class="xbl"><span class="eyebrow">Bottom line</span>
+<p>{% if Q %}{{ v.bottom_line() }}{% else %}Savings, spend and carbon are <b>NOT QUANTIFIED</b>: {{ v.x.quant.reason }} The points, strategies and gaps are still assessed below.{% endif %}</p></div>
+{{ narrative(v, 'executive_summary') }}
+
+<div class="xkpis">
+{% for k in v.kpi_cards() %}
+  <div class="xk"{% if k.tip %} title="{{ k.tip }}"{% endif %}><span class="eyebrow">{{ k.lab }}</span><span class="v{{ ' nq' if k.nq }}"{% if k.col %} style="color:{{ k.col }}"{% endif %}>{{ k.v }}</span>{% if k.s %}<span class="s">{{ k.s }}</span>{% endif %}<span class="xk-b">{{ k.basis }}</span></div>
+{% endfor %}
+</div>
+
+{% set N = R.NAB %}
+{% if N %}
+<div class="xnab"><div class="xnab-h"><h3 style="margin:0">Indicative NABERS Energy rating — before &amp; after</h3><span class="meta"><span class="chip warn">Indicative, not an official NABERS rating</span>{% if N.area > 0 %} {{ N.type }} · 5★ reference {{ v.fmt(N.ref) }} kWhe/m²·yr{% endif %}</span></div>
+{% if not (N.area > 0) %}
+  <p class="meta" style="margin:0">Not estimated: the floor area is not stated. Enter it in Site settings to see the rating.</p>
+{% else %}{% set up = N.a - N.b %}
+  <div class="xnab-g">
+    <div class="xnab-c"><div class="lab">Before · today</div><div class="num">{{ star_txt(N.b) }}</div>{{ star_row(N.b) }}<div class="meta">{{ v.fmt(N.beforeI) }} kWhe/m²·yr · EUI {{ v.fmt(R.EUI) if isfin(R.EUI) else '—' }} vs benchmark {{ v.fmt(R.S.bench) }}</div></div>
+    <div class="xnab-arrow"><b>→</b>{% if up > 0 %}+{{ v.fmt(up, 1) }}★{% else %}no change{% endif %}</div>
+    <div class="xnab-c" style="border-color:var(--good)"><div class="lab">After · identified measures</div><div class="num" style="color:var(--good)">{% if Q %}{{ star_txt(N.a) }}{% else %}—{% endif %}</div>{% if Q %}{{ star_row(N.a) }}<div class="meta">{{ v.fmt(N.afterI) }} kWhe/m²·yr (−{{ v.pct(1 - N.afterI / N.beforeI if N.beforeI else 0) }}) · projected EUI {{ v.fmt(F.projEUI) if isfin(F.projEUI) else '—' }}</div>{% else %}<div class="meta">{{ NOT_QUANTIFIED }}</div>{% endif %}</div>
+  </div>
+  <p class="meta" style="margin:6px 0 0">Intensity against the 5-star reference, rounded down to the nearest half star; not normalised for climate, hours or occupancy. An official rating needs an accredited NABERS assessor.</p>
+{% endif %}
+</div>
+{% endif %}
+
+<div class="xeff"><div class="xeff-h"><h3>Effectiveness by layer</h3><span class="meta">Score out of 100 · ≥75 effective · 55–74 partial · &lt;55 ineffective · overall <b style="color:{{ sev_color(R.overall) }}">{{ js(R.overall) }}</b></span></div>
+  <div class="xeff-g">
+{% for l in v.layers %}{% set s = R.scores[l.k] %}
+    <div class="xe"><div class="xe-t"><span class="xe-n">{{ l.name }}</span><span class="chip {{ sev_chip(s) }}">{{ 'Effective' if s >= 75 else 'Partial' if s >= 55 else 'Ineffective' }}</span></div><div class="xe-v" style="color:{{ sev_color(s) }}">{{ js(s) }}<small>/100</small></div><div class="bar" role="img" aria-label="{{ l.name }} effectiveness {{ js(s) }} of 100"><b style="width:{{ js(s) }}%;background:{{ sev_color(s) }}"></b></div><div class="xe-w">{{ why[l.k] }}</div></div>
+{% endfor %}
+  </div>
+</div>
+</section>
+
+{# ------------------------------------------------------------------ page 2: performance, forecast and roadmap #}
+<section class="xpage" aria-label="Performance and roadmap">
+<div class="xp-h"><h3>Performance, forecast and roadmap</h3><span class="meta">{{ R.S.name }} · {{ v.B.short }}</span></div>
+{% if Q and Pr %}
+<div class="xnp"><div class="xeff-h"><h3>{{ 'Forecasted net savings' if no_cap else 'Forecasted net profit' }}</h3><span class="meta">{{ js(A.yrs) }}-year forecast · savings escalate {{ v.fmt(A.esc * 100) }}%/yr · year 1 at 60% during rollout</span></div>
+  <div class="xnp-g">
+    <div>{{ v.profit_chart() }}<div class="legend"><span><i style="background:var(--blue)"></i>Annual net cash</span>{% if not no_cap %}<span><i style="background:var(--crit)"></i>Investment</span>{% endif %}<span><i style="background:var(--accent)"></i>Cumulative net {{ 'saving' if no_cap else 'profit' }}</span></div></div>
+    <div><table class="xnp-t"><tbody>
+      <tr><td>Gross energy savings</td><td class="num">{{ v.short(v.gross_sav) }}</td></tr>
+      {% if v.fee_tot > 0 %}<tr><td>Less platform fees</td><td class="num">−{{ v.short(v.fee_tot) }}</td></tr>{% endif %}
+      {% if not no_cap %}<tr><td>Less investment</td><td class="num">−{{ v.short(F.capex) }}</td></tr>{% endif %}
+      <tr class="tot"><td>{{ 'Net saving' if no_cap else 'Net profit' }}, {{ js(A.yrs) }} years</td><td class="num" style="color:{{ 'var(--good)' if np >= 0 else 'var(--crit)' }}">{{ v.short(np) }}</td></tr>
+      <tr><td>Net, year 1</td><td class="num">{{ v.short(F.cf[1] if F.cf|length > 1 else 0) }}</td></tr>
+      <tr><td>Net, steady year</td><td class="num">{{ v.short(F.cf[2] if F.cf|length > 2 else F.net) }}</td></tr>
+      {% if not no_cap %}<tr><td>Return on investment</td><td class="num">{{ v.fmt(np / F.capex * 100) }}%</td></tr>{% endif %}
+    </tbody></table></div>
+  </div>
+</div>
+{% elif Q %}<p><span class="nq">TARIFF NEEDED</span> — the forecast needs the electricity tariff: {{ v.x.quant.tariff_reason }}</p>{% else %}<p><span class="nq">NOT QUANTIFIED</span> — the forecast needs an energy baseline: {{ v.x.quant.reason }}</p>{% endif %}
+
+<div class="xcols">
+  <div><h4>Energy &amp; tariff</h4>
+  {% if Q %}<div class="tblwrap"><table class="xq">{{ head }}<tbody>
+{% for lab, meas, tgt, c in v.energy_rows() %}<tr><td>{{ lab }}</td><td class="num">{{ meas }}</td><td class="num meta">{{ tgt }}</td><td>{{ c }}</td></tr>
+{% endfor %}
+  </tbody></table></div>{% else %}<p><span class="nq">NOT QUANTIFIED</span> — {{ v.x.quant.reason }}</p>{% endif %}</div>
+  <div><h4>BMS &amp; optimisation · {{ v.B.short }}</h4><div class="tblwrap"><table class="xq">{{ head }}<tbody>
+{% for lab, meas, tgt, c in v.bms_rows() %}<tr><td>{{ lab }}</td><td class="num">{{ meas }}</td><td class="num meta">{{ tgt }}</td><td>{{ c }}</td></tr>
+{% endfor %}
+  </tbody></table></div></div>
+</div>
+
+<div class="xeff-h" style="margin-top:12px"><h4 style="margin:0">Qualitative analysis</h4><span class="meta">Operating maturity {{ chip(qa.mat[0], qa.mat[1]) }} · from the building manual, bills and {{ v.B.short }} evidence</span></div>
+<p class="xqs">{{ qa.summary }}</p>
+<div class="tblwrap"><table class="xq xql"><thead><tr><th>Area</th><th>Rating</th><th>Finding</th><th>Evidence</th></tr></thead><tbody>
+{% for q in qa.Q %}<tr><td><b>{{ q.th }}</b></td><td>{{ chip(q.lv[0], q.lv[1]) }}</td><td>{{ q.f }}</td><td class="meta">{{ q.e }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+
+<h4>Building performance summary</h4>
+<ul class="xl">
+{% for li in v.stands_q() %}  <li>{{ li }}</li>
+{% endfor %}
+</ul>
+
+<h4>Implementation roadmap</h4>
+<div class="tblwrap"><table class="xroad"><thead><tr><th>Phase</th><th>Activities</th><th class="num">Saves / yr</th>{% if not no_cap %}<th class="num">Invest</th><th class="num">Payback</th>{% endif %}<th>Owner</th><th>Timing*</th><th>Dependencies</th></tr></thead>
+<tbody>
+{% for P in v.roadmap_rows() %}<tr><td><b>{{ P.label }}</b></td><td>{{ P.acts[:8]|join(' · ') }}{% if P.acts|length > 8 %} <span class="meta">+{{ P.acts|length - 8 }} more</span>{% endif %}</td><td class="num">{% if P.sav > 0 %}{{ v.qmoney(P.sav) }}{% elif not Pr and (P.get('kwh') or 0) > 0 %}{{ v.fmt(P.kwh) }} kWh{% else %}<span class="meta">{{ P.note or 'enabler' }}</span>{% endif %}</td>{% if not no_cap %}<td class="num">{{ v.cap(P.capex) if P.capex > 0 else '—' }}</td><td class="num">{{ (v.fmt(P.pay, 1) ~ ' yrs' if isfin(P.pay) else '—') if (Q and Pr) else (NOT_QUANTIFIED if not Q else 'TARIFF NEEDED') }}</td>{% endif %}<td class="meta">{{ P.owner }}</td><td class="meta">{{ P.when }}</td><td class="meta">{{ P.deps|join('; ') }}</td></tr>
+{% endfor %}
+<tr class="tot"><td>Total</td><td></td><td class="num">{% if not Pr and Q and (R.totK or 0) > 0 %}{{ v.fmt(R.totK) }} kWh{% else %}{{ v.qmoney(F.sav) }}{% endif %}</td>{% if not no_cap %}<td class="num">{{ v.cap(F.capex) }}</td><td class="num">{{ v.pay_txt if Q else NOT_QUANTIFIED }}</td>{% endif %}<td></td><td></td><td></td></tr></tbody></table></div>
+<p class="meta" style="margin-top:4px">* Timing is an indicative planning assumption to be agreed with the operator; owners follow the discipline of each strategy. Strategies marked "value not quantified" have no saving in this run (for example no gas baseline) and stay in the plan.</p>
+{% if F.opex > 0 %}<p class="meta" style="margin-top:4px">Plus a platform fee of {{ v.cap(F.opex) }} a year, included in {{ 'the net saving' if no_cap else 'payback' }} and NPV.</p>{% endif %}
+
+<div class="xcols">
+{% set top = v.top_actions() %}
+  <div><h4>Top 5 actions</h4><ol class="xact">
+{% for g in top[:5] %}<li><span>{{ g.title }}</span><span class="num">{% if Pr %}{{ v.qmoney(g.cost) }}/yr{% else %}{{ v.fmt(g.kwh) }} kWh/yr{% endif %}</span></li>
+{% else %}<li class="meta">No quantified actions yet.</li>
+{% endfor %}
+  </ol></div>
+  <div><h4>Risks and dependencies</h4><ul class="xl">
+{% for r in v.risks() %}<li>{{ r }}</li>
+{% endfor %}
+  </ul></div>
+</div>
+</section>
+
+{# ------------------------------------------------------------------ page 3: site facts, constraints and measurement #}
+{% if v.site_rows() or v.constraint_rows() or v.needed_rows() %}
+<section class="xpage" aria-label="Site facts and constraints">
+{{ facts_block(v, True) }}
+<p class="meta">Guard-rails and fallback for every strategy are in the Detailed gap analysis.</p>
+</section>
+{% endif %}
+
+{# ------------------------------------------------------------------ page 4: decisions, approvals and assumptions #}
+<section class="xpage soft" aria-label="Decisions and assumptions">
+<div class="xp-h"><h3>Decisions, approvals and assumptions</h3><span class="meta">{{ R.S.name }} · {{ v.B.short }}</span></div>
+<div class="xcols">
+  <div class="xdec"><h4>Decisions requested</h4>
+  <ol>
+    <li>{{ v.decision() }}</li>
+    <li>Engage an HVAC controls specialist to confirm setpoints, arbitration and OEM limits.</li>
+    <li>Set the measurement baseline now so savings can be verified to ASHRAE Guideline 14.</li>
+  </ol></div>
+  <div class="xdec"><h4>Recommended actions</h4>
+  {% set pri = rows|selectattr('severity', 'in', ['Critical', 'High'])|list %}
+  <ol class="xrecs">
+{% for g in (pri or rows)[:5] %}<li><b>{{ g.title }}</b> {{ v.cat_chip(g.severity) }}{% if g.action %}<br><span class="meta">{{ g.action }}</span>{% endif %}</li>
+{% else %}<li class="meta">No gap needs action.</li>
+{% endfor %}
+  </ol></div>
+</div>
+
+<h4>Safety requirements</h4>
+{% set sr = v.safety_rows() %}
+{% if sr %}
+<p class="meta">{{ 'G36 protective and alarm inputs' if v.g3 else 'Points the supervisory layer needs before it may write' }}: {{ sr|length }} missing. They are Phase 0 and come before every other phase.</p>
+<div class="tblwrap"><table><thead><tr><th>Point</th><th>Description</th><th>Status</th></tr></thead><tbody>
+{% for x in sr[:12] %}<tr><td class="mono">{{ x.tag }}</td><td>{{ x.desc or '—' }}</td><td>{{ v.status_chip('MISSING') }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% if sr|length > 12 %}<p class="meta">+{{ sr|length - 12 }} more in the Detailed gap analysis.</p>{% endif %}
+{% else %}<p class="meta">All {{ R.safeOk|length }} {{ 'G36 safety and alarm' if v.g3 else 'AI safety' }} points are mapped; each still needs a site check before supervisory writes.</p>{% endif %}
+
+<div class="xcols">
+  <div><h4>Required engineering approvals</h4>
+  <div class="tblwrap"><table><thead><tr><th>Discipline</th><th>Approval</th></tr></thead><tbody>
+{% for d, a in v.approvals() %}<tr><td><b>{{ d }}</b></td><td>{{ a }}</td></tr>
+{% endfor %}</tbody></table></div>
+  <p class="meta">Measurement and verification: savings are indicative until measured to ASHRAE Guideline 14 against a baseline set before the first change.</p></div>
+  <div><h4>Financial assumptions</h4>
+  <div class="tblwrap"><table><thead><tr><th>Assumption</th><th>Value</th><th>Source</th></tr></thead><tbody>
+{% for a, val, src in v.fin_assumptions() %}<tr><td>{{ a }}</td><td>{{ val }}</td><td class="meta">{{ src }}</td></tr>
+{% endfor %}</tbody></table></div></div>
+</div>
+
+<div class="xcols">
+<div><h4>Limitations</h4>
+<p class="note">{{ v.note() }}</p>
+<ul class="xl xsm">
+  <li>Energy basis: {{ v.x.quant.label if v.x.quant else v.src_txt() }}{% if v.x.quant and v.x.quant.reason %} — {{ v.x.quant.reason }}{% endif %}</li>
+  <li>Points marked <b>Mapped, not verified</b> (including auto-mapped point-list matches) are not treated as verified; every verified status needs a site check or a passed test.</li>
+  <li>The assessment does not claim compliance with {{ v.B.long }}; it reports evidence and gaps.</li>
+  {% if v.x.ai_status %}<li>AI assistance: {{ {'done': 'findings drafted from cited excerpts and validated', 'partial': 'some findings drafted, others failed validation', 'unavailable': 'not available for this run', 'failed': 'failed for this run', 'pending': 'not yet run', 'running': 'still running when this report was generated'}.get(v.x.ai_status, v.x.ai_status) }}{% if (v.x.ai_summary or {}).get('model') %} (model: {{ v.x.ai_summary.model }}){% endif %}. AI never sets scores, savings or severity.</li>{% endif %}
+</ul></div>
+
+<div><h4>Key references</h4>
+<ul class="xl xsm">
+{% set docs = v.x.documents or [] %}
+  <li>Documents reviewed: {% if docs %}{% for d in docs[:8] %}{{ d.name }} ({{ d.kind_label }}){% if not loop.last %}; {% endif %}{% endfor %}{% if docs|length > 8 %}; +{{ docs|length - 8 }} more{% endif %}{% else %}none uploaded — the assessment rests on the values entered in the app{% if v.x.is_demo %} and the demonstration dataset{% endif %}{% endif %}.</li>
+  {% if v.evidence_summary() %}<li>Evidence basis: {{ v.evidence_summary() }}</li>{% endif %}
+  <li>Method: {{ v.B.long }}; savings to OEH 2015/0317; measurement and verification to ASHRAE Guideline 14. Sources: {{ v.sources() }}.</li>
+</ul></div>
+</div>
+
+<div class="xlink"><b>Detailed gap analysis</b> — the complete register of {{ rows|length }} gaps with points, cited evidence and verification procedures, rendered from the same analysis run <span class="mono">{{ v.x.run_id or '—' }}</span>.</div>
+
+<div class="xconc"><h4>Conclusion</h4><p>{{ v.conclusion() }}</p></div>
+
+{{ brand_foot(v, title) }}
+</section>
+</article>

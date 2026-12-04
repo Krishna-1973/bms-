@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title>
+{% if not pdf_css %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+{% endif %}
+<style>
+{{ css }}
+{% if pdf_css %}{{ pdf_css }}{% endif %}
+</style>
+</head>
+<body class="doc-{{ kind }}"><div class="dlwrap dl-{{ kind }}">{{ article }}</div></body>
+</html>

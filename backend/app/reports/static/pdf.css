@@ -1,0 +1,67 @@
+﻿/* Print layout for the PDF engines (Chromium primary, WeasyPrint fallback). The running header and footer come from the
+   engine (Chromium templates; WeasyPrint margin boxes in pdf-weasy.css), so the page margins leave room for them. */
+@page{size:A4;margin:17mm 12mm 15mm}
+@page wide{size:A4 landscape;margin:17mm 12mm 15mm}
+.landscape{page:wide}
+.rsec.landscape{display:block}
+.rsec.landscape>*+*{margin-top:8px}
+:root,.report,.report.brand{--f-display:"Nexa","Poppins",Arial,sans-serif;--f-body:"Comma Sans","Inter",Arial,sans-serif;--f-mono:"Inter",Arial,sans-serif}
+html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* Glyphs reached through OpenType substitutions (Inter's contextual hyphen/colon and tabular figures) get no Unicode
+   mapping in Chromium's PDF, so copied or searched text would lose them: default glyphs only. */
+*,*::before,*::after,::marker{font-variant-ligatures:no-contextual!important;font-variant-numeric:normal!important;
+  font-feature-settings:"calt" 0,"tnum" 0!important}
+.dlwrap,.dlwrap.dl-gap{max-width:none;margin:0;padding:0}
+.report,.report.brand{border:0;padding:0;zoom:1;overflow:visible}
+.report.brand,.report.brand.xr{--rp:0px}
+.bh{margin:0 0 18px;padding:18px 22px}
+.tblwrap{overflow:visible;max-height:none}
+th{position:static}
+thead{display:table-header-group}
+tfoot{display:table-footer-group}
+tr,img,svg,.rchart-box,.hstack,.rmap-r,.layer,.dimsec-h,.xk,.xe,.xnab,.xdec,.bf,.gcard,.callout{break-inside:avoid}
+h2,h3,h4,.dimsec-h,.xeff-h,.sec-h{break-after:avoid}
+p,li{orphans:3;widows:3}
+.xpage{break-before:page}
+.xpage:first-child,.xpage.first{break-before:auto}
+.xpage.soft{break-before:auto;margin-top:28px}
+.xp-h{break-after:avoid}
+.pbreak{break-before:page}
+.bar b{top:0;bottom:0;left:0}
+.xstars i.half{color:#E8A317;background:none}
+.grid,.two{display:block}
+.xr .rep-head{flex-wrap:nowrap}
+.xrec{align-items:flex-end;text-align:right}
+.bh-r{align-items:flex-end;text-align:right}
+.xkpis{grid-template-columns:repeat(7,minmax(0,1fr))}
+.xexec .xkpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.xcols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.xinfo{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:10px}
+.xinfo div.wide{grid-column:span 2}
+.xpage+.xpage{margin-top:0;padding-top:0;border-top:0}
+.xexec .demo-banner{margin-bottom:8px;padding:5px 10px}
+.xexec .bh{margin-bottom:10px;padding:14px 20px}
+.xexec .rep-head{margin-bottom:10px;padding-bottom:8px}
+.xexec .xbl{margin-bottom:8px;padding:8px 12px}
+.xexec .ai-none{padding:5px 10px}
+.xexec .xkpis{gap:6px;margin:8px 0}
+.xexec .xk{padding:6px 8px}
+.xexec .xnab{padding:8px 12px;margin-bottom:8px}
+.xexec .xnab-c{padding:6px 10px}
+.xexec .xnab-c .num{font-size:22px}
+.xexec .xeff{padding:8px 10px;margin-bottom:0}
+.xexec .xnp{margin-bottom:8px}
+.xexec h4{margin:10px 0 4px}
+.xexec .xl{gap:3px;font-size:13px}
+.rep-grid{grid-template-columns:1fr 1fr;gap:12px 24px}
+.xnp-g{grid-template-columns:1.6fr 1fr}
+.xeff-g{grid-template-columns:repeat(5,minmax(0,1fr))}
+.xnab-g{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.xnab-arrow b{transform:none}
+.xqa-g{grid-template-columns:1fr 1fr}
+.xbl p{font-size:15px}
+.rep-grid h3,.xeff-h{margin-bottom:4px}
+.xnp,.xeff,.xkpis,.xbl,.xqa{margin-bottom:10px}
+.sboard{grid-template-columns:repeat(5,minmax(0,1fr))}
+.evb-g{grid-template-columns:1fr 1.3fr}
+.demo-wm{position:fixed;top:120mm;left:20mm;transform:rotate(-28deg);font-size:58pt}

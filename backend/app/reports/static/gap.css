@@ -1,0 +1,35 @@
+/* Detailed gap analysis only (.gapr). Served to the app as frontend/css/report-gap.css (keep the two identical).
+   The look is the shared report design (report.css); these rules only fix column widths and wrapping. */
+.gapr table.gt{table-layout:fixed}
+.gapr .gt th{white-space:normal;vertical-align:bottom;line-height:1.25}
+.gapr .gt td{overflow-wrap:break-word;line-height:1.35}
+.gapr .gt td.mono{white-space:normal;font-size:12px}
+.gapr .gt td.c,.gapr .gt th.c{text-align:center}
+.gapr .gt td.num{white-space:normal}
+.gapr .gt tr.gna td{color:var(--muted)}
+.gapr .gt .chip{white-space:nowrap;line-height:1.3}
+.gapr .glogic td,.gapr .glogic th{padding-left:3px;padding-right:3px}
+.gapr .glogic th{letter-spacing:.02em}
+.gapr .ggaps td.num{overflow-wrap:normal}
+.gapr .rep-head{flex-wrap:nowrap;align-items:flex-start}
+.gapr .rep-head>div:first-child{flex:1;min-width:0}
+.gapr .layer .nm small,.gapr .layer .why{font-size:12px}
+.gapr .ggaps td{vertical-align:top}
+.gapr .ggaps td>b{display:block}
+.gapr .grh-v{text-align:right;flex:0 0 auto}
+.gapr .grh-big{font-size:26px;color:var(--accent);line-height:1.1}
+.gapr .grh-big small{font-size:15px}
+.gapr .gintro{margin:4px 0 2px}
+.gapr .gscores .layer .why .chip{margin-right:4px}
+.gapr .gblk h4{margin-top:12px}
+.gapr .gl{margin:0;padding-left:18px;gap:2px;font-size:13px;line-height:1.4}
+.gapr #g-method p,.gapr #g-final p,.gapr .rep-id,.gapr .bf-meta{max-width:none}
+.gapr #g-final p{font-size:13px;line-height:1.45;margin:4px 0}
+.gapr .gai{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:5px;padding:7px 12px;margin:8px 0 2px;font-size:12.5px}
+.gapr .gai.crit{border-left-color:var(--crit);background:var(--crit-soft)}
+.gapr .gai.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.gapr .gai.ok{border-left-color:var(--good);background:var(--good-soft)}
+.gapr .bf{font-size:12px}
+.gapr .rep-id,.gapr .bf-meta dd{font-size:12px}
+.gapr .bf-meta dt{font-size:10.5px}
+@media screen and (max-width:860px){.gapr .rep-head{flex-wrap:wrap}.gapr .grh-v{text-align:left}.gapr table.gt{table-layout:auto}}

@@ -1,0 +1,11 @@
+/* Fonts embedded in the PDF (SIL Open Font License, see fonts/OFL-*.txt). Inter is shipped as static instances of the
+   variable font (Chromium embeds variable fonts as Type 3). Nexa and Comma Sans, the brand fonts, are licensed per
+   seat; they stay first in the font stacks and are used where installed. */
+@font-face{font-family:"Poppins";font-weight:400;font-style:normal;src:url(fonts/Poppins-Regular.ttf) format("truetype")}
+@font-face{font-family:"Poppins";font-weight:500;font-style:normal;src:url(fonts/Poppins-Medium.ttf) format("truetype")}
+@font-face{font-family:"Poppins";font-weight:600;font-style:normal;src:url(fonts/Poppins-SemiBold.ttf) format("truetype")}
+@font-face{font-family:"Poppins";font-weight:700 900;font-style:normal;src:url(fonts/Poppins-Bold.ttf) format("truetype")}
+@font-face{font-family:"Inter";font-weight:100 400;font-style:normal;src:url(fonts/Inter-Regular.ttf) format("truetype")}
+@font-face{font-family:"Inter";font-weight:500;font-style:normal;src:url(fonts/Inter-Medium.ttf) format("truetype")}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;src:url(fonts/Inter-SemiBold.ttf) format("truetype")}
+@font-face{font-family:"Inter";font-weight:700 900;font-style:normal;src:url(fonts/Inter-Bold.ttf) format("truetype")}

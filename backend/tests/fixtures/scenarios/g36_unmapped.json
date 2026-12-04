@@ -1,0 +1,2070 @@
+{
+"basis": "G36",
+"scores": {
+"D": 76,
+"S": 14,
+"B": 0,
+"N": 0,
+"C": 0
+},
+"overall": 18,
+"annual": 1731400,
+"cost": 458640,
+"elecCost": 458640,
+"totK": 205563.12758369552,
+"totC": 54452.739306333664,
+"totG": 0,
+"totW": 0,
+"rate": 0.26489546032112743,
+"LF": "NaN",
+"expLF": 0.75,
+"EUI": 237.82967032967034,
+"swing": 0.3761168899585782,
+"maxKva": 0,
+"avgPF": "NaN",
+"hvacKWh": 1021526,
+"reqN": 18,
+"missN": 18,
+"clauseReady": 0,
+"roleComp": 0.8333333333333333,
+"docComp": 1,
+"align": 0.8571428571428572,
+"senCov": 0,
+"senMapped": 0,
+"senVer": 0,
+"outCov": 0,
+"activeFrac": 0,
+"domScore": {
+"Supervisory control": 0,
+"Plant parameters": 0,
+"Variable speed drives": 0,
+"Operations & management": 0
+},
+"costSrc": {
+"manual": false,
+"bills": true,
+"months": 12,
+"energy": 458640,
+"demand": 0,
+"rate": 0.26489546032112743,
+"kwh": 1731400
+},
+"billSrc": "bills",
+"gaps": [
+{
+"kwh": 67986.86005602969,
+"cost": 18009.410590330055,
+"unlock": 0,
+"layer": "S",
+"strat": 2,
+"title": "#2 Space temperature set-points — blocked",
+"standard": "G36 §5.3 sequence for OEH #2 (Supervisory control); guide max 20% HVAC",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"G36 clause trace",
+"Missing 2 point(s)"
+],
+"action": "Map FCU-09, FCU-11, then enable set-point adaptation.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "High",
+"phase": "1 - Quick wins"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 54452.739306333664,
+"layer": "C",
+"title": "1 G36 safety and alarm points not mapped",
+"standard": "G36 §4 protective inputs (freeze, emergency, fault and alarm points) referenced by §5 sequences",
+"observed": "0 of 1 mapped; missing CHW-04",
+"evidence": [
+"Point_Mapping",
+"Traceability_Matrix"
+],
+"action": "Map these points before AI writes; protective sequences and alarms cannot be verified without them.",
+"priority": "High",
+"unlockList": [
+1,
+2,
+4,
+7,
+8,
+14,
+16,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 31130.55259185624,
+"layer": "B",
+"title": "Zones & terminals: 0% weighted coverage",
+"standard": "G36 §4 hardwired point list: every R point, and each A point where its option applies",
+"observed": "8 of 8 points not mapped; top: FCU-09, FCU-11, FCU-02, FCU-04, FCU-07",
+"evidence": [
+"Points register"
+],
+"action": "Map FCU-09, FCU-11, FCU-02, FCU-04 first (used by most strategies).",
+"priority": "High",
+"unlockList": [
+1,
+2,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 27438.623420838587,
+"layer": "B",
+"title": "Chilled water plant: 0% weighted coverage",
+"standard": "G36 §4 hardwired point list: every R point, and each A point where its option applies",
+"observed": "9 of 9 points not mapped; top: CHW-01, CHW-02, CHW-03, CHW-16, CHW-25",
+"evidence": [
+"Points register"
+],
+"action": "Map CHW-01, CHW-02, CHW-03, CHW-16 first (used by most strategies).",
+"priority": "High",
+"unlockList": [
+4,
+7,
+8,
+14,
+16,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 27438.623420838587,
+"layer": "N",
+"title": "Sensor CHW-02 (CH-STS) not mapped — Chiller status",
+"standard": "Read point for 6 strategies (Feedback); G36 §4 input point",
+"observed": "Chilled water plant · BI · On/Off",
+"evidence": [
+"Points register",
+"Traceability"
+],
+"action": "Map to the BACnet object; install the sensor if absent.",
+"priority": "High",
+"unlockList": [
+4,
+7,
+8,
+14,
+16,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 27438.623420838587,
+"layer": "N",
+"title": "Sensor CHW-26 (CHWP-STS) not mapped — CHWP Status",
+"standard": "Read point for 6 strategies (Feedback); G36 §4 input point",
+"observed": "Chilled water plant · BI · On/Off",
+"evidence": [
+"Points register",
+"Traceability"
+],
+"action": "Map to the BACnet object; install the sensor if absent.",
+"priority": "High",
+"unlockList": [
+4,
+7,
+8,
+14,
+16,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 27438.623420838587,
+"layer": "C",
+"title": "Write point CHW-01 (CH-SS) not mapped — CH on/off",
+"standard": "Output for 5 strategies",
+"observed": "Chilled water plant · BO",
+"evidence": [
+"Points register"
+],
+"action": "Expose CHW-01 as a writable BO with a relinquish default; test at priority 13.",
+"priority": "High",
+"unlockList": [
+4,
+7,
+8,
+14,
+16,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 27438.623420838587,
+"layer": "C",
+"title": "Write point CHW-03 (CH-CHWST-SP) not mapped — CHWST Setpoint Reset",
+"standard": "Output for 5 strategies",
+"observed": "Chilled water plant · AO",
+"evidence": [
+"Points register"
+],
+"action": "Expose CHW-03 as a writable AO with a relinquish default; test at priority 13.",
+"priority": "High",
+"unlockList": [
+4,
+7,
+8,
+14,
+16,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 27438.623420838587,
+"layer": "C",
+"title": "Write point CHW-25 (CHWP-SS) not mapped — CHWP Start",
+"standard": "Output for 5 strategies",
+"observed": "Chilled water plant · BO",
+"evidence": [
+"Points register"
+],
+"action": "Expose CHW-25 as a writable BO with a relinquish default; test at priority 13.",
+"priority": "High",
+"unlockList": [
+4,
+7,
+8,
+14,
+16,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 20009.741552327432,
+"layer": "B",
+"title": "Heat rejection: 0% weighted coverage",
+"standard": "G36 §4 hardwired point list: every R point, and each A point where its option applies",
+"observed": "1 of 1 points not mapped; top: CHW-10",
+"evidence": [
+"Points register"
+],
+"action": "Map CHW-10 first (used by most strategies).",
+"priority": "High",
+"unlockList": [
+4,
+8,
+14,
+16,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 20009.741552327432,
+"layer": "N",
+"title": "Sensor CHW-04 (CH-FLT) not mapped — Chiller Fault Code",
+"standard": "Read point for 5 strategies (Safety); G36 §4 input point",
+"observed": "Chilled water plant · AI · Enum",
+"evidence": [
+"Points register",
+"Traceability"
+],
+"action": "Map to the BACnet object; install the sensor if absent.",
+"priority": "High",
+"unlockList": [
+4,
+8,
+14,
+16,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 20009.741552327432,
+"layer": "C",
+"title": "Write point CHW-10 (CH-CW-ISOV-CMD) not mapped — CH CW isolation valve",
+"standard": "Output for 4 strategies",
+"observed": "Heat rejection · AO or BO",
+"evidence": [
+"Points register"
+],
+"action": "Expose CHW-10 as a writable AO or BO with a relinquish default; test at priority 13.",
+"priority": "High",
+"unlockList": [
+4,
+8,
+14,
+16,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 11230.15388954153,
+"layer": "C",
+"title": "Write point CHW-05 (CH-CHW-ISOV-CMD) not mapped — CH CHW isolation valve",
+"standard": "Output for 2 strategies",
+"observed": "Chilled water plant · AO or BO",
+"evidence": [
+"Points register"
+],
+"action": "Expose CHW-05 as a writable AO or BO with a relinquish default; test at priority 13.",
+"priority": "High",
+"unlockList": [
+4,
+14,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "157 of 157 applicable G36 sequence clauses are not point-ready",
+"standard": "ASHRAE G36-2021 §5: every clause needs its §4 input and output points",
+"observed": "Weakest: 5.2 Generic Ventilation Zones (0/2); 5.3 Generic Thermal Zones (0/10); 5.4 Zone Groups (0/3)",
+"evidence": [
+"G36 Traceability_Matrix",
+"Point_Mapping",
+"Manual (equipment)"
+],
+"action": "Map CHW-01 (CH-SS), CHW-25 (CHWP-SS), CHW-04 (CH-FLT), CHW-03 (CH-CHWST-SP), CHW-16 (CH-CHWST) first — they block the most clauses.",
+"priority": "High"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "Site manual hard-codes 1 values the optimisation design expects to reset",
+"standard": "ASHRAE G36 §5 trim & respond reset sequences",
+"observed": "#1 Optimum start/stop (OSS)",
+"evidence": [
+"Manual",
+"G36 §5 sequences"
+],
+"action": "Update the building user manual and sequence of operation so fixed setpoints are reset by the G36 §5 trim & respond logic within its limits.",
+"priority": "High"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "Zone setpoint 21 °C conflicts with design band",
+"standard": "G36 §5.3 thermal-zone setpoints (typical §3 defaults about 21 °C heating / 24 °C cooling occupied, wide unoccupied setback, ≥ 0.5 °C between heating and cooling)",
+"observed": "Manual: 21 °C fixed",
+"evidence": [
+"Manual",
+"G36 §5.3"
+],
+"action": "Adopt G36 §5.3 occupied heating / cooling setpoints with unoccupied setback and setup; let the zone setpoint be reset by sequence.",
+"priority": "High"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "S",
+"title": "Energy use intensity above benchmark",
+"standard": "Benchmark 131 kWh/m²·yr",
+"observed": "238 kWh/m²·yr (81% above)",
+"evidence": [
+"Bills",
+"Manual (area)"
+],
+"action": "Headline outcome gap; the strategy gaps above close part of it.",
+"priority": "High",
+"note": "headline"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "C",
+"title": "7 control strategies cannot run closed loop",
+"standard": "Each write needs a mapped output and a feedback point to confirm the result",
+"observed": "#1 (feedback), #2 (feedback), #4 (output) (feedback), #7 (output) (feedback), #8 (output) (feedback), #14 (output) (feedback), #16 (output) (feedback)",
+"evidence": [
+"Traceability",
+"Points register"
+],
+"action": "Map the missing output and feedback points; witness-test each write against its commissioning test.",
+"priority": "High"
+},
+{
+"kwh": 33993.430028014845,
+"cost": 9004.705295165028,
+"unlock": 0,
+"layer": "S",
+"strat": 1,
+"title": "#1 Optimum start/stop (OSS) — blocked",
+"standard": "G36 §5.4, §5.15 sequence for OEH #1 (Supervisory control); guide max 10% HVAC",
+"observed": "Manual: “BMS: old BMS monitors the chiller and the ventilation units only; no sub-metering, no weather compensation and no fixed ” · point readiness 0%",
+"evidence": [
+"Manual",
+"G36 clause trace",
+"Missing 1 point(s)"
+],
+"action": "Map FCU-09, then enable schedule optimisation.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "1 - Quick wins"
+},
+{
+"kwh": 28044.57977311225,
+"cost": 7428.881868511149,
+"unlock": 0,
+"layer": "S",
+"strat": 7,
+"title": "#7 Chilled water temperature reset — blocked",
+"standard": "G36 §5.20 sequence for OEH #7 (Plant parameters); guide max 15% chillers",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"G36 clause trace",
+"Missing 7 point(s)"
+],
+"action": "Map CHW-16, CHW-28, CHW-01, CHW-03, CHW-25, CHW-02 +1, then enable temp reset.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "1 - Quick wins"
+},
+{
+"kwh": 28044.57977311225,
+"cost": 7428.881868511149,
+"unlock": 0,
+"layer": "S",
+"strat": 8,
+"title": "#8 Condenser water temperature reset — blocked",
+"standard": "G36 §5.20 sequence for OEH #8 (Plant parameters); guide max 15% chillers",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"G36 clause trace",
+"Missing 8 point(s)"
+],
+"action": "Map CHW-01, CHW-10, CHW-02, CHW-26, CHW-25, CHW-16 +2, then enable temp reset.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "2 - Controls"
+},
+{
+"kwh": 18696.38651540817,
+"cost": 4952.587912340767,
+"unlock": 0,
+"layer": "S",
+"strat": 4,
+"title": "#4 Chiller/compressor staging — blocked",
+"standard": "G36 §5.20 sequence for OEH #4 (Supervisory control); guide max 10% chillers",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"G36 clause trace",
+"Missing 10 point(s)"
+],
+"action": "Map CHW-04, CHW-01, CHW-02, CHW-26, CHW-05, CHW-10 +4, then enable demand matching.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "3 - Mechanical"
+},
+{
+"kwh": 15539.853727092504,
+"cost": 4116.436706361157,
+"unlock": 0,
+"layer": "S",
+"strat": 19,
+"title": "#19 Efficiency maintenance — blocked",
+"standard": "G36 §5.16, §5.18, §5.20, §5.21, §5.22 sequence for OEH #19 (Operations & management); guide max 20% HVAC",
+"observed": "Manual: “Some setpoints are too high and equipment run hours are set to 24 h; some filter faults were found.” · point readiness 0%",
+"evidence": [
+"Manual",
+"G36 clause trace",
+"Missing 14 point(s)"
+],
+"action": "Map CHW-16, CHW-28, CHW-25, CHW-04, CHW-01, CHW-02 +8, then enable predictive alerts.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "4 - Management"
+},
+{
+"kwh": 8158.423206723564,
+"cost": 2161.129270839607,
+"unlock": 0,
+"layer": "S",
+"strat": 14,
+"title": "#14 Secondary CHW pumping (dP reset) — blocked",
+"standard": "G36 §5.20 sequence for OEH #14 (Variable speed drives); guide max 30% pumps",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"G36 clause trace",
+"Missing 10 point(s)"
+],
+"action": "Map CHW-10, CHW-02, CHW-26, CHW-25, CHW-16, CHW-28 +4, then enable dp reset + vsd.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "3 - Mechanical"
+},
+{
+"kwh": 5099.014504202227,
+"cost": 1350.7057942747542,
+"unlock": 0,
+"layer": "S",
+"strat": 16,
+"title": "#16 Variable head pressure - water-cooled — blocked",
+"standard": "G36 §5.20 sequence for OEH #16 (Variable speed drives); guide max 30% CW pumps",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"G36 clause trace",
+"Missing 8 point(s)"
+],
+"action": "Map CHW-01, CHW-10, CHW-02, CHW-26, CHW-25, CHW-16 +2, then enable wb-based reset.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "3 - Mechanical"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 27438.623420838587,
+"layer": "N",
+"title": "Sensor CHW-16 (CH-CHWST) not mapped — CH CHW supply temperature",
+"standard": "Read point for 6 strategies (Input); G36 §4 input point",
+"observed": "Chilled water plant · AI · °F/°C",
+"evidence": [
+"Points register",
+"Traceability"
+],
+"action": "Map to the BACnet object; install the sensor if absent.",
+"priority": "Medium",
+"unlockList": [
+4,
+7,
+8,
+14,
+16,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 27014.115885495085,
+"layer": "N",
+"title": "Sensor FCU-09 (ZN-T) not mapped — Zone temperature",
+"standard": "Read point for 2 strategies (Input); G36 §4 input point",
+"observed": "Zones & terminals · AI · °F/°C",
+"evidence": [
+"Points register",
+"Traceability"
+],
+"action": "Map to the BACnet object; install the sensor if absent.",
+"priority": "Medium",
+"unlockList": [
+1,
+2
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 18659.03575805268,
+"layer": "N",
+"title": "Sensor CHW-28 (CHW-DP) not mapped — CHW Differential Pressure",
+"standard": "Read point for 4 strategies (Input); G36 §4 input point",
+"observed": "Chilled water plant · AI · psi (kPa)",
+"evidence": [
+"Points register",
+"Traceability"
+],
+"action": "Map to the BACnet object; install the sensor if absent.",
+"priority": "Medium",
+"unlockList": [
+4,
+7,
+14,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 18009.410590330055,
+"layer": "N",
+"title": "Sensor FCU-11 (ZN-OCC) not mapped — Occupancy sensor",
+"standard": "Read point for 1 strategy (Input); G36 §4 input point",
+"observed": "Zones & terminals · BI · Occ/Unocc",
+"evidence": [
+"Points register",
+"Traceability"
+],
+"action": "Map to the BACnet object; install the sensor if absent.",
+"priority": "Medium",
+"unlockList": [
+2
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 4116.436706361157,
+"layer": "N",
+"title": "Sensor FCU-04 (FCU-SAT) not mapped — Supply air temperature",
+"standard": "Read point for 1 strategy (Input); G36 §4 input point",
+"observed": "Zones & terminals · AI · °F/°C",
+"evidence": [
+"Points register",
+"Traceability"
+],
+"action": "Map to the BACnet object; install the sensor if absent.",
+"priority": "Medium",
+"unlockList": [
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "#1 Optimum start/stop (OSS): design missing Output, Feedback points",
+"standard": "Each G36-traced strategy needs input, output and feedback points from its §5 clauses",
+"observed": "Traceability links present: Input",
+"evidence": [
+"G36 clause trace"
+],
+"action": "Add output, feedback link(s) to the strategy design.",
+"priority": "Medium"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "#2 Space temperature set-points: design missing Output, Feedback points",
+"standard": "Each G36-traced strategy needs input, output and feedback points from its §5 clauses",
+"observed": "Traceability links present: Input",
+"evidence": [
+"G36 clause trace"
+],
+"action": "Add output, feedback link(s) to the strategy design.",
+"priority": "Medium"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "C",
+"title": "Write point FCU-01 (FCU-SF-SS) not mapped — Fan start/stop",
+"standard": "Output for 0 strategies",
+"observed": "Zones & terminals · BO",
+"evidence": [
+"Points register"
+],
+"action": "Expose FCU-01 as a writable BO with a relinquish default; test at priority 13.",
+"priority": "Medium",
+"unlockList": []
+}
+],
+"corr": [
+{
+"key": "hours",
+"topic": "Operating hours vs consumption",
+"manual": "Occupied hours: 00:00 to 24:00, daily (24/7 hotel operation).",
+"data": "No demand data",
+"points": "ZN-OCC not mapped, ZN-T not mapped",
+"ok": true,
+"verdict": "Consistent with documented hours."
+},
+{
+"key": "comfort",
+"topic": "Comfort setpoint vs seasonal load",
+"manual": "21 °C, deadband ? °C",
+"data": "Summer swing 38%",
+"points": "ZN-T not mapped",
+"ok": false,
+"verdict": "Low fixed setpoint amplifies cooling-season load; apply G36 §5.3 occupied and unoccupied setpoint limits."
+},
+{
+"key": "seq",
+"topic": "Manual sequences vs G36 point readiness",
+"manual": "1 of 7 control strategies documented as fixed / disabled",
+"data": "—",
+"points": "0 of those have ≥ 60% points ready",
+"ok": false,
+"verdict": "No low-hanging control changes.",
+"fixed": [
+1
+],
+"ready": []
+},
+{
+"key": "maint",
+"topic": "Maintenance regime vs condition data (G36 §5 AFDD)",
+"manual": "Calendar-based schedules",
+"data": "—",
+"points": "0 of 1 filter-pressure and fault / alarm points mapped (G36 §4)",
+"ok": false,
+"verdict": "Predictive maintenance cannot run; maintenance stays calendar-driven.",
+"mtN": 1,
+"mtM": 0
+}
+],
+"strat": [
+{
+"n": 1,
+"status": "blocked",
+"rd": 0,
+"kwh": 33993.430028014845,
+"gkwh": 0,
+"wkl": 0,
+"cost": 9004.705295165028,
+"miss": [
+"FCU-09"
+],
+"missingRoles": [
+"Output",
+"Feedback"
+],
+"docMissing": [],
+"mf": {
+"state": "no",
+"quote": "BMS: old BMS monitors the chiller and the ventilation units only; no sub-metering, no weather compensation and no fixed time schedule start."
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": true,
+"roles": [
+"Input"
+]
+},
+{
+"n": 2,
+"status": "blocked",
+"rd": 0,
+"kwh": 67986.86005602969,
+"gkwh": 0,
+"wkl": 0,
+"cost": 18009.410590330055,
+"miss": [
+"FCU-09",
+"FCU-11"
+],
+"missingRoles": [
+"Output",
+"Feedback"
+],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": true,
+"roles": [
+"Input"
+]
+},
+{
+"n": 3,
+"status": "na",
+"rd": 0,
+"kwh": 0,
+"gkwh": 0,
+"wkl": 0,
+"cost": 0,
+"miss": [],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": false,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": true,
+"roles": [
+"Input",
+"Output",
+"Feedback"
+]
+},
+{
+"n": 4,
+"status": "blocked",
+"rd": 0,
+"kwh": 18696.38651540817,
+"gkwh": 0,
+"wkl": 0,
+"cost": 4952.587912340767,
+"miss": [
+"CHW-04",
+"CHW-01",
+"CHW-02",
+"CHW-26",
+"CHW-05",
+"CHW-10",
+"CHW-25",
+"CHW-28",
+"CHW-16",
+"CHW-03"
+],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Safety",
+"Output",
+"Input",
+"Feedback"
+]
+},
+{
+"n": 5,
+"status": "na",
+"rd": 0,
+"kwh": 0,
+"gkwh": 0,
+"wkl": 0,
+"cost": 0,
+"miss": [],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": false,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": true,
+"roles": [
+"Output",
+"Input",
+"Feedback"
+]
+},
+{
+"n": 6,
+"status": "na",
+"rd": 0,
+"kwh": 0,
+"gkwh": 0,
+"wkl": 0,
+"cost": 0,
+"miss": [],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": false,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": true,
+"roles": [
+"Safety",
+"Input",
+"Output",
+"Feedback"
+]
+},
+{
+"n": 7,
+"status": "blocked",
+"rd": 0,
+"kwh": 28044.57977311225,
+"gkwh": 0,
+"wkl": 0,
+"cost": 7428.881868511149,
+"miss": [
+"CHW-16",
+"CHW-28",
+"CHW-01",
+"CHW-03",
+"CHW-25",
+"CHW-02",
+"CHW-26"
+],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Input",
+"Output",
+"Feedback"
+]
+},
+{
+"n": 8,
+"status": "blocked",
+"rd": 0,
+"kwh": 28044.57977311225,
+"gkwh": 0,
+"wkl": 0,
+"cost": 7428.881868511149,
+"miss": [
+"CHW-01",
+"CHW-10",
+"CHW-02",
+"CHW-26",
+"CHW-25",
+"CHW-16",
+"CHW-03",
+"CHW-04"
+],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Output",
+"Input",
+"Safety",
+"Feedback"
+]
+},
+{
+"n": 9,
+"status": "out",
+"rd": 0,
+"kwh": 0,
+"gkwh": 0,
+"wkl": 0,
+"cost": 0,
+"miss": [],
+"missingRoles": [
+"Input",
+"Output",
+"Feedback"
+],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": false,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": true,
+"roles": []
+},
+{
+"n": 10,
+"status": "na",
+"rd": 0,
+"kwh": 0,
+"gkwh": 0,
+"wkl": 0,
+"cost": 0,
+"miss": [],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": false,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": true,
+"roles": [
+"Feedback",
+"Input",
+"Output"
+]
+},
+{
+"n": 11,
+"status": "out",
+"rd": 0,
+"kwh": 0,
+"gkwh": 0,
+"wkl": 0,
+"cost": 0,
+"miss": [],
+"missingRoles": [
+"Input",
+"Output",
+"Feedback"
+],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": false,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": true,
+"roles": []
+},
+{
+"n": 12,
+"status": "na",
+"rd": 0,
+"kwh": 0,
+"gkwh": 0,
+"wkl": 0,
+"cost": 0,
+"miss": [
+"FCU-09",
+"FCU-11",
+"FCU-14"
+],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "no",
+"quote": "Outside air: fixed supply from the VES AHU to common areas only, no CO2 or demand-controlled ventilation."
+},
+"app": false,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": true,
+"roles": [
+"Input",
+"Safety",
+"Output",
+"Feedback"
+]
+},
+{
+"n": 13,
+"status": "out",
+"rd": 0,
+"kwh": 0,
+"gkwh": 0,
+"wkl": 0,
+"cost": 0,
+"miss": [],
+"missingRoles": [
+"Input",
+"Output",
+"Feedback"
+],
+"docMissing": [],
+"mf": {
+"state": "no",
+"quote": "Basement plant rooms and an enclosed car park, ground floor reception, breakfast area and lounge, eight guestroom floors."
+},
+"app": false,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": true,
+"roles": []
+},
+{
+"n": 14,
+"status": "blocked",
+"rd": 0,
+"kwh": 8158.423206723564,
+"gkwh": 0,
+"wkl": 0,
+"cost": 2161.129270839607,
+"miss": [
+"CHW-10",
+"CHW-02",
+"CHW-26",
+"CHW-25",
+"CHW-16",
+"CHW-28",
+"CHW-03",
+"CHW-05",
+"CHW-01",
+"CHW-04"
+],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Input",
+"Output",
+"Feedback",
+"Safety"
+]
+},
+{
+"n": 15,
+"status": "out",
+"rd": 0,
+"kwh": 0,
+"gkwh": 0,
+"wkl": 0,
+"cost": 0,
+"miss": [],
+"missingRoles": [
+"Input",
+"Output",
+"Feedback"
+],
+"docMissing": [],
+"mf": {
+"state": "no",
+"quote": "Cooling: one air-cooled Daikin EWAQ400F chiller (407 kW cooling, 154 kW input), installed 2018, serving all guestrooms and common areas."
+},
+"app": false,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": true,
+"roles": []
+},
+{
+"n": 16,
+"status": "blocked",
+"rd": 0,
+"kwh": 5099.014504202227,
+"gkwh": 0,
+"wkl": 0,
+"cost": 1350.7057942747542,
+"miss": [
+"CHW-01",
+"CHW-10",
+"CHW-02",
+"CHW-26",
+"CHW-25",
+"CHW-16",
+"CHW-03",
+"CHW-04"
+],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Output",
+"Input",
+"Safety",
+"Feedback"
+]
+},
+{
+"n": 17,
+"status": "out",
+"rd": 0,
+"kwh": 0,
+"gkwh": 0,
+"wkl": 0,
+"cost": 0,
+"miss": [],
+"missingRoles": [
+"Input"
+],
+"docMissing": [],
+"mf": {
+"state": "yes",
+"quote": "2023 consumption 1,731,400 kWh, 238 kWh/m² per year, 82% above the Ascott energy target of 131.32 kWh/m²."
+},
+"app": false,
+"mgmt": true,
+"fbMapped": false,
+"outsMapped": true,
+"roles": []
+},
+{
+"n": 18,
+"status": "out",
+"rd": 0,
+"kwh": 0,
+"gkwh": 0,
+"wkl": 0,
+"cost": 0,
+"miss": [],
+"missingRoles": [
+"Input"
+],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": false,
+"mgmt": true,
+"fbMapped": false,
+"outsMapped": true,
+"roles": []
+},
+{
+"n": 19,
+"status": "blocked",
+"rd": 0,
+"kwh": 15539.853727092504,
+"gkwh": 0,
+"wkl": 0,
+"cost": 4116.436706361157,
+"miss": [
+"CHW-16",
+"CHW-28",
+"CHW-25",
+"CHW-04",
+"CHW-01",
+"CHW-02",
+"CHW-26",
+"CHW-03",
+"CHW-05",
+"CHW-10",
+"FCU-02",
+"FCU-07",
+"FCU-08",
+"FCU-04"
+],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "no",
+"quote": "Some setpoints are too high and equipment run hours are set to 24 h; some filter faults were found."
+},
+"app": true,
+"mgmt": true,
+"fbMapped": false,
+"outsMapped": true,
+"roles": [
+"Feedback",
+"Input",
+"Safety"
+]
+},
+{
+"n": 20,
+"status": "out",
+"rd": 0,
+"kwh": 0,
+"gkwh": 0,
+"wkl": 0,
+"cost": 0,
+"miss": [],
+"missingRoles": [
+"Input"
+],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": false,
+"mgmt": true,
+"fbMapped": false,
+"outsMapped": true,
+"roles": []
+}
+],
+"subArr": [
+{
+"name": "Zones & terminals",
+"n": 70,
+"na": 62,
+"map": 0,
+"ver": 0,
+"cov": 0,
+"missing": [
+"FCU-01",
+"FCU-02",
+"FCU-04",
+"FCU-07",
+"FCU-08",
+"FCU-09",
+"FCU-11",
+"FCU-14"
+]
+},
+{
+"name": "Chilled water plant",
+"n": 46,
+"na": 37,
+"map": 0,
+"ver": 0,
+"cov": 0,
+"missing": [
+"CHW-01",
+"CHW-02",
+"CHW-03",
+"CHW-04",
+"CHW-05",
+"CHW-16",
+"CHW-25",
+"CHW-26",
+"CHW-28"
+]
+},
+{
+"name": "Heat rejection",
+"n": 30,
+"na": 29,
+"map": 0,
+"ver": 0,
+"cov": 0,
+"missing": [
+"CHW-10"
+]
+},
+{
+"name": "Air handling",
+"n": 69,
+"na": 69,
+"map": 0,
+"ver": 0,
+"cov": null,
+"missing": []
+},
+{
+"name": "Exhaust",
+"n": 3,
+"na": 3,
+"map": 0,
+"ver": 0,
+"cov": null,
+"missing": []
+},
+{
+"name": "Heating",
+"n": 23,
+"na": 23,
+"map": 0,
+"ver": 0,
+"cov": null,
+"missing": []
+}
+],
+"safeOk": [
+"CHW-04"
+],
+"safeMapped": [],
+"closed": [],
+"ctrl": [
+1,
+2,
+4,
+7,
+8,
+14,
+16
+],
+"missSen": [
+{
+"tag": "CHW-02",
+"u": {
+"list": [
+4,
+7,
+8,
+14,
+16,
+19
+],
+"value": 27438.623420838587
+},
+"roles": [
+"Feedback"
+]
+},
+{
+"tag": "CHW-16",
+"u": {
+"list": [
+4,
+7,
+8,
+14,
+16,
+19
+],
+"value": 27438.623420838587
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "CHW-26",
+"u": {
+"list": [
+4,
+7,
+8,
+14,
+16,
+19
+],
+"value": 27438.623420838587
+},
+"roles": [
+"Feedback"
+]
+},
+{
+"tag": "CHW-04",
+"u": {
+"list": [
+4,
+8,
+14,
+16,
+19
+],
+"value": 20009.741552327432
+},
+"roles": [
+"Safety"
+]
+},
+{
+"tag": "CHW-28",
+"u": {
+"list": [
+4,
+7,
+14,
+19
+],
+"value": 18659.03575805268
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "FCU-09",
+"u": {
+"list": [
+1,
+2
+],
+"value": 27014.115885495085
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "FCU-11",
+"u": {
+"list": [
+2
+],
+"value": 18009.410590330055
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "FCU-04",
+"u": {
+"list": [
+19
+],
+"value": 4116.436706361157
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "FCU-14",
+"u": {
+"list": [],
+"value": 0
+},
+"roles": [
+"Safety"
+]
+}
+],
+"missW": [
+"CHW-01",
+"CHW-03",
+"CHW-25",
+"CHW-10",
+"CHW-05",
+"FCU-01",
+"FCU-02",
+"FCU-07",
+"FCU-08"
+],
+"g36": {
+"secs": [
+{
+"sec": "5.2",
+"name": "Generic Ventilation Zones",
+"tot": 2,
+"ready": 0,
+"part": 0,
+"pass": 0,
+"miss": {
+"FCU-09": 2,
+"FCU-11": 2,
+"FCU-14": 2
+}
+},
+{
+"sec": "5.3",
+"name": "Generic Thermal Zones",
+"tot": 10,
+"ready": 0,
+"part": 0,
+"pass": 0,
+"miss": {
+"FCU-09": 8,
+"FCU-11": 2
+}
+},
+{
+"sec": "5.4",
+"name": "Zone Groups",
+"tot": 3,
+"ready": 0,
+"part": 0,
+"pass": 0,
+"miss": {
+"FCU-09": 3
+}
+},
+{
+"sec": "5.20",
+"name": "Chilled Water Plant",
+"tot": 126,
+"ready": 0,
+"part": 0,
+"pass": 0,
+"miss": {
+"CHW-16": 23,
+"CHW-28": 16,
+"CHW-04": 48,
+"CHW-01": 56,
+"CHW-02": 17,
+"CHW-26": 15,
+"CHW-05": 21,
+"CHW-10": 23,
+"CHW-25": 51,
+"CHW-03": 29
+}
+},
+{
+"sec": "5.22",
+"name": "Fan Coil Unit",
+"tot": 16,
+"ready": 0,
+"part": 0,
+"pass": 0,
+"miss": {
+"FCU-02": 8,
+"FCU-04": 10,
+"FCU-01": 2,
+"FCU-09": 1,
+"FCU-07": 8,
+"FCU-08": 10
+}
+}
+],
+"tot": 157,
+"ready": 0,
+"part": 0,
+"tested": 0,
+"pass": 0,
+"eq": [
+"Chilled Water Plant",
+"Fan Coil Unit"
+]
+},
+"S": {
+"name": "Citadines Trafalgar Square, London",
+"area": 7280,
+"hours": 168,
+"hoursSet": true,
+"bench": 131.32,
+"hvac": 0.59,
+"dem": 0,
+"rate": 0.27,
+"gasHeat": 0.8,
+"gasRate": 0,
+"towerW": "NaN",
+"watRate": 0
+},
+"M": {
+"area": 7280,
+"hoursWeek": 168,
+"hoursText": "Occupied hours: 00:00 to 24:00, daily (24/7 hotel operation).",
+"zoneSP": 21,
+"has": {
+"heating": false,
+"aircooled": true,
+"carpark": true,
+"dx": true,
+"gas": false
+}
+},
+"F": {
+"A": {
+"gasCo2": 0.183,
+"noCap": true,
+"pt": 0,
+"cx": 0,
+"plat": 1.5,
+"tar": 0,
+"esc": 0.05,
+"disc": 0.1,
+"yrs": 10,
+"grid": 0.208
+},
+"split": {
+"en": 455056.3395402564,
+"dem": 0,
+"other": 3583.66045974354
+},
+"stratK": 205563.12758369552,
+"stratG": 0,
+"projAnnual": 1525836.8724163044,
+"projEUI": 209.5929769802616,
+"EU": [
+{
+"nm": "Chillers / compressors",
+"kwh": 561839.3
+},
+{
+"nm": "AHU & fan systems",
+"kwh": 224735.72
+},
+{
+"nm": "Pumps (CHW, CW, HHW)",
+"kwh": 132798.38
+},
+{
+"nm": "Cooling-tower fans",
+"kwh": 40861.04
+},
+{
+"nm": "Other HVAC",
+"kwh": 61291.56
+},
+{
+"nm": "Non-HVAC (lighting, plug, lifts)",
+"kwh": 709874,
+"non": true
+}
+],
+"phases": [
+{
+"ph": "0 - G36 safety & alarm points",
+"list": [],
+"pts": 1,
+"kwh": 0,
+"sav": 0,
+"capex": 0,
+"pay": "NaN"
+},
+{
+"ph": "1 - Quick wins",
+"list": [
+1,
+2,
+7
+],
+"pts": 9,
+"kwh": 130024.8698571568,
+"sav": 34442.99775400623,
+"capex": 0,
+"pay": 0
+},
+{
+"ph": "2 - Controls",
+"list": [
+8
+],
+"pts": 1,
+"kwh": 28044.57977311225,
+"sav": 7428.881868511149,
+"capex": 0,
+"pay": 0
+},
+{
+"ph": "3 - Mechanical",
+"list": [
+4,
+14,
+16
+],
+"pts": 1,
+"kwh": 31953.82422633396,
+"sav": 8464.422977455128,
+"capex": 0,
+"pay": 0
+},
+{
+"ph": "4 - Management",
+"list": [
+19
+],
+"pts": 4,
+"kwh": 15539.853727092504,
+"sav": 4116.436706361157,
+"capex": 0,
+"pay": 0
+}
+],
+"capex": 0,
+"sav": 54452.739306333664,
+"opex": 10920,
+"net": 43532.739306333664,
+"cf": [
+0,
+21751.643583800196,
+46255.37627165035,
+49114.14508523286,
+52115.852339494515,
+55267.644956469245,
+58577.02720429271,
+62051.87856450735,
+65700.47249273272,
+69531.49611736936,
+73554.07092323783
+],
+"cum": [
+0,
+21751.643583800196,
+68007.01985545055,
+117121.1649406834,
+169237.0172801779,
+224504.66223664716,
+283081.68944093987,
+345133.5680054472,
+410834.04049817997,
+480365.53661554935,
+553919.6075387872
+],
+"npv": 318218.48254076205,
+"irr": "NaN",
+"payYr": 0,
+"simple": 0,
+"co2": 360.13120000000004,
+"co2Sav": 42.75713053740866,
+"life": 553919.6075387872,
+"ptsTotal": 16
+},
+"NAB": {
+"ref": 75,
+"type": "Office — base building",
+"area": 7280,
+"gw": 0.8798076923076923,
+"beforeI": 237.82967032967034,
+"afterI": 209.5929769802616,
+"b": 0.5,
+"a": 1
+},
+"st": {
+"VAV-CO-01": 3,
+"VAV-CO-02": 3,
+"VAV-CO-03": 3,
+"VAV-CO-04": 3,
+"VAV-CO-05": 3,
+"VAV-CO-06": 3,
+"VAV-CO-07": 3,
+"VAV-CO-08": 3,
+"VAV-RH-01": 3,
+"VAV-RH-02": 3,
+"VAV-RH-03": 3,
+"VAV-RH-04": 3,
+"VAV-RH-05": 3,
+"VAV-RH-06": 3,
+"VAV-RH-07": 3,
+"VAV-RH-08": 3,
+"VAV-RH-09": 3,
+"VAV-RH-10": 3,
+"FPTU-01": 3,
+"FPTU-02": 3,
+"FPTU-03": 3,
+"FPTU-04": 3,
+"FPTU-05": 3,
+"FPTU-06": 3,
+"FPTU-07": 3,
+"FPTU-08": 3,
+"FPTU-09": 3,
+"FPTU-10": 3,
+"FPTU-11": 3,
+"FPTU-12": 3,
+"FPTU-13": 3,
+"DD-IN-01": 3,
+"DD-IN-02": 3,
+"DD-IN-03": 3,
+"DD-IN-04": 3,
+"DD-IN-05": 3,
+"DD-IN-06": 3,
+"DD-IN-07": 3,
+"DD-IN-08": 3,
+"DD-IN-09": 3,
+"DD-IN-10": 3,
+"DD-DIS-01": 3,
+"DD-DIS-02": 3,
+"DD-DIS-03": 3,
+"DD-DIS-04": 3,
+"DD-DIS-05": 3,
+"DD-DIS-06": 3,
+"DD-DIS-07": 3,
+"DD-DIS-08": 3,
+"DD-DIS-09": 3,
+"AHU-MZ-01": 3,
+"AHU-MZ-02": 3,
+"AHU-MZ-03": 3,
+"AHU-MZ-04": 3,
+"AHU-MZ-05": 3,
+"AHU-MZ-06": 3,
+"AHU-MZ-07": 3,
+"AHU-MZ-08": 3,
+"AHU-MZ-09": 3,
+"AHU-MZ-10": 3,
+"AHU-MZ-11": 3,
+"AHU-MZ-12": 3,
+"AHU-MZ-13": 3,
+"AHU-MZ-14": 3,
+"AHU-MZ-15": 3,
+"AHU-MZ-16": 3,
+"AHU-MZ-17": 3,
+"AHU-MZ-18": 3,
+"AHU-MZ-19": 3,
+"AHU-MZ-20": 3,
+"AHU-MZ-21": 3,
+"AHU-MZ-22": 3,
+"AHU-MZ-23": 3,
+"AHU-MZ-24": 3,
+"AHU-MZ-25": 3,
+"AHU-MZ-26": 3,
+"AHU-MZ-27": 3,
+"AHU-MZ-28": 3,
+"AHU-MZ-29": 3,
+"AHU-MZ-30": 3,
+"AHU-MZ-31": 3,
+"AHU-MZ-32": 3,
+"AHU-MZ-33": 3,
+"AHU-MZ-34": 3,
+"AHU-MZ-35": 3,
+"AHU-MZ-36": 3,
+"AHU-DFDD-01": 3,
+"AHU-DFDD-02": 3,
+"AHU-DFDD-03": 3,
+"AHU-DFDD-04": 3,
+"AHU-DFDD-05": 3,
+"AHU-DFDD-06": 3,
+"AHU-DFDD-07": 3,
+"AHU-DFDD-08": 3,
+"AHU-DFDD-09": 3,
+"AHU-SZ-01": 3,
+"AHU-SZ-02": 3,
+"AHU-SZ-03": 3,
+"AHU-SZ-04": 3,
+"AHU-SZ-05": 3,
+"AHU-SZ-06": 3,
+"AHU-SZ-07": 3,
+"AHU-SZ-08": 3,
+"AHU-SZ-09": 3,
+"AHU-SZ-10": 3,
+"AHU-SZ-11": 3,
+"AHU-SZ-12": 3,
+"AHU-SZ-13": 3,
+"AHU-SZ-14": 3,
+"AHU-SZ-15": 3,
+"AHU-SZ-16": 3,
+"AHU-SZ-17": 3,
+"AHU-SZ-18": 3,
+"AHU-SZ-19": 3,
+"AHU-SZ-20": 3,
+"AHU-SZ-21": 3,
+"AHU-SZ-22": 3,
+"AHU-SZ-23": 3,
+"AHU-SZ-24": 3,
+"AHU-SZ-25": 3,
+"AHU-SZ-26": 3,
+"AHU-SZ-27": 3,
+"AHU-SZ-28": 3,
+"AHU-SZ-29": 3,
+"AHU-SZ-30": 3,
+"EF-01": 3,
+"EF-02": 3,
+"EF-03": 3,
+"CHW-01": 0,
+"CHW-02": 0,
+"CHW-03": 0,
+"CHW-04": 0,
+"CHW-05": 0,
+"CHW-06": 3,
+"CHW-07": 3,
+"CHW-08": 3,
+"CHW-09": 3,
+"CHW-10": 0,
+"CHW-11": 3,
+"CHW-12": 3,
+"CHW-13": 3,
+"CHW-14": 3,
+"CHW-15": 3,
+"CHW-16": 0,
+"CHW-17": 3,
+"CHW-18": 3,
+"CHW-19": 3,
+"CHW-20": 3,
+"CHW-21": 3,
+"CHW-22": 3,
+"CHW-23": 3,
+"CHW-24": 3,
+"CHW-25": 0,
+"CHW-26": 0,
+"CHW-27": 3,
+"CHW-28": 0,
+"CHW-29": 3,
+"CHW-30": 3,
+"CHW-31": 3,
+"CHW-32": 3,
+"CHW-33": 3,
+"CHW-34": 3,
+"CHW-35": 3,
+"CHW-36": 3,
+"CHW-37": 3,
+"CHW-38": 3,
+"CHW-39": 3,
+"CHW-40": 3,
+"CHW-41": 3,
+"CHW-42": 3,
+"CHW-43": 3,
+"CHW-44": 3,
+"CHW-45": 3,
+"CHW-46": 3,
+"CHW-47": 3,
+"CHW-48": 3,
+"CHW-49": 3,
+"CHW-50": 3,
+"CHW-51": 3,
+"CHW-52": 3,
+"CHW-53": 3,
+"CHW-54": 3,
+"CHW-55": 3,
+"CHW-56": 3,
+"CHW-57": 3,
+"CHW-58": 3,
+"CHW-59": 3,
+"CHW-60": 3,
+"CHW-61": 3,
+"CHW-62": 3,
+"CHW-63": 3,
+"CHW-64": 3,
+"CHW-65": 3,
+"CHW-66": 3,
+"CHW-67": 3,
+"CHW-68": 3,
+"CHW-69": 3,
+"CHW-70": 3,
+"CHW-71": 3,
+"CHW-72": 3,
+"CHW-73": 3,
+"CHW-74": 3,
+"CHW-75": 3,
+"CHW-76": 3,
+"HW-01": 3,
+"HW-02": 3,
+"HW-03": 3,
+"HW-04": 3,
+"HW-05": 3,
+"HW-06": 3,
+"HW-07": 3,
+"HW-08": 3,
+"HW-09": 3,
+"HW-10": 3,
+"HW-11": 3,
+"HW-12": 3,
+"HW-13": 3,
+"HW-14": 3,
+"HW-15": 3,
+"HW-16": 3,
+"HW-17": 3,
+"HW-18": 3,
+"HW-19": 3,
+"HW-20": 3,
+"HW-21": 3,
+"HW-22": 3,
+"HW-23": 3,
+"FCU-01": 0,
+"FCU-02": 0,
+"FCU-03": 3,
+"FCU-04": 0,
+"FCU-05": 3,
+"FCU-06": 3,
+"FCU-07": 0,
+"FCU-08": 0,
+"FCU-09": 0,
+"FCU-10": 3,
+"FCU-11": 0,
+"FCU-12": 3,
+"FCU-13": 3,
+"FCU-14": 0
+},
+"site": {
+"name": "Citadines Trafalgar Square, London",
+"cur": "£|en-GB",
+"area": "7280",
+"hours": "168",
+"bench": "131.32",
+"hvac": "59",
+"dem": "0",
+"rate": "0.27"
+}
+}

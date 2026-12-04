@@ -1,0 +1,35 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.db
+
+# tool caches and reports
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+test-results/
+backend/pytest_log.txt
+backend/pytest_full_suite.txt
+
+# one-off local debug scripts / dumps at repo root only
+/_*.py
+/_ref_*/
+/_e2e_out/
+/legacy/
+
+# local runs: storage and scratch data
+backend/storage/
+backend/uploads/
+backend/_dev/
+backend/tests/_tmp/
+
+# Windows installer: Python environment, configuration, logs, local data and the built Setup.exe
+runtime/
+data/
+dist/
+
+# real project documents for tests/test_real_documents.py (client data)
+samples/

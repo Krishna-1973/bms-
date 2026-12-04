@@ -1,0 +1,3694 @@
+{
+"basis": "AIRAH",
+"scores": {
+"D": 83,
+"S": 19,
+"B": 0,
+"N": 0,
+"C": 1
+},
+"overall": 21,
+"annual": 1731400,
+"cost": 458640,
+"elecCost": 458640,
+"totK": 372645.8039300096,
+"totC": 98712.18176877644,
+"totG": 0,
+"totW": 0,
+"rate": 0.26489546032112743,
+"LF": "NaN",
+"expLF": 0.75,
+"EUI": 237.82967032967034,
+"swing": 0.3761168899585782,
+"maxKva": 0,
+"avgPF": "NaN",
+"hvacKWh": 1021526,
+"reqN": 104,
+"missN": 104,
+"clauseReady": 0,
+"roleComp": 0.881578947368421,
+"docComp": 1,
+"align": 0.7333333333333334,
+"senCov": 0,
+"senMapped": 0,
+"senVer": 0,
+"outCov": 0,
+"activeFrac": 0.05263157894736842,
+"domScore": {
+"Supervisory control": 0,
+"Plant parameters": 0,
+"Ventilation & airflow": 0,
+"Variable speed drives": 0,
+"Operations & management": 0.3888888888888889
+},
+"costSrc": {
+"manual": false,
+"bills": true,
+"months": 12,
+"energy": 458640,
+"demand": 0,
+"rate": 0.26489546032112743,
+"kwh": 1731400
+},
+"billSrc": "bills",
+"gaps": [
+{
+"kwh": 64188.046813110945,
+"cost": 17003.1222076731,
+"unlock": 0,
+"layer": "S",
+"strat": 2,
+"title": "#2 Space temperature set-points — blocked",
+"standard": "OEH strategy #2 (Supervisory control); guide max 20% HVAC",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 11 point(s)"
+],
+"action": "Map AI-EN, BMS-PRI, ZN-OCC, SCHED-OCC, ZN-AH, ZN-T +5, then enable set-point adaptation.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "High",
+"phase": "1 - Quick wins"
+},
+{
+"kwh": 48141.03510983321,
+"cost": 12752.341655754826,
+"unlock": 0,
+"layer": "S",
+"strat": 3,
+"title": "#3 Master AHU supply air temperature — blocked",
+"standard": "OEH strategy #3 (Supervisory control); guide max 15% HVAC",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 12 point(s)"
+],
+"action": "Map AI-EN, BMS-PRI, VAV-CREQ, ZN-T, ZN-CSP, VAV-DPR +6, then enable load-based reset.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "High",
+"phase": "2 - Controls"
+},
+{
+"kwh": 35303.425747211026,
+"cost": 9351.717214220207,
+"unlock": 0,
+"layer": "S",
+"strat": 10,
+"title": "#10 Economy cycle (free cooling) — blocked",
+"standard": "OEH strategy #10 (Ventilation & airflow); guide max 20% cooling",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 16 point(s)"
+],
+"action": "Map AI-EN, BMS-PRI, OA-H, RA-H, OA-T, OA-RH +10, then enable enthalpy comparison.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "High",
+"phase": "2 - Controls"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 98712.18176877644,
+"layer": "B",
+"title": "BMS & AI integration: 0% weighted coverage",
+"standard": "AIRAH DA28: points list complete for every controlled subsystem",
+"observed": "18 of 18 points not mapped; top: BMS-PRI, AI-EN, AI-HB, SCHED-OCC, FIRE",
+"evidence": [
+"Points register"
+],
+"action": "Map BMS-PRI, AI-EN, AI-HB, SCHED-OCC first (used by most strategies).",
+"priority": "High",
+"unlockList": [
+1,
+2,
+3,
+4,
+5,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+18,
+20,
+17,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 98712.18176877644,
+"layer": "C",
+"title": "AI safety layer incomplete: AI-EN, AI-HB, BMS-PRI, FIRE not mapped",
+"standard": "Matrix write rule: AI writes at priority 13, releases on disable or heartbeat loss > 5 min",
+"observed": "0 of 4 safety points mapped",
+"evidence": [
+"Legend",
+"Points register"
+],
+"action": "Map AI enable and heartbeat; configure BMS fallback to local schedules on heartbeat loss. No AI writes until done.",
+"priority": "High",
+"unlockList": [
+1,
+2,
+3,
+4,
+5,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+19,
+20
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 94825.75383559402,
+"layer": "N",
+"title": "Sensor BMS-PRI not mapped — BACnet priority array / operator override status",
+"standard": "Read point for 17 strategies (Constraint, Trigger); AIRAH DA28",
+"observed": "BMS & AI integration · Property (Priority_Array) · -",
+"evidence": [
+"Points register",
+"Traceability"
+],
+"action": "Map to the BACnet object; install the sensor if absent.",
+"priority": "High",
+"unlockList": [
+1,
+2,
+3,
+4,
+5,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+18,
+20
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 92882.53986900281,
+"layer": "N",
+"title": "Sensor AI-EN not mapped — AI supervisory enable (Auto / Local hand-back)",
+"standard": "Read point for 16 strategies (Constraint, Input); AIRAH DA28",
+"observed": "BMS & AI integration · BV · On/Off",
+"evidence": [
+"Points register",
+"Traceability"
+],
+"action": "Map to the BACnet object; install the sensor if absent.",
+"priority": "High",
+"unlockList": [
+1,
+2,
+3,
+4,
+5,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+20
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 90939.3259024116,
+"layer": "C",
+"title": "Write point AI-HB not mapped — AI heartbeat / watchdog",
+"standard": "Output for 16 strategies",
+"observed": "BMS & AI integration · BV / AV",
+"evidence": [
+"Points register"
+],
+"action": "Expose AI-HB as a writable BV / AV with a relinquish default; test at priority 13.",
+"priority": "High",
+"unlockList": [
+1,
+2,
+3,
+4,
+5,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 72888.74137810722,
+"layer": "B",
+"title": "Metering & data: 0% weighted coverage",
+"standard": "AIRAH DA28: points list complete for every controlled subsystem",
+"observed": "9 of 9 points not mapped; top: OA-T, WX-FCST, OA-RH, EM-HVAC-KW, TARIFF",
+"evidence": [
+"Points register"
+],
+"action": "Map OA-T, WX-FCST, OA-RH, EM-HVAC-KW first (used by most strategies).",
+"priority": "High",
+"unlockList": [
+1,
+2,
+3,
+7,
+8,
+10,
+11,
+15,
+17,
+4,
+18,
+16
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 64994.43463883042,
+"layer": "N",
+"title": "Sensor OA-T not mapped — Outdoor air dry-bulb temperature",
+"standard": "Read point for 9 strategies (Input, Constraint, Trigger); AIRAH DA28",
+"observed": "Metering & data · AI · C",
+"evidence": [
+"Points register",
+"Traceability"
+],
+"action": "Map to the BACnet object; install the sensor if absent.",
+"priority": "High",
+"unlockList": [
+1,
+2,
+3,
+7,
+8,
+10,
+11,
+15,
+17
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 60919.757852634466,
+"layer": "B",
+"title": "Zones & terminals: 0% weighted coverage",
+"standard": "AIRAH DA28: points list complete for every controlled subsystem",
+"observed": "10 of 10 points not mapped; top: ZN-T, ZN-CSP, ZN-OCC, ZN-RH, ZN-AH",
+"evidence": [
+"Points register"
+],
+"action": "Map ZN-T, ZN-CSP, ZN-OCC, ZN-RH first (used by most strategies).",
+"priority": "High",
+"unlockList": [
+1,
+2,
+3,
+11,
+12,
+7,
+18,
+5,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 55308.72752410236,
+"layer": "B",
+"title": "Air handling: 0% weighted coverage",
+"standard": "AIRAH DA28: points list complete for every controlled subsystem",
+"observed": "27 of 27 points not mapped; top: AHU-SF-KW, AHU-RARH, AHU-OAD-CMD, AHU-OAD-POS, AHU-CHWV",
+"evidence": [
+"Points register"
+],
+"action": "Map AHU-SF-KW, AHU-RARH, AHU-OAD-CMD, AHU-OAD-POS first (used by most strategies).",
+"priority": "High",
+"unlockList": [
+5,
+11,
+19,
+3,
+7,
+10,
+12,
+14,
+1,
+18
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 40594.95427081952,
+"layer": "N",
+"title": "Sensor ZN-T not mapped — Zone space temperature",
+"standard": "Read point for 4 strategies (Feedback, Input, Constraint, Trigger); AIRAH DA28",
+"observed": "Zones & terminals · AI · C",
+"evidence": [
+"Points register",
+"Traceability"
+],
+"action": "Map to the BACnet object; install the sensor if absent.",
+"priority": "High",
+"unlockList": [
+1,
+2,
+3,
+11
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 35114.432168433465,
+"layer": "N",
+"title": "Sensor SCHED-OCC not mapped — Occupancy schedule",
+"standard": "Read point for 7 strategies (Trigger, Input, Constraint); AIRAH DA28",
+"observed": "BMS & AI integration · Schedule · -",
+"evidence": [
+"Points register",
+"Traceability"
+],
+"action": "Map to the BACnet object; install the sensor if absent.",
+"priority": "High",
+"unlockList": [
+1,
+2,
+11,
+12,
+13,
+17,
+20
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 33939.44643524463,
+"layer": "B",
+"title": "Chilled water plant: 0% weighted coverage",
+"standard": "AIRAH DA28: points list complete for every controlled subsystem",
+"observed": "23 of 23 points not mapped; top: CH-KW-n, CH-CONDP, CHW-ST, PLANT-LOAD, CH-PLR-n",
+"evidence": [
+"Points register"
+],
+"action": "Map CH-KW-n, CH-CONDP, CHW-ST, PLANT-LOAD first (used by most strategies).",
+"priority": "High",
+"unlockList": [
+4,
+7,
+8,
+9,
+15,
+16,
+19,
+14
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 22589.862361622836,
+"layer": "N",
+"title": "Sensor CHW-ST not mapped — Chilled water supply temperature",
+"standard": "Read point for 4 strategies (Feedback, Input); AIRAH DA28",
+"observed": "Chilled water plant · AI · C",
+"evidence": [
+"Points register",
+"Traceability"
+],
+"action": "Map to the BACnet object; install the sensor if absent.",
+"priority": "High",
+"unlockList": [
+4,
+7,
+9,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 20209.4252525486,
+"layer": "N",
+"title": "Sensor CH-CONDP not mapped — Condensing / head pressure (chiller / DX)",
+"standard": "Read point for 5 strategies (Constraint, Input, Feedback); AIRAH DA28",
+"observed": "Chilled water plant · AI · kPa",
+"evidence": [
+"Points register",
+"Traceability"
+],
+"action": "Map to the BACnet object; install the sensor if absent.",
+"priority": "High",
+"unlockList": [
+8,
+9,
+15,
+16,
+19
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 13559.9899606193,
+"layer": "C",
+"title": "Write point AHU-OAD-CMD not mapped — Outside air damper command",
+"standard": "Output for 3 strategies",
+"observed": "Air handling · AO",
+"evidence": [
+"Points register"
+],
+"action": "Expose AHU-OAD-CMD as a writable AO with a relinquish default; test at priority 13.",
+"priority": "High",
+"unlockList": [
+10,
+11,
+12
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 11689.646517775258,
+"layer": "C",
+"title": "Write point AHU-RAD-CMD not mapped — Return air damper command",
+"standard": "Output for 2 strategies",
+"observed": "Air handling · AO",
+"evidence": [
+"Points register"
+],
+"action": "Expose AHU-RAD-CMD as a writable AO with a relinquish default; test at priority 13.",
+"priority": "High",
+"unlockList": [
+10,
+11
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 10839.4904073916,
+"layer": "C",
+"title": "Write point AHU-MODE not mapped — AHU operating mode (Off/Occ/Unocc/Warm-up/Cool-down/Purge)",
+"standard": "Output for 2 strategies",
+"observed": "Air handling · MSV",
+"evidence": [
+"Points register"
+],
+"action": "Expose AHU-MODE as a writable MSV with a relinquish default; test at priority 13.",
+"priority": "High",
+"unlockList": [
+1,
+11
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 10839.4904073916,
+"layer": "C",
+"title": "Write point AHU-SF-CMD not mapped — Supply fan start/stop command",
+"standard": "Output for 2 strategies",
+"observed": "Air handling · BO",
+"evidence": [
+"Points register"
+],
+"action": "Expose AHU-SF-CMD as a writable BO with a relinquish default; test at priority 13.",
+"priority": "High",
+"unlockList": [
+1,
+11
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 9309.209408701023,
+"layer": "B",
+"title": "Heat rejection: 0% weighted coverage",
+"standard": "AIRAH DA28: points list complete for every controlled subsystem",
+"observed": "11 of 11 points not mapped; top: CW-ST, CW-STSP, CT-FAN-SPD, CT-FAN-KW, CW-RT",
+"evidence": [
+"Points register"
+],
+"action": "Map CW-ST, CW-STSP, CT-FAN-SPD, CT-FAN-KW first (used by most strategies).",
+"priority": "High",
+"unlockList": [
+8,
+16,
+15
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 7772.855866364846,
+"layer": "C",
+"title": "Write point DASH-ALERT not mapped — Operator dashboard alert / notification",
+"standard": "Output for 4 strategies",
+"observed": "BMS & AI integration · Notification",
+"evidence": [
+"Points register"
+],
+"action": "Expose DASH-ALERT as a writable Notification with a relinquish default; test at priority 13.",
+"priority": "High",
+"unlockList": [
+17,
+18,
+19,
+20
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 3458.262143933512,
+"layer": "B",
+"title": "Carpark ventilation: 0% weighted coverage",
+"standard": "AIRAH DA28: points list complete for every controlled subsystem",
+"observed": "6 of 6 points not mapped; top: CP-CO, CP-EF-CMD, CP-EF-STS, CP-EF-SPD, CP-SF-SPD",
+"evidence": [
+"Points register"
+],
+"action": "Map CP-CO, CP-EF-CMD, CP-EF-STS, CP-EF-SPD first (used by most strategies).",
+"priority": "High",
+"unlockList": [
+13
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "8 points written by more than one strategy",
+"standard": "Single owner or explicit priority per write point (BACnet priority 13 for AI, below operator 8)",
+"observed": "AHU-MODE, AHU-SF-CMD, AHU-OAD-CMD, AHU-RAD-CMD, CW-STSP, CT-FAN-SPD, DASH-ALERT, CMMS-WO; arbitration rules defined in matrix",
+"evidence": [
+"Write Conflicts sheet"
+],
+"action": "Implement each arbitration rule in the AI dispatcher and BMS, then witness-test mode changes (e.g. night purge releasing before OSS start).",
+"priority": "High"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "Site manual hard-codes 4 values the optimisation design expects to reset",
+"standard": "Design intent per OEH strategies; AIRAH DA28 control functional description",
+"observed": "#1 Optimum start/stop (OSS); #12 DCV - CO2 (occupied zones); #13 DCV - CO (carparks); #15 Variable head pressure - air-cooled",
+"evidence": [
+"Manual",
+"Strategies sheet"
+],
+"action": "Update the building user manual and BMS functional description so fixed setpoints become AI-writable within the matrix guard-rails.",
+"priority": "High"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "Zone setpoint 21 °C conflicts with design band",
+"standard": "Strategy #2: occupied deadband 22–24 °C, limits 21–25 °C; unoccupied setback 16–30 °C",
+"observed": "Manual: 21 °C fixed",
+"evidence": [
+"Manual",
+"Strategies sheet"
+],
+"action": "Adopt the 22–24 °C adaptive band with after-hours setback; release ZN-CSP for AI writes.",
+"priority": "High"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "S",
+"title": "Energy use intensity above benchmark",
+"standard": "Benchmark 131 kWh/m²·yr",
+"observed": "238 kWh/m²·yr (81% above)",
+"evidence": [
+"Bills",
+"Manual (area)"
+],
+"action": "Headline outcome gap; the strategy gaps above close part of it.",
+"priority": "High",
+"note": "headline"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "C",
+"title": "15 control strategies cannot run closed loop",
+"standard": "Each write needs a mapped output and a feedback point to confirm the result",
+"observed": "#1 (output) (feedback), #2 (output) (feedback), #3 (output) (feedback), #4 (output) (feedback), #5 (output) (feedback), #7 (output) (feedback), #8 (output) (feedback), #9 (output) (feedback), #10 (output) (feedback), #11 (output) (feedback), #12 (output) (feedback), #13 (output) (feedback), #14 (output) (feedback), #15 (output) (feedback), #16 (output) (feedback)",
+"evidence": [
+"Traceability",
+"Points register"
+],
+"action": "Map the missing output and feedback points; witness-test each write against its commissioning test.",
+"priority": "High"
+},
+{
+"kwh": 32094.023406555472,
+"cost": 8501.56110383655,
+"unlock": 0,
+"layer": "S",
+"strat": 1,
+"title": "#1 Optimum start/stop (OSS) — blocked",
+"standard": "OEH strategy #1 (Supervisory control); guide max 10% HVAC",
+"observed": "Manual: “BMS: old BMS monitors the chiller and the ventilation units only; no sub-metering, no weather compensation and no fixed ” · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 15 point(s)"
+],
+"action": "Map AI-EN, BMS-PRI, SCHED-OCC, SCHED-HOL, ZN-T, ZN-CSP +9, then enable schedule optimisation.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "1 - Quick wins"
+},
+{
+"kwh": 26477.569310408267,
+"cost": 7013.787910665154,
+"unlock": 0,
+"layer": "S",
+"strat": 7,
+"title": "#7 Chilled water temperature reset — blocked",
+"standard": "OEH strategy #7 (Plant parameters); guide max 15% chillers",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 14 point(s)"
+],
+"action": "Map AI-EN, BMS-PRI, CHW-VLV-MAX, AHU-CHWV, AHU-RARH, ZN-RH +8, then enable temp reset.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "1 - Quick wins"
+},
+{
+"kwh": 26477.569310408267,
+"cost": 7013.787910665154,
+"unlock": 0,
+"layer": "S",
+"strat": 8,
+"title": "#8 Condenser water temperature reset — blocked",
+"standard": "OEH strategy #8 (Plant parameters); guide max 15% chillers",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 14 point(s)"
+],
+"action": "Map AI-EN, BMS-PRI, OA-WB, OA-T, OA-RH, CW-ST +8, then enable temp reset.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "2 - Controls"
+},
+{
+"kwh": 26477.569310408267,
+"cost": 7013.787910665154,
+"unlock": 0,
+"layer": "S",
+"strat": 9,
+"title": "#9 Electronic expansion valves (EEV) — blocked",
+"standard": "OEH strategy #9 (Plant parameters); guide max 15% compressors",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 11 point(s)"
+],
+"action": "Map AI-EN, BMS-PRI, CH-SH, CH-SUCP, CH-CONDP, CH-PLR-n +5, then enable precise modulation.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "3 - Mechanical"
+},
+{
+"kwh": 21182.055448326613,
+"cost": 5611.030328532123,
+"unlock": 0,
+"layer": "S",
+"strat": 5,
+"title": "#5 Duct static pressure reset (DSPR) — blocked",
+"standard": "OEH strategy #5 (Plant parameters); guide max 30% fans",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 10 point(s)"
+],
+"action": "Map AI-EN, BMS-PRI, VAV-DPR, VAV-FLOW, VAV-FLOWSP, AHU-DSP +4, then enable vsd trim control.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "1 - Quick wins"
+},
+{
+"kwh": 17651.712873605513,
+"cost": 4675.858607110104,
+"unlock": 0,
+"layer": "S",
+"strat": 4,
+"title": "#4 Chiller/compressor staging — blocked",
+"standard": "OEH strategy #4 (Supervisory control); guide max 10% chillers",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 16 point(s)"
+],
+"action": "Map AI-EN, BMS-PRI, PLANT-LOAD, WX-FCST, CH-PLR-n, CH-KW-n +10, then enable demand matching.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "3 - Mechanical"
+},
+{
+"kwh": 14671.553557282503,
+"cost": 3886.427933182423,
+"unlock": 0,
+"layer": "S",
+"strat": 19,
+"title": "#19 Efficiency maintenance — blocked",
+"standard": "OEH strategy #19 (Operations & management); guide max 20% HVAC",
+"observed": "Manual: “Some setpoints are too high and equipment run hours are set to 24 h; some filter faults were found.” · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 18 point(s)"
+],
+"action": "Map AHU-CC-EWT, AHU-CC-LWT, AHU-MAT, AHU-SAT, AHU-FLT-DP, CH-SH +12, then enable predictive alerts.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "4 - Management"
+},
+{
+"kwh": 13055.195961988667,
+"cost": 3458.262143933512,
+"unlock": 0,
+"layer": "S",
+"strat": 13,
+"title": "#13 DCV - CO (carparks) — blocked",
+"standard": "OEH strategy #13 (Ventilation & airflow); guide max 80% fans",
+"observed": "Manual: “Basement plant rooms and an enclosed car park, ground floor reception, breakfast area and lounge, eight guestroom floors” · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 11 point(s)"
+],
+"action": "Map AI-EN, BMS-PRI, CP-CO, CP-EF-STS, SCHED-OCC, FIRE +5, then enable sensor-driven vsd.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "2 - Controls"
+},
+{
+"kwh": 8825.856436802756,
+"cost": 2337.929303555052,
+"unlock": 0,
+"layer": "S",
+"strat": 11,
+"title": "#11 Night purge — blocked",
+"standard": "OEH strategy #11 (Ventilation & airflow); guide max 20% pre-treat",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 17 point(s)"
+],
+"action": "Map AI-EN, BMS-PRI, WX-FCST, ZN-T, OA-T, OA-RH +11, then enable schedule + oa control.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "2 - Controls"
+},
+{
+"kwh": 7702.565617573314,
+"cost": 2040.3746649207721,
+"unlock": 0,
+"layer": "S",
+"strat": 14,
+"title": "#14 Secondary CHW pumping (dP reset) — blocked",
+"standard": "OEH strategy #14 (Variable speed drives); guide max 30% pumps",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 11 point(s)"
+],
+"action": "Map AI-EN, BMS-PRI, AHU-CHWV, CHW-VLV-MAX, SCHW-DP, SCHWP-STS +5, then enable dp reset + vsd.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "3 - Mechanical"
+},
+{
+"kwh": 7335.776778641251,
+"cost": 1943.2139665912116,
+"unlock": 0,
+"layer": "S",
+"strat": 18,
+"title": "#18 Training & awareness — blocked",
+"standard": "OEH strategy #18 (Operations & management); guide max 10% HVAC",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 7 point(s)"
+],
+"action": "Map BMS-PRI, AHU-HOA, ZN-AH, KPI-REG, EM-HVAC-KW, TARIFF +1, then enable dashboard feedback.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "4 - Management"
+},
+{
+"kwh": 7335.776778641251,
+"cost": 1943.2139665912116,
+"unlock": 0,
+"layer": "S",
+"strat": 20,
+"title": "#20 Control software management — blocked",
+"standard": "OEH strategy #20 (Operations & management); guide max 10% HVAC",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 8 point(s)"
+],
+"action": "Map BMS-PROG, BMS-PRI, STRAT-STS, TREND, AI-EN, SCHED-OCC +2, then enable audit & compliance.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "4 - Management"
+},
+{
+"kwh": 7060.6851494422035,
+"cost": 1870.343442844041,
+"unlock": 0,
+"layer": "S",
+"strat": 12,
+"title": "#12 DCV - CO2 (occupied zones) — blocked",
+"standard": "OEH strategy #12 (Ventilation & airflow); guide max 20% ventilation",
+"observed": "Manual: “Outside air: fixed supply from the VES AHU to common areas only, no CO2 or demand-controlled ventilation.” · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 11 point(s)"
+],
+"action": "Map AI-EN, BMS-PRI, ZN-CO2, ZN-OCC, SCHED-OCC, AHU-OAFLOW +5, then enable sensor-driven vsd.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "2 - Controls"
+},
+{
+"kwh": 4814.103510983321,
+"cost": 1275.2341655754826,
+"unlock": 0,
+"layer": "S",
+"strat": 16,
+"title": "#16 Variable head pressure - water-cooled — blocked",
+"standard": "OEH strategy #16 (Variable speed drives); guide max 30% CW pumps",
+"observed": "Not described in manual · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 13 point(s)"
+],
+"action": "Map AI-EN, BMS-PRI, OA-WB, CW-ST, CW-FLOW, CH-CONDP +7, then enable wb-based reset.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "3 - Mechanical"
+},
+{
+"kwh": 3851.282808786657,
+"cost": 1020.1873324603861,
+"unlock": 0,
+"layer": "S",
+"strat": 15,
+"title": "#15 Variable head pressure - air-cooled — blocked",
+"standard": "OEH strategy #15 (Variable speed drives); guide max 30% condenser fans",
+"observed": "Manual: “Cooling: one air-cooled Daikin EWAQ400F chiller (407 kW cooling, 154 kW input), installed 2018, serving all guestrooms a” · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 12 point(s)"
+],
+"action": "Map AI-EN, BMS-PRI, OA-T, CH-CONDP, CH-SUCP, CH-SH +6, then enable oat-based reset.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Medium",
+"phase": "3 - Mechanical"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 28012.643837141437,
+"layer": "N",
+"title": "Sensor CH-KW-n not mapped — Chiller n power",
+"standard": "Read point for 6 strategies (Input, M&V); AIRAH DA28",
+"observed": "Chilled water plant · AI · kW",
+"evidence": [
+"Points register",
+"Traceability"
+],
+"action": "Map to the BACnet object; install the sensor if absent.",
+"priority": "Medium",
+"unlockList": [
+4,
+7,
+8,
+9,
+15,
+16
+]
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "#3 Master AHU supply air temperature: design missing M&V point",
+"standard": "Each control strategy needs trigger, input, constraint, output, feedback, safety and M&V links",
+"observed": "Traceability links present: Constraint, Trigger, Input, Feedback, Output, Safety",
+"evidence": [
+"Traceability sheet"
+],
+"action": "Add an M&V point (sub-meter kW/kWh or KPI register) so master ahu supply air temperature savings can be proven.",
+"priority": "Medium"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "#4 Chiller/compressor staging: design missing M&V point",
+"standard": "Each control strategy needs trigger, input, constraint, output, feedback, safety and M&V links",
+"observed": "Traceability links present: Constraint, Trigger, Input, Feedback, Output, Safety",
+"evidence": [
+"Traceability sheet"
+],
+"action": "Add an M&V point (sub-meter kW/kWh or KPI register) so chiller/compressor staging savings can be proven.",
+"priority": "Medium"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "#9 Electronic expansion valves (EEV): design missing Trigger point",
+"standard": "Each control strategy needs trigger, input, constraint, output, feedback, safety and M&V links",
+"observed": "Traceability links present: Constraint, Feedback, Input, M&V, Output, Safety",
+"evidence": [
+"Traceability sheet"
+],
+"action": "Define the trigger point that decides when the strategy acts.",
+"priority": "Medium"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "#10 Economy cycle (free cooling): design missing M&V point",
+"standard": "Each control strategy needs trigger, input, constraint, output, feedback, safety and M&V links",
+"observed": "Traceability links present: Constraint, Trigger, Input, Feedback, Output, Safety",
+"evidence": [
+"Traceability sheet"
+],
+"action": "Add an M&V point (sub-meter kW/kWh or KPI register) so economy cycle (free cooling) savings can be proven.",
+"priority": "Medium"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "#12 DCV - CO2 (occupied zones): design missing M&V point",
+"standard": "Each control strategy needs trigger, input, constraint, output, feedback, safety and M&V links",
+"observed": "Traceability links present: Constraint, Trigger, Input, Feedback, Output, Safety",
+"evidence": [
+"Traceability sheet"
+],
+"action": "Add an M&V point (sub-meter kW/kWh or KPI register) so dcv - co2 (occupied zones) savings can be proven.",
+"priority": "Medium"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "#17 Energy management planning: design missing Trigger, M&V points",
+"standard": "Management strategies need a trigger and an M&V measure (OEH strategy 17–20; ASHRAE G14)",
+"observed": "Traceability links present: Input, Output",
+"evidence": [
+"Traceability sheet"
+],
+"action": "Add an M&V point (sub-meter kW/kWh or KPI register) so energy management planning savings can be proven.",
+"priority": "Medium"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "#18 Training & awareness: design missing M&V point",
+"standard": "Management strategies need a trigger and an M&V measure (OEH strategy 17–20; ASHRAE G14)",
+"observed": "Traceability links present: Trigger, Input, Output",
+"evidence": [
+"Traceability sheet"
+],
+"action": "Add an M&V point (sub-meter kW/kWh or KPI register) so training & awareness savings can be proven.",
+"priority": "Medium"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "#19 Efficiency maintenance: design missing M&V point",
+"standard": "Management strategies need a trigger and an M&V measure (OEH strategy 17–20; ASHRAE G14)",
+"observed": "Traceability links present: Input, Trigger, Output",
+"evidence": [
+"Traceability sheet"
+],
+"action": "Add an M&V point (sub-meter kW/kWh or KPI register) so efficiency maintenance savings can be proven.",
+"priority": "Medium"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "#20 Control software management: design missing M&V point",
+"standard": "Management strategies need a trigger and an M&V measure (OEH strategy 17–20; ASHRAE G14)",
+"observed": "Traceability links present: Trigger, Input, Output",
+"evidence": [
+"Traceability sheet"
+],
+"action": "Add an M&V point (sub-meter kW/kWh or KPI register) so control software management savings can be proven.",
+"priority": "Medium"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "#14 Secondary CHW pumping (dP reset): design missing Input point",
+"standard": "Each control strategy needs trigger, input, constraint, output, feedback, safety and M&V links",
+"observed": "Traceability links present: Constraint, Trigger, Feedback, M&V, Output, Safety",
+"evidence": [
+"Traceability sheet"
+],
+"action": "Add input link(s) to the strategy design.",
+"priority": "Low"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "D",
+"title": "#16 Variable head pressure - water-cooled: design missing Input point",
+"standard": "Each control strategy needs trigger, input, constraint, output, feedback, safety and M&V links",
+"observed": "Traceability links present: Constraint, Trigger, Feedback, M&V, Output, Safety",
+"evidence": [
+"Traceability sheet"
+],
+"action": "Add input link(s) to the strategy design.",
+"priority": "Low"
+},
+{
+"kwh": 0,
+"cost": 0,
+"unlock": 0,
+"layer": "S",
+"strat": 17,
+"title": "#17 Energy management planning — active, unverified",
+"standard": "OEH strategy #17 (Operations & management); guide max 50% overall",
+"observed": "Manual describes it; points not verified · point readiness 0%",
+"evidence": [
+"Manual",
+"Traceability",
+"Missing 11 point(s)"
+],
+"action": "Map and verify EM-HVAC-KWH, EM-BLDG-KWH, OA-T, SCHED-OCC, NABERS-TGT to prove the sequence runs.",
+"gkwh": 0,
+"wkl": 0,
+"priority": "Low",
+"phase": "4 - Management"
+}
+],
+"corr": [
+{
+"key": "hours",
+"topic": "Operating hours vs consumption",
+"manual": "Occupied hours: 00:00 to 24:00, daily (24/7 hotel operation).",
+"data": "No demand data",
+"points": "OSS-START not mapped, ZN-OCC not mapped",
+"ok": true,
+"verdict": "Consistent with documented hours."
+},
+{
+"key": "comfort",
+"topic": "Comfort setpoint vs seasonal load",
+"manual": "21 °C, deadband ? °C",
+"data": "Summer swing 38%",
+"points": "ZN-CSP not mapped",
+"ok": false,
+"verdict": "Low fixed setpoint amplifies cooling-season load; the #2 band can be applied as ZN-CSP is writable."
+},
+{
+"key": "seq",
+"topic": "Manual sequences vs matrix readiness",
+"manual": "4 of 15 control strategies documented as fixed / disabled",
+"data": "—",
+"points": "0 of those have ≥ 60% points ready",
+"ok": false,
+"verdict": "No low-hanging control changes.",
+"fixed": [
+1,
+12,
+13,
+15
+],
+"ready": []
+},
+{
+"key": "maint",
+"topic": "Maintenance regime vs condition data (#19)",
+"manual": "Calendar-based schedules",
+"data": "—",
+"points": "0 of 4 condition points mapped (AHU-FLT-DP, RUNHRS, CMMS-WO, FAN-VIB)",
+"ok": false,
+"verdict": "Predictive maintenance cannot run; maintenance stays calendar-driven.",
+"mtN": 4,
+"mtM": 0
+}
+],
+"strat": [
+{
+"n": 1,
+"status": "blocked",
+"rd": 0,
+"kwh": 32094.023406555472,
+"gkwh": 0,
+"wkl": 0,
+"cost": 8501.56110383655,
+"miss": [
+"AI-EN",
+"BMS-PRI",
+"SCHED-OCC",
+"SCHED-HOL",
+"ZN-T",
+"ZN-CSP",
+"OA-T",
+"WX-FCST",
+"AHU-SF-STS",
+"EM-HVAC-KW",
+"OSS-START",
+"OSS-STOP",
+"AHU-MODE",
+"AHU-SF-CMD",
+"AI-HB"
+],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "no",
+"quote": "BMS: old BMS monitors the chiller and the ventilation units only; no sub-metering, no weather compensation and no fixed time schedule start."
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Constraint",
+"Trigger",
+"Feedback",
+"Input",
+"M&V",
+"Output",
+"Safety"
+]
+},
+{
+"n": 2,
+"status": "blocked",
+"rd": 0,
+"kwh": 64188.046813110945,
+"gkwh": 0,
+"wkl": 0,
+"cost": 17003.1222076731,
+"miss": [
+"AI-EN",
+"BMS-PRI",
+"ZN-OCC",
+"SCHED-OCC",
+"ZN-AH",
+"ZN-T",
+"OA-T",
+"ZN-RH",
+"EM-HVAC-KW",
+"ZN-CSP",
+"AI-HB"
+],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Constraint",
+"Trigger",
+"Input",
+"Feedback",
+"M&V",
+"Output",
+"Safety"
+]
+},
+{
+"n": 3,
+"status": "blocked",
+"rd": 0,
+"kwh": 48141.03510983321,
+"gkwh": 0,
+"wkl": 0,
+"cost": 12752.341655754826,
+"miss": [
+"AI-EN",
+"BMS-PRI",
+"VAV-CREQ",
+"ZN-T",
+"ZN-CSP",
+"VAV-DPR",
+"AHU-SAT",
+"AHU-RARH",
+"OA-T",
+"AHU-CHWV",
+"AHU-SATSP",
+"AI-HB"
+],
+"missingRoles": [
+"M&V"
+],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Constraint",
+"Trigger",
+"Input",
+"Feedback",
+"Output",
+"Safety"
+]
+},
+{
+"n": 4,
+"status": "blocked",
+"rd": 0,
+"kwh": 17651.712873605513,
+"gkwh": 0,
+"wkl": 0,
+"cost": 4675.858607110104,
+"miss": [
+"AI-EN",
+"BMS-PRI",
+"PLANT-LOAD",
+"WX-FCST",
+"CH-PLR-n",
+"CH-KW-n",
+"CH-STS-n",
+"CH-ALM-n",
+"CHW-ST",
+"CHW-RT",
+"CHW-FLOW",
+"CHW-STSP",
+"CH-SEQ",
+"CH-EN-n",
+"CHWP-EN-n",
+"AI-HB"
+],
+"missingRoles": [
+"M&V"
+],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Constraint",
+"Trigger",
+"Input",
+"Feedback",
+"Output",
+"Safety"
+]
+},
+{
+"n": 5,
+"status": "blocked",
+"rd": 0,
+"kwh": 21182.055448326613,
+"gkwh": 0,
+"wkl": 0,
+"cost": 5611.030328532123,
+"miss": [
+"AI-EN",
+"BMS-PRI",
+"VAV-DPR",
+"VAV-FLOW",
+"VAV-FLOWSP",
+"AHU-DSP",
+"AHU-SF-SPD",
+"AHU-SF-KW",
+"AHU-DSPSP",
+"AI-HB"
+],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Constraint",
+"Trigger",
+"Input",
+"Feedback",
+"M&V",
+"Output",
+"Safety"
+]
+},
+{
+"n": 6,
+"status": "na",
+"rd": 0,
+"kwh": 0,
+"gkwh": 0,
+"wkl": 0,
+"cost": 0,
+"miss": [
+"AI-EN",
+"BMS-PRI",
+"OA-T",
+"ZN-T",
+"AI-HB"
+],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": false,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": true,
+"roles": [
+"Constraint",
+"Trigger",
+"Input",
+"Feedback",
+"M&V",
+"Output",
+"Safety"
+]
+},
+{
+"n": 7,
+"status": "blocked",
+"rd": 0,
+"kwh": 26477.569310408267,
+"gkwh": 0,
+"wkl": 0,
+"cost": 7013.787910665154,
+"miss": [
+"AI-EN",
+"BMS-PRI",
+"CHW-VLV-MAX",
+"AHU-CHWV",
+"AHU-RARH",
+"ZN-RH",
+"CHW-ST",
+"CHW-RT",
+"PLANT-LOAD",
+"OA-T",
+"CH-KW-n",
+"SCHWP-KW",
+"CHW-STSP",
+"AI-HB"
+],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Constraint",
+"Trigger",
+"Input",
+"Feedback",
+"M&V",
+"Output",
+"Safety"
+]
+},
+{
+"n": 8,
+"status": "blocked",
+"rd": 0,
+"kwh": 26477.569310408267,
+"gkwh": 0,
+"wkl": 0,
+"cost": 7013.787910665154,
+"miss": [
+"AI-EN",
+"BMS-PRI",
+"OA-WB",
+"OA-T",
+"OA-RH",
+"CW-ST",
+"CW-RT",
+"PLANT-LOAD",
+"CH-CONDP",
+"CH-KW-n",
+"CT-FAN-KW",
+"CW-STSP",
+"CT-FAN-SPD",
+"AI-HB"
+],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Constraint",
+"Trigger",
+"Input",
+"Feedback",
+"M&V",
+"Output",
+"Safety"
+]
+},
+{
+"n": 9,
+"status": "blocked",
+"rd": 0,
+"kwh": 26477.569310408267,
+"gkwh": 0,
+"wkl": 0,
+"cost": 7013.787910665154,
+"miss": [
+"AI-EN",
+"BMS-PRI",
+"CH-SH",
+"CH-SUCP",
+"CH-CONDP",
+"CH-PLR-n",
+"CHW-ST",
+"CH-KW-n",
+"EEV-SHSP",
+"EEV-POS",
+"AI-HB"
+],
+"missingRoles": [
+"Trigger"
+],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Constraint",
+"Feedback",
+"Input",
+"M&V",
+"Output",
+"Safety"
+]
+},
+{
+"n": 10,
+"status": "blocked",
+"rd": 0,
+"kwh": 35303.425747211026,
+"gkwh": 0,
+"wkl": 0,
+"cost": 9351.717214220207,
+"miss": [
+"AI-EN",
+"BMS-PRI",
+"OA-H",
+"RA-H",
+"OA-T",
+"OA-RH",
+"AHU-RAT",
+"AHU-RARH",
+"AHU-MAT",
+"AHU-SATSP",
+"AHU-OAD-POS",
+"FIRE",
+"AHU-ECON-EN",
+"AHU-OAD-CMD",
+"AHU-RAD-CMD",
+"AI-HB"
+],
+"missingRoles": [
+"M&V"
+],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Constraint",
+"Trigger",
+"Input",
+"Feedback",
+"Output",
+"Safety"
+]
+},
+{
+"n": 11,
+"status": "blocked",
+"rd": 0,
+"kwh": 8825.856436802756,
+"gkwh": 0,
+"wkl": 0,
+"cost": 2337.929303555052,
+"miss": [
+"AI-EN",
+"BMS-PRI",
+"WX-FCST",
+"ZN-T",
+"OA-T",
+"OA-RH",
+"OA-H",
+"SCHED-OCC",
+"AHU-OAD-POS",
+"AHU-SF-KW",
+"FIRE",
+"AHU-NP-EN",
+"AHU-MODE",
+"AHU-SF-CMD",
+"AHU-OAD-CMD",
+"AHU-RAD-CMD",
+"AI-HB"
+],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Constraint",
+"Trigger",
+"Input",
+"Feedback",
+"M&V",
+"Output",
+"Safety"
+]
+},
+{
+"n": 12,
+"status": "blocked",
+"rd": 0,
+"kwh": 7060.6851494422035,
+"gkwh": 0,
+"wkl": 0,
+"cost": 1870.343442844041,
+"miss": [
+"AI-EN",
+"BMS-PRI",
+"ZN-CO2",
+"ZN-OCC",
+"SCHED-OCC",
+"AHU-OAFLOW",
+"AHU-OAD-POS",
+"FIRE",
+"AHU-OAMIN",
+"AHU-OAD-CMD",
+"AI-HB"
+],
+"missingRoles": [
+"M&V"
+],
+"docMissing": [],
+"mf": {
+"state": "no",
+"quote": "Outside air: fixed supply from the VES AHU to common areas only, no CO2 or demand-controlled ventilation."
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Constraint",
+"Trigger",
+"Input",
+"Feedback",
+"Output",
+"Safety"
+]
+},
+{
+"n": 13,
+"status": "blocked",
+"rd": 0,
+"kwh": 13055.195961988667,
+"gkwh": 0,
+"wkl": 0,
+"cost": 3458.262143933512,
+"miss": [
+"AI-EN",
+"BMS-PRI",
+"CP-CO",
+"CP-EF-STS",
+"SCHED-OCC",
+"FIRE",
+"CP-EF-KW",
+"CP-EF-CMD",
+"CP-EF-SPD",
+"CP-SF-SPD",
+"AI-HB"
+],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "no",
+"quote": "Basement plant rooms and an enclosed car park, ground floor reception, breakfast area and lounge, eight guestroom floors."
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Constraint",
+"Trigger",
+"Feedback",
+"Input",
+"M&V",
+"Output",
+"Safety"
+]
+},
+{
+"n": 14,
+"status": "blocked",
+"rd": 0,
+"kwh": 7702.565617573314,
+"gkwh": 0,
+"wkl": 0,
+"cost": 2040.3746649207721,
+"miss": [
+"AI-EN",
+"BMS-PRI",
+"AHU-CHWV",
+"CHW-VLV-MAX",
+"SCHW-DP",
+"SCHWP-STS",
+"CHW-FLOW",
+"SCHWP-KW",
+"SCHW-DPSP",
+"SCHWP-SPD",
+"AI-HB"
+],
+"missingRoles": [
+"Input"
+],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Constraint",
+"Trigger",
+"Feedback",
+"M&V",
+"Output",
+"Safety"
+]
+},
+{
+"n": 15,
+"status": "blocked",
+"rd": 0,
+"kwh": 3851.282808786657,
+"gkwh": 0,
+"wkl": 0,
+"cost": 1020.1873324603861,
+"miss": [
+"AI-EN",
+"BMS-PRI",
+"OA-T",
+"CH-CONDP",
+"CH-SUCP",
+"CH-SH",
+"CH-PLR-n",
+"CH-KW-n",
+"ACC-FAN-KW",
+"ACC-HPSP",
+"ACC-FAN-SPD",
+"AI-HB"
+],
+"missingRoles": [],
+"docMissing": [],
+"mf": {
+"state": "no",
+"quote": "Cooling: one air-cooled Daikin EWAQ400F chiller (407 kW cooling, 154 kW input), installed 2018, serving all guestrooms and common areas."
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Constraint",
+"Trigger",
+"Feedback",
+"Input",
+"M&V",
+"Output",
+"Safety"
+]
+},
+{
+"n": 16,
+"status": "blocked",
+"rd": 0,
+"kwh": 4814.103510983321,
+"gkwh": 0,
+"wkl": 0,
+"cost": 1275.2341655754826,
+"miss": [
+"AI-EN",
+"BMS-PRI",
+"OA-WB",
+"CW-ST",
+"CW-FLOW",
+"CH-CONDP",
+"CH-KW-n",
+"CWP-KW",
+"CT-FAN-KW",
+"CW-STSP",
+"CWP-SPD",
+"CT-FAN-SPD",
+"AI-HB"
+],
+"missingRoles": [
+"Input"
+],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": false,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Constraint",
+"Trigger",
+"Feedback",
+"M&V",
+"Output",
+"Safety"
+]
+},
+{
+"n": 17,
+"status": "unverified",
+"rd": 0,
+"kwh": 0,
+"gkwh": 0,
+"wkl": 0,
+"cost": 0,
+"miss": [
+"EM-HVAC-KWH",
+"EM-BLDG-KWH",
+"OA-T",
+"SCHED-OCC",
+"NABERS-TGT",
+"TARIFF",
+"TREND",
+"MV-BASE",
+"KPI-REG",
+"ESC-REG",
+"DASH-ALERT"
+],
+"missingRoles": [
+"Trigger",
+"M&V"
+],
+"docMissing": [],
+"mf": {
+"state": "yes",
+"quote": "2023 consumption 1,731,400 kWh, 238 kWh/m² per year, 82% above the Ascott energy target of 131.32 kWh/m²."
+},
+"app": true,
+"mgmt": true,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Input",
+"Output"
+]
+},
+{
+"n": 18,
+"status": "blocked",
+"rd": 0,
+"kwh": 7335.776778641251,
+"gkwh": 0,
+"wkl": 0,
+"cost": 1943.2139665912116,
+"miss": [
+"BMS-PRI",
+"AHU-HOA",
+"ZN-AH",
+"KPI-REG",
+"EM-HVAC-KW",
+"TARIFF",
+"DASH-ALERT"
+],
+"missingRoles": [
+"M&V"
+],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": true,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Trigger",
+"Input",
+"Output"
+]
+},
+{
+"n": 19,
+"status": "blocked",
+"rd": 0,
+"kwh": 14671.553557282503,
+"gkwh": 0,
+"wkl": 0,
+"cost": 3886.427933182423,
+"miss": [
+"AHU-CC-EWT",
+"AHU-CC-LWT",
+"AHU-MAT",
+"AHU-SAT",
+"AHU-FLT-DP",
+"CH-SH",
+"CH-SUCP",
+"CH-CONDP",
+"AHU-SAFLOW",
+"VAV-FLOW",
+"AHU-SF-SPD",
+"AHU-SF-KW",
+"FAN-VIB",
+"RUNHRS",
+"CHW-ST",
+"CHW-RT",
+"CMMS-WO",
+"DASH-ALERT"
+],
+"missingRoles": [
+"M&V"
+],
+"docMissing": [],
+"mf": {
+"state": "no",
+"quote": "Some setpoints are too high and equipment run hours are set to 24 h; some filter faults were found."
+},
+"app": true,
+"mgmt": true,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Input",
+"Trigger",
+"Output"
+]
+},
+{
+"n": 20,
+"status": "blocked",
+"rd": 0,
+"kwh": 7335.776778641251,
+"gkwh": 0,
+"wkl": 0,
+"cost": 1943.2139665912116,
+"miss": [
+"BMS-PROG",
+"BMS-PRI",
+"STRAT-STS",
+"TREND",
+"AI-EN",
+"SCHED-OCC",
+"DASH-ALERT",
+"CMMS-WO"
+],
+"missingRoles": [
+"M&V"
+],
+"docMissing": [],
+"mf": {
+"state": "absent",
+"quote": ""
+},
+"app": true,
+"mgmt": true,
+"fbMapped": false,
+"outsMapped": false,
+"roles": [
+"Trigger",
+"Input",
+"Output"
+]
+}
+],
+"subArr": [
+{
+"name": "BMS & AI integration",
+"n": 18,
+"na": 0,
+"map": 0,
+"ver": 0,
+"cov": 0,
+"missing": [
+"AI-EN",
+"AI-HB",
+"BMS-PRI",
+"FIRE",
+"SCHED-OCC",
+"SCHED-HOL",
+"OSS-START",
+"OSS-STOP",
+"NABERS-TGT",
+"RUNHRS",
+"TREND",
+"BMS-PROG",
+"STRAT-STS",
+"MV-BASE",
+"KPI-REG",
+"ESC-REG",
+"DASH-ALERT",
+"CMMS-WO"
+]
+},
+{
+"name": "Metering & data",
+"n": 10,
+"na": 1,
+"map": 0,
+"ver": 0,
+"cov": 0,
+"missing": [
+"WX-FCST",
+"TARIFF",
+"OA-T",
+"OA-RH",
+"OA-H",
+"OA-WB",
+"EM-HVAC-KW",
+"EM-HVAC-KWH",
+"EM-BLDG-KWH"
+]
+},
+{
+"name": "Zones & terminals",
+"n": 12,
+"na": 2,
+"map": 0,
+"ver": 0,
+"cov": 0,
+"missing": [
+"ZN-T",
+"ZN-CSP",
+"ZN-OCC",
+"ZN-CO2",
+"ZN-RH",
+"ZN-AH",
+"VAV-DPR",
+"VAV-FLOW",
+"VAV-FLOWSP",
+"VAV-CREQ"
+]
+},
+{
+"name": "Air handling",
+"n": 28,
+"na": 1,
+"map": 0,
+"ver": 0,
+"cov": 0,
+"missing": [
+"AHU-MODE",
+"AHU-SF-CMD",
+"AHU-SF-STS",
+"AHU-SF-SPD",
+"AHU-SF-KW",
+"AHU-SAFLOW",
+"AHU-SAT",
+"AHU-SATSP",
+"AHU-RAT",
+"AHU-RARH",
+"RA-H",
+"AHU-MAT",
+"AHU-DSP",
+"AHU-DSPSP",
+"AHU-OAD-CMD",
+"AHU-RAD-CMD",
+"AHU-OAD-POS",
+"AHU-OAMIN",
+"AHU-OAFLOW",
+"AHU-ECON-EN",
+"AHU-NP-EN",
+"AHU-CHWV",
+"AHU-FLT-DP",
+"AHU-CC-EWT",
+"AHU-CC-LWT",
+"AHU-HOA",
+"FAN-VIB"
+]
+},
+{
+"name": "Chilled water plant",
+"n": 23,
+"na": 0,
+"map": 0,
+"ver": 0,
+"cov": 0,
+"missing": [
+"PLANT-LOAD",
+"CH-EN-n",
+"CH-STS-n",
+"CH-KW-n",
+"CH-PLR-n",
+"CH-ALM-n",
+"CH-SEQ",
+"CHWP-EN-n",
+"CHW-ST",
+"CHW-RT",
+"CHW-STSP",
+"CHW-FLOW",
+"CHW-VLV-MAX",
+"CH-SUCP",
+"CH-CONDP",
+"CH-SH",
+"EEV-SHSP",
+"EEV-POS",
+"SCHW-DP",
+"SCHW-DPSP",
+"SCHWP-SPD",
+"SCHWP-STS",
+"SCHWP-KW"
+]
+},
+{
+"name": "Heat rejection",
+"n": 11,
+"na": 0,
+"map": 0,
+"ver": 0,
+"cov": 0,
+"missing": [
+"CW-ST",
+"CW-RT",
+"CW-STSP",
+"CW-FLOW",
+"CT-FAN-SPD",
+"CT-FAN-KW",
+"CWP-SPD",
+"CWP-KW",
+"ACC-HPSP",
+"ACC-FAN-SPD",
+"ACC-FAN-KW"
+]
+},
+{
+"name": "Carpark ventilation",
+"n": 6,
+"na": 0,
+"map": 0,
+"ver": 0,
+"cov": 0,
+"missing": [
+"CP-CO",
+"CP-EF-CMD",
+"CP-EF-STS",
+"CP-EF-SPD",
+"CP-SF-SPD",
+"CP-EF-KW"
+]
+},
+{
+"name": "Heating",
+"n": 5,
+"na": 5,
+"map": 0,
+"ver": 0,
+"cov": null,
+"missing": []
+}
+],
+"safeOk": [
+"AI-EN",
+"AI-HB",
+"BMS-PRI",
+"FIRE"
+],
+"safeMapped": [],
+"closed": [],
+"ctrl": [
+1,
+2,
+3,
+4,
+5,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16
+],
+"missSen": [
+{
+"tag": "BMS-PRI",
+"u": {
+"list": [
+1,
+2,
+3,
+4,
+5,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+18,
+20
+],
+"value": 94825.75383559402
+},
+"roles": [
+"Constraint",
+"Trigger"
+]
+},
+{
+"tag": "AI-EN",
+"u": {
+"list": [
+1,
+2,
+3,
+4,
+5,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+20
+],
+"value": 92882.53986900281
+},
+"roles": [
+"Constraint",
+"Input"
+]
+},
+{
+"tag": "OA-T",
+"u": {
+"list": [
+1,
+2,
+3,
+7,
+8,
+10,
+11,
+15,
+17
+],
+"value": 64994.43463883042
+},
+"roles": [
+"Input",
+"Constraint",
+"Trigger"
+]
+},
+{
+"tag": "SCHED-OCC",
+"u": {
+"list": [
+1,
+2,
+11,
+12,
+13,
+17,
+20
+],
+"value": 35114.432168433465
+},
+"roles": [
+"Trigger",
+"Input",
+"Constraint"
+]
+},
+{
+"tag": "CH-KW-n",
+"u": {
+"list": [
+4,
+7,
+8,
+9,
+15,
+16
+],
+"value": 28012.643837141437
+},
+"roles": [
+"Input",
+"M&V"
+]
+},
+{
+"tag": "CH-CONDP",
+"u": {
+"list": [
+8,
+9,
+15,
+16,
+19
+],
+"value": 20209.4252525486
+},
+"roles": [
+"Constraint",
+"Input",
+"Feedback"
+]
+},
+{
+"tag": "ZN-T",
+"u": {
+"list": [
+1,
+2,
+3,
+11
+],
+"value": 40594.95427081952
+},
+"roles": [
+"Feedback",
+"Input",
+"Constraint",
+"Trigger"
+]
+},
+{
+"tag": "CHW-ST",
+"u": {
+"list": [
+4,
+7,
+9,
+19
+],
+"value": 22589.862361622836
+},
+"roles": [
+"Feedback",
+"Input"
+]
+},
+{
+"tag": "FIRE",
+"u": {
+"list": [
+10,
+11,
+12,
+13
+],
+"value": 17018.252104552812
+},
+"roles": [
+"Constraint"
+]
+},
+{
+"tag": "ZN-CSP",
+"u": {
+"list": [
+1,
+2,
+3
+],
+"value": 38257.02496726447
+},
+"roles": [
+"Input",
+"Output"
+]
+},
+{
+"tag": "AHU-RARH",
+"u": {
+"list": [
+3,
+7,
+10
+],
+"value": 29117.846780640186
+},
+"roles": [
+"Constraint",
+"Input"
+]
+},
+{
+"tag": "EM-HVAC-KW",
+"u": {
+"list": [
+1,
+2,
+18
+],
+"value": 27447.89727810086
+},
+"roles": [
+"M&V",
+"Input"
+]
+},
+{
+"tag": "AHU-CHWV",
+"u": {
+"list": [
+3,
+7,
+14
+],
+"value": 21806.50423134075
+},
+"roles": [
+"Feedback",
+"Input",
+"Trigger"
+]
+},
+{
+"tag": "OA-RH",
+"u": {
+"list": [
+8,
+10,
+11
+],
+"value": 18703.434428440414
+},
+"roles": [
+"Input",
+"Constraint"
+]
+},
+{
+"tag": "PLANT-LOAD",
+"u": {
+"list": [
+4,
+7,
+8
+],
+"value": 18703.434428440414
+},
+"roles": [
+"Trigger",
+"Input"
+]
+},
+{
+"tag": "CHW-RT",
+"u": {
+"list": [
+4,
+7,
+19
+],
+"value": 15576.074450957682
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "WX-FCST",
+"u": {
+"list": [
+1,
+4,
+11
+],
+"value": 15515.349014501706
+},
+"roles": [
+"Input",
+"Trigger"
+]
+},
+{
+"tag": "AHU-OAD-POS",
+"u": {
+"list": [
+10,
+11,
+12
+],
+"value": 13559.9899606193
+},
+"roles": [
+"Feedback"
+]
+},
+{
+"tag": "CH-PLR-n",
+"u": {
+"list": [
+4,
+9,
+15
+],
+"value": 12709.833850235644
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "CH-SUCP",
+"u": {
+"list": [
+9,
+15,
+19
+],
+"value": 11920.403176307964
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "CH-SH",
+"u": {
+"list": [
+9,
+15,
+19
+],
+"value": 11920.403176307964
+},
+"roles": [
+"Feedback",
+"Constraint",
+"Input"
+]
+},
+{
+"tag": "AHU-SF-KW",
+"u": {
+"list": [
+5,
+11,
+19
+],
+"value": 11835.387565269599
+},
+"roles": [
+"M&V",
+"Input"
+]
+},
+{
+"tag": "ZN-RH",
+"u": {
+"list": [
+2,
+7
+],
+"value": 24016.91011833825
+},
+"roles": [
+"Constraint"
+]
+},
+{
+"tag": "AHU-SATSP",
+"u": {
+"list": [
+3,
+10
+],
+"value": 22104.058869975033
+},
+"roles": [
+"Output",
+"Input"
+]
+},
+{
+"tag": "ZN-AH",
+"u": {
+"list": [
+2,
+18
+],
+"value": 18946.33617426431
+},
+"roles": [
+"Trigger",
+"Input"
+]
+},
+{
+"tag": "ZN-OCC",
+"u": {
+"list": [
+2,
+12
+],
+"value": 18873.46565051714
+},
+"roles": [
+"Trigger",
+"Input"
+]
+},
+{
+"tag": "VAV-DPR",
+"u": {
+"list": [
+3,
+5
+],
+"value": 18363.37198428695
+},
+"roles": [
+"Input",
+"Trigger"
+]
+},
+{
+"tag": "AHU-SAT",
+"u": {
+"list": [
+3,
+19
+],
+"value": 16638.769588937248
+},
+"roles": [
+"Feedback",
+"Input"
+]
+},
+{
+"tag": "AHU-MAT",
+"u": {
+"list": [
+10,
+19
+],
+"value": 13238.14514740263
+},
+"roles": [
+"Feedback",
+"Input"
+]
+},
+{
+"tag": "OA-H",
+"u": {
+"list": [
+10,
+11
+],
+"value": 11689.646517775258
+},
+"roles": [
+"Trigger",
+"Constraint"
+]
+},
+{
+"tag": "CHW-STSP",
+"u": {
+"list": [
+4,
+7
+],
+"value": 11689.646517775258
+},
+"roles": [
+"Input",
+"Output"
+]
+},
+{
+"tag": "VAV-FLOW",
+"u": {
+"list": [
+5,
+19
+],
+"value": 9497.458261714546
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "AHU-SF-SPD",
+"u": {
+"list": [
+5,
+19
+],
+"value": 9497.458261714546
+},
+"roles": [
+"Feedback",
+"Input"
+]
+},
+{
+"tag": "CHW-VLV-MAX",
+"u": {
+"list": [
+7,
+14
+],
+"value": 9054.162575585926
+},
+"roles": [
+"Trigger"
+]
+},
+{
+"tag": "SCHWP-KW",
+"u": {
+"list": [
+7,
+14
+],
+"value": 9054.162575585926
+},
+"roles": [
+"Constraint",
+"M&V"
+]
+},
+{
+"tag": "OA-WB",
+"u": {
+"list": [
+8,
+16
+],
+"value": 8289.022076240637
+},
+"roles": [
+"Trigger"
+]
+},
+{
+"tag": "CW-ST",
+"u": {
+"list": [
+8,
+16
+],
+"value": 8289.022076240637
+},
+"roles": [
+"Feedback"
+]
+},
+{
+"tag": "CT-FAN-KW",
+"u": {
+"list": [
+8,
+16
+],
+"value": 8289.022076240637
+},
+"roles": [
+"M&V"
+]
+},
+{
+"tag": "CHW-FLOW",
+"u": {
+"list": [
+4,
+14
+],
+"value": 6716.233272030876
+},
+"roles": [
+"Constraint"
+]
+},
+{
+"tag": "TARIFF",
+"u": {
+"list": [
+17,
+18
+],
+"value": 1943.2139665912116
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "TREND",
+"u": {
+"list": [
+17,
+20
+],
+"value": 1943.2139665912116
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "KPI-REG",
+"u": {
+"list": [
+17,
+18
+],
+"value": 1943.2139665912116
+},
+"roles": [
+"Output",
+"Input"
+]
+},
+{
+"tag": "VAV-CREQ",
+"u": {
+"list": [
+3
+],
+"value": 12752.341655754826
+},
+"roles": [
+"Trigger"
+]
+},
+{
+"tag": "AHU-RAT",
+"u": {
+"list": [
+10
+],
+"value": 9351.717214220207
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "RA-H",
+"u": {
+"list": [
+10
+],
+"value": 9351.717214220207
+},
+"roles": [
+"Trigger"
+]
+},
+{
+"tag": "SCHED-HOL",
+"u": {
+"list": [
+1
+],
+"value": 8501.56110383655
+},
+"roles": [
+"Constraint"
+]
+},
+{
+"tag": "AHU-SF-STS",
+"u": {
+"list": [
+1
+],
+"value": 8501.56110383655
+},
+"roles": [
+"Feedback"
+]
+},
+{
+"tag": "CW-RT",
+"u": {
+"list": [
+8
+],
+"value": 7013.787910665154
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "VAV-FLOWSP",
+"u": {
+"list": [
+5
+],
+"value": 5611.030328532123
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "AHU-DSP",
+"u": {
+"list": [
+5
+],
+"value": 5611.030328532123
+},
+"roles": [
+"Feedback"
+]
+},
+{
+"tag": "CH-STS-n",
+"u": {
+"list": [
+4
+],
+"value": 4675.858607110104
+},
+"roles": [
+"Feedback"
+]
+},
+{
+"tag": "CH-ALM-n",
+"u": {
+"list": [
+4
+],
+"value": 4675.858607110104
+},
+"roles": [
+"Constraint"
+]
+},
+{
+"tag": "AHU-SAFLOW",
+"u": {
+"list": [
+19
+],
+"value": 3886.427933182423
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "AHU-FLT-DP",
+"u": {
+"list": [
+19
+],
+"value": 3886.427933182423
+},
+"roles": [
+"Trigger"
+]
+},
+{
+"tag": "AHU-CC-EWT",
+"u": {
+"list": [
+19
+],
+"value": 3886.427933182423
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "AHU-CC-LWT",
+"u": {
+"list": [
+19
+],
+"value": 3886.427933182423
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "FAN-VIB",
+"u": {
+"list": [
+19
+],
+"value": 3886.427933182423
+},
+"roles": [
+"Trigger"
+]
+},
+{
+"tag": "RUNHRS",
+"u": {
+"list": [
+19
+],
+"value": 3886.427933182423
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "CP-CO",
+"u": {
+"list": [
+13
+],
+"value": 3458.262143933512
+},
+"roles": [
+"Trigger"
+]
+},
+{
+"tag": "CP-EF-STS",
+"u": {
+"list": [
+13
+],
+"value": 3458.262143933512
+},
+"roles": [
+"Feedback"
+]
+},
+{
+"tag": "CP-EF-KW",
+"u": {
+"list": [
+13
+],
+"value": 3458.262143933512
+},
+"roles": [
+"M&V"
+]
+},
+{
+"tag": "SCHW-DP",
+"u": {
+"list": [
+14
+],
+"value": 2040.3746649207721
+},
+"roles": [
+"Feedback"
+]
+},
+{
+"tag": "SCHWP-STS",
+"u": {
+"list": [
+14
+],
+"value": 2040.3746649207721
+},
+"roles": [
+"Feedback"
+]
+},
+{
+"tag": "AHU-HOA",
+"u": {
+"list": [
+18
+],
+"value": 1943.2139665912116
+},
+"roles": [
+"Trigger"
+]
+},
+{
+"tag": "BMS-PROG",
+"u": {
+"list": [
+20
+],
+"value": 1943.2139665912116
+},
+"roles": [
+"Trigger"
+]
+},
+{
+"tag": "STRAT-STS",
+"u": {
+"list": [
+20
+],
+"value": 1943.2139665912116
+},
+"roles": [
+"Trigger"
+]
+},
+{
+"tag": "ZN-CO2",
+"u": {
+"list": [
+12
+],
+"value": 1870.343442844041
+},
+"roles": [
+"Trigger"
+]
+},
+{
+"tag": "AHU-OAFLOW",
+"u": {
+"list": [
+12
+],
+"value": 1870.343442844041
+},
+"roles": [
+"Feedback"
+]
+},
+{
+"tag": "CW-FLOW",
+"u": {
+"list": [
+16
+],
+"value": 1275.2341655754826
+},
+"roles": [
+"Constraint"
+]
+},
+{
+"tag": "CWP-KW",
+"u": {
+"list": [
+16
+],
+"value": 1275.2341655754826
+},
+"roles": [
+"M&V"
+]
+},
+{
+"tag": "ACC-FAN-KW",
+"u": {
+"list": [
+15
+],
+"value": 1020.1873324603861
+},
+"roles": [
+"M&V"
+]
+},
+{
+"tag": "NABERS-TGT",
+"u": {
+"list": [
+17
+],
+"value": 0
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "EM-HVAC-KWH",
+"u": {
+"list": [
+17
+],
+"value": 0
+},
+"roles": [
+"Input"
+]
+},
+{
+"tag": "EM-BLDG-KWH",
+"u": {
+"list": [
+17
+],
+"value": 0
+},
+"roles": [
+"Input"
+]
+}
+],
+"missW": [
+"AI-HB",
+"DASH-ALERT",
+"AHU-OAD-CMD",
+"AHU-MODE",
+"AHU-SF-CMD",
+"AHU-RAD-CMD",
+"CW-STSP",
+"CT-FAN-SPD",
+"CMMS-WO",
+"OSS-START",
+"OSS-STOP",
+"ZN-CSP",
+"AHU-SATSP",
+"AHU-DSPSP",
+"AHU-OAMIN",
+"AHU-ECON-EN",
+"AHU-NP-EN",
+"CH-EN-n",
+"CH-SEQ",
+"CHWP-EN-n",
+"CHW-STSP",
+"EEV-SHSP",
+"EEV-POS",
+"CWP-SPD",
+"ACC-HPSP",
+"ACC-FAN-SPD",
+"SCHW-DPSP",
+"SCHWP-SPD",
+"CP-EF-CMD",
+"CP-EF-SPD",
+"CP-SF-SPD",
+"MV-BASE",
+"KPI-REG",
+"ESC-REG"
+],
+"g36": null,
+"S": {
+"name": "Citadines Trafalgar Square, London",
+"area": 7280,
+"hours": 168,
+"hoursSet": true,
+"bench": 131.32,
+"hvac": 0.59,
+"dem": 0,
+"rate": 0.27,
+"gasHeat": 0.8,
+"gasRate": 0,
+"towerW": "NaN",
+"watRate": 0
+},
+"M": {
+"area": 7280,
+"hoursWeek": 168,
+"hoursText": "Occupied hours: 00:00 to 24:00, daily (24/7 hotel operation).",
+"zoneSP": 21,
+"has": {
+"heating": false,
+"aircooled": true,
+"carpark": true,
+"dx": true,
+"gas": false
+}
+},
+"F": {
+"A": {
+"gasCo2": 0.183,
+"noCap": true,
+"pt": 0,
+"cx": 0,
+"plat": 1.5,
+"tar": 0,
+"esc": 0.05,
+"disc": 0.1,
+"yrs": 10,
+"grid": 0.208
+},
+"split": {
+"en": 455056.3395402564,
+"dem": 0,
+"other": 3583.66045974354
+},
+"stratK": 372645.8039300096,
+"stratG": 0,
+"projAnnual": 1358754.1960699903,
+"projEUI": 186.64205989972393,
+"EU": [
+{
+"nm": "Chillers / compressors",
+"kwh": 561839.3
+},
+{
+"nm": "AHU & fan systems",
+"kwh": 224735.72
+},
+{
+"nm": "Pumps (CHW, CW, HHW)",
+"kwh": 132798.38
+},
+{
+"nm": "Cooling-tower fans",
+"kwh": 40861.04
+},
+{
+"nm": "Other HVAC",
+"kwh": 61291.56
+},
+{
+"nm": "Non-HVAC (lighting, plug, lifts)",
+"kwh": 709874,
+"non": true
+}
+],
+"phases": [
+{
+"ph": "0 - AI safety enablers",
+"list": [],
+"pts": 4,
+"kwh": 0,
+"sav": 0,
+"capex": 0,
+"pay": "NaN"
+},
+{
+"ph": "1 - Quick wins",
+"list": [
+1,
+2,
+5,
+7
+],
+"pts": 31,
+"kwh": 143941.6949784013,
+"sav": 38129.501550706926,
+"capex": 0,
+"pay": 0
+},
+{
+"ph": "2 - Controls",
+"list": [
+3,
+8,
+10,
+11,
+12,
+13
+],
+"pts": 29,
+"kwh": 138863.76771568612,
+"sav": 36784.38167097279,
+"capex": 0,
+"pay": 0
+},
+{
+"ph": "3 - Mechanical",
+"list": [
+4,
+9,
+14,
+15,
+16
+],
+"pts": 21,
+"kwh": 60497.234121357076,
+"sav": 16025.442680731898,
+"capex": 0,
+"pay": 0
+},
+{
+"ph": "4 - Management",
+"list": [
+18,
+19,
+20
+],
+"pts": 14,
+"kwh": 29343.107114565006,
+"sav": 7772.855866364846,
+"capex": 0,
+"pay": 0
+}
+],
+"capex": 0,
+"sav": 98712.18176877646,
+"opex": 10920,
+"net": 87792.18176877646,
+"cf": [
+0,
+48307.30906126587,
+92727.79085721528,
+97910.18040007605,
+103351.68942007986,
+109065.27389108387,
+115064.53758563807,
+121363.76446491998,
+127977.95268816597,
+134922.85032257426,
+142214.99283870298
+],
+"cum": [
+0,
+48307.30906126587,
+141035.09991848114,
+238945.28031855717,
+342296.96973863704,
+451362.2436297209,
+566426.781215359,
+687790.5456802789,
+815768.4983684449,
+950691.3486910191,
+1092906.341529722
+],
+"npv": 631406.0775743965,
+"irr": "NaN",
+"payYr": 0,
+"simple": 0,
+"co2": 360.13120000000004,
+"co2Sav": 77.510327217442,
+"life": 1092906.341529722,
+"ptsTotal": 99
+},
+"NAB": {
+"ref": 75,
+"type": "Office — base building",
+"area": 7280,
+"gw": 0.8798076923076923,
+"beforeI": 237.82967032967034,
+"afterI": 186.64205989972393,
+"b": 0.5,
+"a": 2
+},
+"st": {
+"AI-EN": 0,
+"AI-HB": 0,
+"BMS-PRI": 0,
+"FIRE": 0,
+"SCHED-OCC": 0,
+"SCHED-HOL": 0,
+"OSS-START": 0,
+"OSS-STOP": 0,
+"WX-FCST": 0,
+"TARIFF": 0,
+"NABERS-TGT": 0,
+"OA-T": 0,
+"OA-RH": 0,
+"OA-H": 0,
+"OA-WB": 0,
+"ZN-T": 0,
+"ZN-CSP": 0,
+"ZN-HSP": 3,
+"ZN-OCC": 0,
+"ZN-CO2": 0,
+"ZN-RH": 0,
+"ZN-AH": 0,
+"VAV-DPR": 0,
+"VAV-FLOW": 0,
+"VAV-FLOWSP": 0,
+"VAV-CREQ": 0,
+"VAV-RHV": 3,
+"AHU-MODE": 0,
+"AHU-SF-CMD": 0,
+"AHU-SF-STS": 0,
+"AHU-SF-SPD": 0,
+"AHU-SF-KW": 0,
+"AHU-SAFLOW": 0,
+"AHU-SAT": 0,
+"AHU-SATSP": 0,
+"AHU-RAT": 0,
+"AHU-RARH": 0,
+"RA-H": 0,
+"AHU-MAT": 0,
+"AHU-DSP": 0,
+"AHU-DSPSP": 0,
+"AHU-OAD-CMD": 0,
+"AHU-RAD-CMD": 0,
+"AHU-OAD-POS": 0,
+"AHU-OAMIN": 0,
+"AHU-OAFLOW": 0,
+"AHU-ECON-EN": 0,
+"AHU-NP-EN": 0,
+"AHU-CHWV": 0,
+"AHU-HWV": 3,
+"AHU-FLT-DP": 0,
+"AHU-CC-EWT": 0,
+"AHU-CC-LWT": 0,
+"AHU-HOA": 0,
+"FAN-VIB": 0,
+"RUNHRS": 0,
+"PLANT-LOAD": 0,
+"CH-EN-n": 0,
+"CH-STS-n": 0,
+"CH-KW-n": 0,
+"CH-PLR-n": 0,
+"CH-ALM-n": 0,
+"CH-SEQ": 0,
+"CHWP-EN-n": 0,
+"CHW-ST": 0,
+"CHW-RT": 0,
+"CHW-STSP": 0,
+"CHW-FLOW": 0,
+"CHW-VLV-MAX": 0,
+"CH-SUCP": 0,
+"CH-CONDP": 0,
+"CH-SH": 0,
+"EEV-SHSP": 0,
+"EEV-POS": 0,
+"CW-ST": 0,
+"CW-RT": 0,
+"CW-STSP": 0,
+"CW-FLOW": 0,
+"CT-FAN-SPD": 0,
+"CT-FAN-KW": 0,
+"CWP-SPD": 0,
+"CWP-KW": 0,
+"ACC-HPSP": 0,
+"ACC-FAN-SPD": 0,
+"ACC-FAN-KW": 0,
+"SCHW-DP": 0,
+"SCHW-DPSP": 0,
+"SCHWP-SPD": 0,
+"SCHWP-STS": 0,
+"SCHWP-KW": 0,
+"HW-ST": 3,
+"HW-RT": 3,
+"HW-STSP": 3,
+"HW-VLV-MAX": 3,
+"BLR-FIRE": 3,
+"GAS-M": 3,
+"CP-CO": 0,
+"CP-EF-CMD": 0,
+"CP-EF-STS": 0,
+"CP-EF-SPD": 0,
+"CP-SF-SPD": 0,
+"CP-EF-KW": 0,
+"EM-HVAC-KW": 0,
+"EM-HVAC-KWH": 0,
+"EM-BLDG-KWH": 0,
+"TREND": 0,
+"BMS-PROG": 0,
+"STRAT-STS": 0,
+"MV-BASE": 0,
+"KPI-REG": 0,
+"ESC-REG": 0,
+"DASH-ALERT": 0,
+"CMMS-WO": 0
+},
+"site": {
+"name": "Citadines Trafalgar Square, London",
+"cur": "£|en-GB",
+"area": "7280",
+"hours": "168",
+"bench": "131.32",
+"hvac": "59",
+"dem": "0",
+"rate": "0.27"
+}
+}

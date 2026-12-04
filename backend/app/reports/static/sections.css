@@ -1,0 +1,88 @@
+/* Numbered report sections, cover, evidence cards and charts (executive, detailed gap, overview).
+   Also served to the app as frontend/css/report-sections.css (keep the two identical). */
+.rsec{margin-top:26px;display:flex;flex-direction:column;gap:8px}
+.rsec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;border-bottom:2px solid var(--line);padding-bottom:6px}
+.rsec-h h3{margin:0}
+.rsec-n{font-family:var(--f-mono);font-size:12px;font-weight:700;color:#fff;background:var(--blue,#2444D0);border-radius:4px;padding:1px 7px}
+.rcover{border:1px solid var(--line);border-radius:8px;padding:22px 24px;margin-bottom:6px;background:var(--sunk)}
+.rcover h1{margin:4px 0 6px;font-size:28px;line-height:1.15}
+.rcover dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 16px;margin:12px 0 0;font-size:13px}
+.rcover dt{color:var(--muted)}
+.rcover dd{margin:0;word-break:break-all}
+.report .rtoc{display:block}
+.rtoc li{break-inside:avoid;margin-bottom:3px}
+.rtoc{columns:3;column-gap:22px;font-size:12px;color:var(--muted);margin:10px 0 0;padding-left:18px}
+.rkv{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 18px;font-size:13px}
+.rkv div{display:flex;flex-direction:column;border-left:3px solid var(--line);padding-left:8px}
+.rkv span{color:var(--muted);font-size:11.5px}
+.rgauges{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.rgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 26px}
+@media screen and (max-width:860px){.rgrid2{grid-template-columns:1fr}.rtoc{columns:1}}
+.ai-block{border:1px dashed var(--accent);border-radius:6px;padding:10px 14px;background:rgba(114,42,212,.04)}
+.ai-block .ai-lab{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.ai-block p{margin:6px 0}
+.ai-block .cite{font-size:11.5px;color:var(--muted);border-left:2px solid var(--line);padding-left:8px;margin:2px 0 8px}
+.ai-none{border:1px dashed var(--line);border-radius:6px;padding:8px 12px;font-size:12px;color:var(--muted)}
+.nq{font-weight:700;color:var(--warn)}
+.gcards{display:flex;flex-direction:column;gap:10px}
+.gcard{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:5px;padding:10px 12px;break-inside:avoid}
+.gcard.Critical{border-left-color:var(--crit)} .gcard.High{border-left-color:#D9534F} .gcard.Medium{border-left-color:var(--warn)}
+.gcard.Low{border-left-color:#2B7BB9} .gcard.Informational{border-left-color:#9AA0B4}
+.gcard-h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.gcard-h b{font-size:14px}
+.gcard dl{display:grid;grid-template-columns:150px 1fr;gap:3px 12px;margin:8px 0 0;font-size:12.5px}
+.gcard dt{color:var(--muted)}
+.gcard dd{margin:0}
+.gcard .mono{word-break:break-word}
+.gcard dl.gfacts{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.gfacts dt{font-size:11px}
+.gfacts dd{overflow-wrap:anywhere}
+.reg td{vertical-align:top}
+.reg .q{font-size:11.5px;color:var(--muted);font-style:italic}
+.sev-legend{font-size:11.5px;color:var(--muted)}
+.report svg text{font-family:var(--f-body)}
+.rchart{display:block;max-width:960px;height:auto}
+.rchart-box{max-width:440px}
+.rchart-note{margin:4px 0 0;font-size:11.5px}
+.hstack{display:flex;flex-direction:column;gap:8px;margin:4px 0 2px}
+.hstack-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line)}
+.hstack-bar span{display:block;height:100%;min-width:3px}
+.hstack-bar span+span{border-left:2px solid #fff}
+.hstack .legend{gap:6px 16px}
+.hstack .legend b{color:var(--ink);font-weight:600}
+.rmap{display:flex;flex-direction:column;gap:8px}
+.rmap-r{display:flex;align-items:center;gap:12px;break-inside:avoid}
+.rmap-l{flex:0 0 32%;font-size:13px;font-weight:600;line-height:1.3;text-align:right}
+.rmap-t{flex:1;position:relative;height:28px;background:var(--sunk);border-radius:6px}
+.rmap-t span{position:absolute;top:0;height:28px;line-height:28px;padding:0 10px;box-sizing:border-box;border-radius:6px;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92}
+@media screen and (max-width:620px){.rmap-r{flex-direction:column;align-items:stretch;gap:4px}.rmap-l,.rmap-t{flex:none}.rmap-l{text-align:left}}
+/* executive report: three pages (decision summary; performance and roadmap; decisions and assumptions) */
+.xpage+.xpage{margin-top:30px;padding-top:18px;border-top:3px solid var(--line)}
+.xp-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px}
+.xp-h h3{margin:0}
+.xinfo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 18px;margin:0 0 14px;font-size:12.5px}
+.xinfo div{border-left:3px solid var(--line);padding-left:8px;min-width:0}
+.xinfo div.wide{grid-column:span 2}
+.xinfo dt{color:var(--muted);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.xinfo dd{margin:0;overflow-wrap:anywhere}
+.xexec .xkpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.xk .xk-b{font-size:11px;line-height:1.35;color:var(--muted);margin-top:3px;border-top:1px dashed var(--line);padding-top:3px}
+.xk .xk-c{margin-top:4px}
+.xk .xk-c .chip{font-size:10.5px;padding:0 6px}
+.xk .v.nq{font-size:14px}
+.xcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 22px;align-items:start}
+.xcols .xdec{margin-top:8px}
+.xroad td{vertical-align:top;font-size:12.5px}
+.xroad td:nth-child(2){min-width:260px}
+.xrecs{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13px}
+.xsm{font-size:12.5px;gap:4px}
+.xlink{margin-top:12px;border:1px solid var(--accent);border-radius:6px;padding:8px 12px;font-size:13px;background:rgba(114,42,212,.04)}
+.xlink .mono{overflow-wrap:anywhere}
+.xconc{margin-top:12px;border-left:4px solid var(--navy,#1D1B53);padding:2px 0 2px 12px}
+.xconc p{margin:4px 0 0;font-size:14px}
+@media screen and (max-width:860px){.xcols{grid-template-columns:1fr}.xexec .xkpis{grid-template-columns:repeat(2,minmax(0,1fr))}.xinfo{grid-template-columns:repeat(2,minmax(0,1fr))}.xinfo div.wide{grid-column:span 2}.gcard dl.gfacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* detailed gap analysis: logic matrix and verification procedures */
+.xmatrix th.c{text-align:center}
+.xmatrix td.c{text-align:center}
+.xver td{vertical-align:top;font-size:12px}
+.xver td:nth-child(2),.xver td:nth-child(3),.xver td:nth-child(4){min-width:140px}

@@ -1,0 +1,21 @@
+/* Detailed gap analysis print rules, loaded after pdf.css. The report flows continuously like the executive report:
+   no forced page breaks; rows, headings and the layer score bars are never split. */
+.gapr .dimsec{display:block;margin-top:16px}
+.gapr .dimsec>*+*{margin-top:5px}
+.gapr .demo-wm{font-size:44pt;left:8mm;top:110mm}
+/* printed at scale 0.75: 12.5 px is the 7 pt floor for small print */
+.gapr .meta,.gapr .note,.gapr .eyebrow,.gapr th,.gapr .chip,.gapr td.mono,.gapr .gt td.mono,.gapr .layer .nm small,
+.gapr .layer .why,.gapr .bf,.gapr .rep-id,.gapr .bf-meta dd,.gapr .demo-banner,.gapr .bh-b,.gapr .bh-t{font-size:12.5px}
+.gapr .bf-meta{padding:8px 10px;gap:6px 12px}
+.gapr .bf-meta dt{font-size:10px}
+.gapr th{padding:4px 6px}
+.gapr td,.gapr .gt td{padding:2px 6px;line-height:1.25}
+.gapr .chip{padding:1px 6px}
+.gapr p,.gapr .note{max-width:none}
+.gapr h4{margin:8px 0 3px}
+.gapr .layer{padding:3px 0}
+.gapr .layer .why{margin-top:-6px}
+.gapr .rep-head{margin-bottom:8px;padding-bottom:8px}
+.gapr .bf{margin-top:10px;padding-top:6px}
+.gapr .gai,.gapr .rep-head,.gapr .gscores .layer{break-inside:avoid}
+.gapr h4,.gapr .dimsec-h,.gapr .gblk>.meta{break-after:avoid}

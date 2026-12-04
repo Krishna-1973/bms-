@@ -1,0 +1,36 @@
+{# Site and energy details, building constraints, measurement plan and strategy guard-rails. Shared by the executive and the
+   detailed report; every row is read from a document or from the strategy sheet, and carries its source. #}
+{% macro facts_block(v, compact=False) -%}
+{% set site = v.site_rows() %}{% set cons = v.constraint_rows() %}
+<section class="dimsec gblk" id="g-facts"><div class="dimsec-h"><h3>Site facts, constraints and measurement</h3><span class="meta">Read from the electricity report and the building manual; none of it changes a score</span></div>
+{% if site %}
+<h4>Site and energy details</h4>
+<div class="tblwrap"><table><colgroup><col style="width:24%"><col style="width:46%"><col style="width:30%"></colgroup><thead><tr><th>Item</th><th>Value</th><th>Source</th></tr></thead><tbody>
+{% for lab, val, src in site %}<tr><td><b>{{ lab }}</b></td><td>{{ val }}</td><td class="meta">{{ src }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% endif %}
+{% if cons %}
+<h4>Building constraints stated in the manual</h4>
+<div class="tblwrap"><table><colgroup><col style="width:20%"><col style="width:32%"><col style="width:12%"><col style="width:36%"></colgroup><thead><tr><th>Constraint</th><th>What it means</th><th>Affects</th><th>Manual says</th></tr></thead><tbody>
+{% for c in cons %}<tr><td><b>{{ c.title }}</b></td><td>{{ c.detail }}</td><td>{{ c.affects }}</td><td class="meta">“{{ c.quote }}”{% if c.page %} · p.{{ c.page }}{% endif %}</td></tr>
+{% endfor %}</tbody></table></div>
+{% endif %}
+{% set need = v.needed_rows() %}
+{% if need %}
+<h4>Inputs still needed</h4>
+<div class="tblwrap"><table><colgroup><col style="width:24%"><col style="width:24%"><col style="width:52%"></colgroup><thead><tr><th>Input</th><th>Status</th><th>What it holds back</th></tr></thead><tbody>
+{% for lab, st, why in need %}<tr><td><b>{{ lab }}</b></td><td>{{ st }}</td><td>{{ why }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% endif %}
+<h4>Measurement plan</h4>
+<div class="tblwrap"><table><colgroup><col style="width:24%"><col style="width:76%"></colgroup><thead><tr><th>Item</th><th>Plan</th></tr></thead><tbody>
+{% for lab, txt in v.measurement_rows() %}<tr><td><b>{{ lab }}</b></td><td>{{ txt }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% if not compact %}
+<h4>Guard-rails and fallback by strategy</h4>
+<div class="tblwrap"><table><colgroup><col style="width:4%"><col style="width:18%"><col style="width:28%"><col style="width:24%"><col style="width:14%"><col style="width:12%"></colgroup><thead><tr><th>#</th><th>Strategy</th><th>Guard-rail</th><th>Fallback</th><th>Measure of success</th><th>Next step</th></tr></thead><tbody>
+{% for g in v.guard_rows() %}<tr><td class="mono">{{ g.n }}</td><td>{{ g.name }}</td><td>{{ g.guard }}</td><td>{{ g.fb }}</td><td class="meta">{{ g.kpi }}</td><td class="meta">{{ g.next }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% endif %}
+</section>
+{%- endmacro %}

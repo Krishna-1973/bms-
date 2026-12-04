@@ -1,0 +1,1542 @@
+[
+ {
+  "name": "airah_sample",
+  "basis": "AIRAH"
+ },
+ {
+  "name": "g36_sample",
+  "basis": "G36"
+ },
+ {
+  "name": "airah_manual_only",
+  "basis": "AIRAH",
+  "texts": {
+   "bills": ""
+  }
+ },
+ {
+  "name": "airah_capex",
+  "basis": "AIRAH",
+  "finance": {
+   "no_capex": false
+  }
+ },
+ {
+  "name": "airah_capex_custom_finance",
+  "basis": "AIRAH",
+  "finance": {
+   "no_capex": false,
+   "pt": 850,
+   "cx": 6000,
+   "plat": 2.2,
+   "tar": 0,
+   "esc": 3,
+   "disc": 7,
+   "yrs": 15,
+   "grid": 0.68
+  }
+ },
+ {
+  "name": "airah_no_area_no_nabers",
+  "basis": "AIRAH",
+  "site": {
+   "area": null
+  },
+  "nabers": {
+   "on": false
+  }
+ },
+ {
+  "name": "airah_inr_hotel",
+  "basis": "AIRAH",
+  "site": {
+   "currency": "₹|en-IN",
+   "rate": 8.5,
+   "dem": 350,
+   "hours": 120
+  },
+  "nabers": {
+   "type": "180",
+   "ref": 180
+  }
+ },
+ {
+  "name": "airah_gas_water",
+  "basis": "AIRAH",
+  "texts": {
+   "gas": "Month,Gas_kWh,Cost\n2023-01,52000,3692\n2023-02,48500,3443\n2023-03,41000,2911\n2023-04,30500,2166\n2023-05,21000,1491\n2023-06,14500,1030\n2023-07,12000,852\n2023-08,12500,887\n2023-09,18500,1313\n2023-10,29000,2059\n2023-11,40500,2875\n2023-12,50500,3585",
+   "water": "Month,Water_kL,Cost\n2023-01,820,2788\n2023-02,790,2686\n2023-03,860,2924\n2023-04,900,3060\n2023-05,960,3264\n2023-06,1040,3536\n2023-07,1110,3774\n2023-08,1090,3706\n2023-09,990,3366\n2023-10,910,3094\n2023-11,850,2890\n2023-12,830,2822"
+  },
+  "site": {
+   "gas_heat": 70,
+   "tower_w": 40
+  }
+ },
+ {
+  "name": "airah_unmapped",
+  "basis": "AIRAH",
+  "status": "unmapped"
+ },
+ {
+  "name": "airah_pointlist_edits",
+  "basis": "AIRAH",
+  "status": "unmapped",
+  "pointlist": "Point Name\nAHU-1-SAT\nAHU-1 SATSP\nOA-T\nZN-T-L3\nZN-CSP\nCH-1-CHWST\nCHWP-1-VSD\nAHU-1-SF-CMD\nAHU-1-SF-STS\nAHU-1-DSP\nFIRE-ALARM\nSCHED-OCC\nEM-MAIN-KWH",
+  "edits": {
+   "ZN-OCC": {
+    "s": 2,
+    "ref": "AV-301"
+   },
+   "CHW-RT": {
+    "s": 3
+   },
+   "AHU-SAT": {
+    "s": 2
+   }
+  }
+ },
+ {
+  "name": "airah_office_manual",
+  "basis": "AIRAH",
+  "texts": {
+   "bills": "",
+   "manual": "Building description — Harbour Point office tower (base building)\nSeven-storey office with a net lettable area of 12,400 m2. Occupied hours 07:00 to 19:00 Monday to Friday (60 hours per week).\nHeating is provided by two gas-fired boilers serving a heating hot water loop; cooling by two water-cooled centrifugal chillers\nwith a cooling tower. Air handling units with VSD supply fans serve VAV boxes with reheat. Basement carpark exhaust fans run on\na fixed time schedule.\nThe building used 2,150,000 kWh of electricity in the last year at an average cost of 0.24 per kWh. HVAC accounts for about\n52% of site electricity. The BMS controls plant to fixed set-points; there is no optimum start, no economy cycle and no\nchilled water reset. Zone set-point 22.5 °C with a 1 °C deadband."
+  },
+  "status": "unmapped",
+  "pointlist": "Point Name\nAHU-1-SAT\nAHU-1 SATSP\nOA-T\nZN-T-L3\nZN-CSP\nCH-1-CHWST\nCHWP-1-VSD\nAHU-1-SF-CMD\nAHU-1-SF-STS\nAHU-1-DSP\nFIRE-ALARM\nSCHED-OCC\nEM-MAIN-KWH"
+ },
+ {
+  "name": "g36_unmapped",
+  "basis": "G36",
+  "status": "unmapped"
+ },
+ {
+  "name": "g36_clause_status",
+  "basis": "G36",
+  "g36_status": {
+   "st": {
+    "VAV-CO-01": {
+     "s": 1,
+     "ref": "DEV-100 · AV-0",
+     "user": true
+    },
+    "VAV-CO-02": {
+     "s": 1,
+     "ref": "DEV-101 · AV-1",
+     "user": true
+    },
+    "VAV-CO-03": {
+     "s": 1,
+     "ref": "DEV-102 · AV-2",
+     "user": true
+    },
+    "VAV-CO-04": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "VAV-CO-05": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "VAV-CO-08": {
+     "s": 1,
+     "ref": "DEV-107 · AV-7",
+     "user": true
+    },
+    "VAV-RH-01": {
+     "s": 1,
+     "ref": "DEV-108 · AV-8",
+     "user": true
+    },
+    "VAV-RH-02": {
+     "s": 1,
+     "ref": "DEV-109 · AV-9",
+     "user": true
+    },
+    "VAV-RH-03": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "VAV-RH-04": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "VAV-RH-07": {
+     "s": 1,
+     "ref": "DEV-114 · AV-14",
+     "user": true
+    },
+    "VAV-RH-08": {
+     "s": 1,
+     "ref": "DEV-115 · AV-15",
+     "user": true
+    },
+    "VAV-RH-09": {
+     "s": 1,
+     "ref": "DEV-116 · AV-16",
+     "user": true
+    },
+    "VAV-RH-10": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "FPTU-01": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "FPTU-04": {
+     "s": 1,
+     "ref": "DEV-121 · AV-21",
+     "user": true
+    },
+    "FPTU-05": {
+     "s": 1,
+     "ref": "DEV-122 · AV-22",
+     "user": true
+    },
+    "FPTU-06": {
+     "s": 1,
+     "ref": "DEV-123 · AV-23",
+     "user": true
+    },
+    "FPTU-07": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "FPTU-08": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "FPTU-11": {
+     "s": 1,
+     "ref": "DEV-128 · AV-28",
+     "user": true
+    },
+    "FPTU-12": {
+     "s": 1,
+     "ref": "DEV-129 · AV-29",
+     "user": true
+    },
+    "FPTU-13": {
+     "s": 1,
+     "ref": "DEV-130 · AV-30",
+     "user": true
+    },
+    "DD-IN-01": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "DD-IN-02": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "DD-IN-05": {
+     "s": 1,
+     "ref": "DEV-135 · AV-35",
+     "user": true
+    },
+    "DD-IN-06": {
+     "s": 1,
+     "ref": "DEV-136 · AV-36",
+     "user": true
+    },
+    "DD-IN-07": {
+     "s": 1,
+     "ref": "DEV-137 · AV-37",
+     "user": true
+    },
+    "DD-IN-08": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "DD-IN-09": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "DD-DIS-02": {
+     "s": 1,
+     "ref": "DEV-142 · AV-42",
+     "user": true
+    },
+    "DD-DIS-03": {
+     "s": 1,
+     "ref": "DEV-143 · AV-43",
+     "user": true
+    },
+    "DD-DIS-04": {
+     "s": 1,
+     "ref": "DEV-144 · AV-44",
+     "user": true
+    },
+    "DD-DIS-05": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "DD-DIS-06": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "DD-DIS-09": {
+     "s": 1,
+     "ref": "DEV-149 · AV-49",
+     "user": true
+    },
+    "AHU-MZ-01": {
+     "s": 1,
+     "ref": "DEV-150 · AV-50",
+     "user": true
+    },
+    "AHU-MZ-02": {
+     "s": 1,
+     "ref": "DEV-151 · AV-51",
+     "user": true
+    },
+    "AHU-MZ-03": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "AHU-MZ-04": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "AHU-MZ-07": {
+     "s": 1,
+     "ref": "DEV-156 · AV-56",
+     "user": true
+    },
+    "AHU-MZ-08": {
+     "s": 1,
+     "ref": "DEV-157 · AV-57",
+     "user": true
+    },
+    "AHU-MZ-09": {
+     "s": 1,
+     "ref": "DEV-158 · AV-58",
+     "user": true
+    },
+    "AHU-MZ-10": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "AHU-MZ-11": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "AHU-MZ-14": {
+     "s": 1,
+     "ref": "DEV-163 · AV-63",
+     "user": true
+    },
+    "AHU-MZ-15": {
+     "s": 1,
+     "ref": "DEV-164 · AV-64",
+     "user": true
+    },
+    "AHU-MZ-16": {
+     "s": 1,
+     "ref": "DEV-165 · AV-65",
+     "user": true
+    },
+    "AHU-MZ-17": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "AHU-MZ-18": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "AHU-MZ-21": {
+     "s": 1,
+     "ref": "DEV-170 · AV-70",
+     "user": true
+    },
+    "AHU-MZ-22": {
+     "s": 1,
+     "ref": "DEV-171 · AV-71",
+     "user": true
+    },
+    "AHU-MZ-23": {
+     "s": 1,
+     "ref": "DEV-172 · AV-72",
+     "user": true
+    },
+    "AHU-MZ-24": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "AHU-MZ-25": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "AHU-MZ-28": {
+     "s": 1,
+     "ref": "DEV-177 · AV-77",
+     "user": true
+    },
+    "AHU-MZ-29": {
+     "s": 1,
+     "ref": "DEV-178 · AV-78",
+     "user": true
+    },
+    "AHU-MZ-30": {
+     "s": 1,
+     "ref": "DEV-179 · AV-79",
+     "user": true
+    },
+    "AHU-MZ-31": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "AHU-MZ-32": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "AHU-MZ-35": {
+     "s": 1,
+     "ref": "DEV-184 · AV-84",
+     "user": true
+    },
+    "AHU-MZ-36": {
+     "s": 1,
+     "ref": "DEV-185 · AV-85",
+     "user": true
+    },
+    "AHU-DFDD-01": {
+     "s": 1,
+     "ref": "DEV-186 · AV-86",
+     "user": true
+    },
+    "AHU-DFDD-02": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "AHU-DFDD-03": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "AHU-DFDD-06": {
+     "s": 1,
+     "ref": "DEV-191 · AV-91",
+     "user": true
+    },
+    "AHU-DFDD-07": {
+     "s": 1,
+     "ref": "DEV-192 · AV-92",
+     "user": true
+    },
+    "AHU-DFDD-08": {
+     "s": 1,
+     "ref": "DEV-193 · AV-93",
+     "user": true
+    },
+    "AHU-DFDD-09": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "AHU-SZ-01": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "AHU-SZ-04": {
+     "s": 1,
+     "ref": "DEV-198 · AV-98",
+     "user": true
+    },
+    "AHU-SZ-05": {
+     "s": 1,
+     "ref": "DEV-199 · AV-99",
+     "user": true
+    },
+    "AHU-SZ-06": {
+     "s": 1,
+     "ref": "DEV-200 · AV-100",
+     "user": true
+    },
+    "AHU-SZ-07": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "AHU-SZ-08": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "AHU-SZ-11": {
+     "s": 1,
+     "ref": "DEV-205 · AV-105",
+     "user": true
+    },
+    "AHU-SZ-12": {
+     "s": 1,
+     "ref": "DEV-206 · AV-106",
+     "user": true
+    },
+    "AHU-SZ-13": {
+     "s": 1,
+     "ref": "DEV-207 · AV-107",
+     "user": true
+    },
+    "AHU-SZ-14": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "AHU-SZ-15": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "AHU-SZ-18": {
+     "s": 1,
+     "ref": "DEV-212 · AV-112",
+     "user": true
+    },
+    "AHU-SZ-19": {
+     "s": 1,
+     "ref": "DEV-213 · AV-113",
+     "user": true
+    },
+    "AHU-SZ-20": {
+     "s": 1,
+     "ref": "DEV-214 · AV-114",
+     "user": true
+    },
+    "AHU-SZ-21": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "AHU-SZ-22": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "AHU-SZ-25": {
+     "s": 1,
+     "ref": "DEV-219 · AV-119",
+     "user": true
+    },
+    "AHU-SZ-26": {
+     "s": 1,
+     "ref": "DEV-220 · AV-120",
+     "user": true
+    },
+    "AHU-SZ-27": {
+     "s": 1,
+     "ref": "DEV-221 · AV-121",
+     "user": true
+    },
+    "AHU-SZ-28": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "AHU-SZ-29": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "EF-02": {
+     "s": 1,
+     "ref": "DEV-226 · AV-126",
+     "user": true
+    },
+    "EF-03": {
+     "s": 1,
+     "ref": "DEV-227 · AV-127",
+     "user": true
+    },
+    "CHW-01": {
+     "s": 1,
+     "ref": "DEV-228 · AV-128",
+     "user": true
+    },
+    "CHW-02": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "CHW-03": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "CHW-06": {
+     "s": 1,
+     "ref": "DEV-233 · AV-133",
+     "user": true
+    },
+    "CHW-07": {
+     "s": 1,
+     "ref": "DEV-234 · AV-134",
+     "user": true
+    },
+    "CHW-08": {
+     "s": 1,
+     "ref": "DEV-235 · AV-135",
+     "user": true
+    },
+    "CHW-09": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "CHW-10": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "CHW-13": {
+     "s": 1,
+     "ref": "DEV-240 · AV-140",
+     "user": true
+    },
+    "CHW-14": {
+     "s": 1,
+     "ref": "DEV-241 · AV-141",
+     "user": true
+    },
+    "CHW-15": {
+     "s": 1,
+     "ref": "DEV-242 · AV-142",
+     "user": true
+    },
+    "CHW-16": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "CHW-17": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "CHW-20": {
+     "s": 1,
+     "ref": "DEV-247 · AV-147",
+     "user": true
+    },
+    "CHW-21": {
+     "s": 1,
+     "ref": "DEV-248 · AV-148",
+     "user": true
+    },
+    "CHW-22": {
+     "s": 1,
+     "ref": "DEV-249 · AV-149",
+     "user": true
+    },
+    "CHW-23": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "CHW-24": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "CHW-27": {
+     "s": 1,
+     "ref": "DEV-254 · AV-154",
+     "user": true
+    },
+    "CHW-28": {
+     "s": 1,
+     "ref": "DEV-255 · AV-155",
+     "user": true
+    },
+    "CHW-29": {
+     "s": 1,
+     "ref": "DEV-256 · AV-156",
+     "user": true
+    },
+    "CHW-30": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "CHW-31": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "CHW-34": {
+     "s": 1,
+     "ref": "DEV-261 · AV-161",
+     "user": true
+    },
+    "CHW-35": {
+     "s": 1,
+     "ref": "DEV-262 · AV-162",
+     "user": true
+    },
+    "CHW-36": {
+     "s": 1,
+     "ref": "DEV-263 · AV-163",
+     "user": true
+    },
+    "CHW-37": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "CHW-38": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "CHW-41": {
+     "s": 1,
+     "ref": "DEV-268 · AV-168",
+     "user": true
+    },
+    "CHW-42": {
+     "s": 1,
+     "ref": "DEV-269 · AV-169",
+     "user": true
+    },
+    "CHW-43": {
+     "s": 1,
+     "ref": "DEV-270 · AV-170",
+     "user": true
+    },
+    "CHW-44": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "CHW-45": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "CHW-48": {
+     "s": 1,
+     "ref": "DEV-275 · AV-175",
+     "user": true
+    },
+    "CHW-49": {
+     "s": 1,
+     "ref": "DEV-276 · AV-176",
+     "user": true
+    },
+    "CHW-50": {
+     "s": 1,
+     "ref": "DEV-277 · AV-177",
+     "user": true
+    },
+    "CHW-51": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "CHW-52": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "CHW-55": {
+     "s": 1,
+     "ref": "DEV-282 · AV-182",
+     "user": true
+    },
+    "CHW-56": {
+     "s": 1,
+     "ref": "DEV-283 · AV-183",
+     "user": true
+    },
+    "CHW-57": {
+     "s": 1,
+     "ref": "DEV-284 · AV-184",
+     "user": true
+    },
+    "CHW-58": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "CHW-59": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "CHW-62": {
+     "s": 1,
+     "ref": "DEV-289 · AV-189",
+     "user": true
+    },
+    "CHW-63": {
+     "s": 1,
+     "ref": "DEV-290 · AV-190",
+     "user": true
+    },
+    "CHW-64": {
+     "s": 1,
+     "ref": "DEV-291 · AV-191",
+     "user": true
+    },
+    "CHW-65": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "CHW-66": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "CHW-69": {
+     "s": 1,
+     "ref": "DEV-296 · AV-196",
+     "user": true
+    },
+    "CHW-70": {
+     "s": 1,
+     "ref": "DEV-297 · AV-197",
+     "user": true
+    },
+    "CHW-71": {
+     "s": 1,
+     "ref": "DEV-298 · AV-198",
+     "user": true
+    },
+    "CHW-72": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "CHW-73": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "CHW-76": {
+     "s": 1,
+     "ref": "DEV-303 · AV-203",
+     "user": true
+    },
+    "HW-01": {
+     "s": 1,
+     "ref": "DEV-304 · AV-204",
+     "user": true
+    },
+    "HW-02": {
+     "s": 1,
+     "ref": "DEV-305 · AV-205",
+     "user": true
+    },
+    "HW-03": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "HW-04": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "HW-07": {
+     "s": 1,
+     "ref": "DEV-310 · AV-210",
+     "user": true
+    },
+    "HW-08": {
+     "s": 1,
+     "ref": "DEV-311 · AV-211",
+     "user": true
+    },
+    "HW-09": {
+     "s": 1,
+     "ref": "DEV-312 · AV-212",
+     "user": true
+    },
+    "HW-10": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "HW-11": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "HW-14": {
+     "s": 1,
+     "ref": "DEV-317 · AV-217",
+     "user": true
+    },
+    "HW-15": {
+     "s": 1,
+     "ref": "DEV-318 · AV-218",
+     "user": true
+    },
+    "HW-16": {
+     "s": 1,
+     "ref": "DEV-319 · AV-219",
+     "user": true
+    },
+    "HW-17": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "HW-18": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "HW-21": {
+     "s": 1,
+     "ref": "DEV-324 · AV-224",
+     "user": true
+    },
+    "HW-22": {
+     "s": 1,
+     "ref": "DEV-325 · AV-225",
+     "user": true
+    },
+    "HW-23": {
+     "s": 1,
+     "ref": "DEV-326 · AV-226",
+     "user": true
+    },
+    "FCU-01": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "FCU-02": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "FCU-05": {
+     "s": 1,
+     "ref": "DEV-331 · AV-231",
+     "user": true
+    },
+    "FCU-06": {
+     "s": 1,
+     "ref": "DEV-332 · AV-232",
+     "user": true
+    },
+    "FCU-07": {
+     "s": 1,
+     "ref": "DEV-333 · AV-233",
+     "user": true
+    },
+    "FCU-08": {
+     "s": 3,
+     "ref": "",
+     "user": true
+    },
+    "FCU-09": {
+     "s": 0,
+     "ref": "",
+     "user": false
+    },
+    "FCU-12": {
+     "s": 1,
+     "ref": "DEV-338 · AV-238",
+     "user": true
+    },
+    "FCU-13": {
+     "s": 1,
+     "ref": "DEV-339 · AV-239",
+     "user": true
+    },
+    "FCU-14": {
+     "s": 1,
+     "ref": "DEV-340 · AV-240",
+     "user": true
+    }
+   },
+   "cst": {
+    "G36-5.1.1": "Pass",
+    "G36-5.1.2": "Fail",
+    "G36-5.1.3": "Not started",
+    "G36-5.1.4": "Pre-functional OK",
+    "G36-5.1.5.1": "Pass",
+    "G36-5.1.5.2": "Fail",
+    "G36-5.1.6": "Not started",
+    "G36-5.1.7": "Pre-functional OK",
+    "G36-5.1.8.1": "Pass",
+    "G36-5.1.8.2": "Fail",
+    "G36-5.1.9": "Not started",
+    "G36-5.1.10": "Pre-functional OK",
+    "G36-5.1.12.1": "Pass",
+    "G36-5.1.12.2": "Fail",
+    "G36-5.1.12.3": "Not started",
+    "G36-5.1.12.4": "Pre-functional OK",
+    "G36-5.1.13.1": "Pass",
+    "G36-5.1.13.2": "Fail",
+    "G36-5.1.14.1": "Not started",
+    "G36-5.1.14.2": "Pre-functional OK",
+    "G36-5.1.14.4": "Pass",
+    "G36-5.1.15.1": "Fail",
+    "G36-5.1.15.2": "Not started",
+    "G36-5.1.15.3": "Pre-functional OK",
+    "G36-5.1.15.5": "Pass",
+    "G36-5.1.16": "Fail",
+    "G36-5.1.17.1": "Not started",
+    "G36-5.1.17.2": "Pre-functional OK",
+    "G36-5.1.18.1": "Pass",
+    "G36-5.1.18.2": "Fail",
+    "G36-5.1.19.1": "Not started",
+    "G36-5.1.19.2": "Pre-functional OK",
+    "G36-5.1.19.4": "Pass",
+    "G36-5.1.19.5": "Fail",
+    "G36-5.1.19.6": "Not started",
+    "G36-5.1.19.7": "Pre-functional OK",
+    "G36-5.2.1.1": "Pass",
+    "G36-5.2.1.2": "Fail",
+    "G36-5.2.1.3": "Not started",
+    "G36-5.2.1.4": "Pre-functional OK",
+    "G36-5.2.2.2": "Pass",
+    "G36-5.2.2.3": "Fail",
+    "G36-5.3.1": "Not started",
+    "G36-5.3.2.1": "Pre-functional OK",
+    "G36-5.3.2.3": "Pass",
+    "G36-5.3.2.4": "Fail",
+    "G36-5.3.2.5": "Not started",
+    "G36-5.3.2.6": "Pre-functional OK",
+    "G36-5.3.2.8": "Pass",
+    "G36-5.3.2.9": "Fail",
+    "G36-5.3.2.10": "Not started",
+    "G36-5.3.3": "Pre-functional OK",
+    "G36-5.3.4.2": "Pass",
+    "G36-5.3.4.3": "Fail",
+    "G36-5.3.4.4": "Not started",
+    "G36-5.3.4.5": "Pre-functional OK",
+    "G36-5.3.5.2": "Pass",
+    "G36-5.3.5.3": "Fail",
+    "G36-5.3.6.1": "Not started",
+    "G36-5.4.1": "Pre-functional OK",
+    "G36-5.4.3": "Pass",
+    "G36-5.4.4": "Fail",
+    "G36-5.4.5": "Not started",
+    "G36-5.4.6": "Pre-functional OK",
+    "G36-5.4.6.2": "Pass",
+    "G36-5.4.6.3": "Fail",
+    "G36-5.4.6.4": "Not started",
+    "G36-5.4.6.5": "Pre-functional OK",
+    "G36-5.5.2": "Pass",
+    "G36-5.5.3": "Fail",
+    "G36-5.5.4": "Not started",
+    "G36-5.5.5": "Pre-functional OK",
+    "G36-5.5.5.2": "Pass",
+    "G36-5.5.5.3": "Fail",
+    "G36-5.5.5.4": "Not started",
+    "G36-5.5.6.1": "Pre-functional OK",
+    "G36-5.5.6.3": "Pass",
+    "G36-5.5.7": "Fail",
+    "G36-5.5.8.1": "Not started",
+    "G36-5.5.8.2": "Pre-functional OK",
+    "G36-5.6.2": "Pass",
+    "G36-5.6.3": "Fail",
+    "G36-5.6.4": "Not started",
+    "G36-5.6.5": "Pre-functional OK",
+    "G36-5.6.5.2": "Pass",
+    "G36-5.6.5.3": "Fail",
+    "G36-5.6.5.4": "Not started",
+    "G36-5.6.5.5": "Pre-functional OK",
+    "G36-5.6.6.2": "Pass",
+    "G36-5.6.6.3": "Fail",
+    "G36-5.6.6.4": "Not started",
+    "G36-5.6.6.5": "Pre-functional OK",
+    "G36-5.6.8.1": "Pass",
+    "G36-5.6.8.2": "Fail",
+    "G36-5.6.8.3": "Not started",
+    "G36-5.6.8.4": "Pre-functional OK",
+    "G36-5.7.2": "Pass",
+    "G36-5.7.3": "Fail",
+    "G36-5.7.4": "Not started",
+    "G36-5.7.5": "Pre-functional OK",
+    "G36-5.7.5.2": "Pass",
+    "G36-5.7.5.3": "Fail",
+    "G36-5.7.5.4": "Not started",
+    "G36-5.7.5.5": "Pre-functional OK",
+    "G36-5.7.6.2": "Pass",
+    "G36-5.7.6.3": "Fail",
+    "G36-5.7.6.4": "Not started",
+    "G36-5.7.6.5": "Pre-functional OK",
+    "G36-5.7.7": "Pass",
+    "G36-5.7.8.1": "Fail",
+    "G36-5.7.8.2": "Not started",
+    "G36-5.7.8.3": "Pre-functional OK",
+    "G36-5.8.1": "Pass",
+    "G36-5.8.2": "Fail",
+    "G36-5.8.3": "Not started",
+    "G36-5.8.3.1": "Pre-functional OK",
+    "G36-5.8.5": "Pass",
+    "G36-5.8.5.1": "Fail",
+    "G36-5.8.5.2": "Not started",
+    "G36-5.8.5.3": "Pre-functional OK",
+    "G36-5.8.5.5": "Pass",
+    "G36-5.8.6.1": "Fail",
+    "G36-5.8.6.2": "Not started",
+    "G36-5.8.6.3": "Pre-functional OK",
+    "G36-5.8.6.5": "Pass",
+    "G36-5.8.6.6": "Fail",
+    "G36-5.8.7": "Not started",
+    "G36-5.8.8.1": "Pre-functional OK",
+    "G36-5.8.8.3": "Pass",
+    "G36-5.8.8.4": "Fail",
+    "G36-5.9.1": "Not started",
+    "G36-5.9.2": "Pre-functional OK",
+    "G36-5.9.4": "Pass",
+    "G36-5.9.5": "Fail",
+    "G36-5.9.5.1": "Not started",
+    "G36-5.9.5.2": "Pre-functional OK",
+    "G36-5.9.5.4": "Pass",
+    "G36-5.9.5.5": "Fail",
+    "G36-5.9.6.1": "Not started",
+    "G36-5.9.6.2": "Pre-functional OK",
+    "G36-5.9.6.4": "Pass",
+    "G36-5.9.6.5": "Fail",
+    "G36-5.9.6.6": "Not started",
+    "G36-5.9.7": "Pre-functional OK",
+    "G36-5.9.8.2": "Pass",
+    "G36-5.9.8.3": "Fail",
+    "G36-5.9.8.4": "Not started",
+    "G36-5.10.1": "Pre-functional OK",
+    "G36-5.10.3": "Pass",
+    "G36-5.10.4": "Fail",
+    "G36-5.10.5": "Not started",
+    "G36-5.10.5.1": "Pre-functional OK",
+    "G36-5.10.5.3": "Pass",
+    "G36-5.10.5.4": "Fail",
+    "G36-5.10.5.5": "Not started",
+    "G36-5.10.6.1": "Pre-functional OK",
+    "G36-5.10.6.3": "Pass",
+    "G36-5.10.6.4": "Fail",
+    "G36-5.10.6.5": "Not started",
+    "G36-5.10.6.6": "Pre-functional OK",
+    "G36-5.10.8.1": "Pass",
+    "G36-5.10.8.2": "Fail",
+    "G36-5.10.8.3": "Not started",
+    "G36-5.10.8.4": "Pre-functional OK",
+    "G36-5.11.2": "Pass",
+    "G36-5.11.3": "Fail",
+    "G36-5.11.4": "Not started",
+    "G36-5.11.5": "Pre-functional OK",
+    "G36-5.11.5.2": "Pass",
+    "G36-5.11.5.3": "Fail",
+    "G36-5.11.6.1": "Not started",
+    "G36-5.11.6.2": "Pre-functional OK",
+    "G36-5.11.7": "Pass",
+    "G36-5.11.8.1": "Fail",
+    "G36-5.11.8.2": "Not started",
+    "G36-5.11.8.3": "Pre-functional OK",
+    "G36-5.11.8.5": "Pass",
+    "G36-5.12.1": "Fail",
+    "G36-5.12.2": "Not started",
+    "G36-5.12.3": "Pre-functional OK",
+    "G36-5.12.5": "Pass",
+    "G36-5.12.5.1": "Fail",
+    "G36-5.12.5.2": "Not started",
+    "G36-5.12.6.1": "Pre-functional OK",
+    "G36-5.12.6.3": "Pass",
+    "G36-5.12.7": "Fail",
+    "G36-5.12.8.1": "Not started",
+    "G36-5.12.8.2": "Pre-functional OK",
+    "G36-5.12.8.4": "Pass",
+    "G36-5.12.8.5": "Fail",
+    "G36-5.13.1": "Not started",
+    "G36-5.13.2": "Pre-functional OK",
+    "G36-5.13.4": "Pass",
+    "G36-5.13.5": "Fail",
+    "G36-5.13.5.1": "Not started",
+    "G36-5.13.5.2": "Pre-functional OK",
+    "G36-5.13.6.2": "Pass",
+    "G36-5.13.6.3": "Fail",
+    "G36-5.13.7": "Not started",
+    "G36-5.13.8.1": "Pre-functional OK",
+    "G36-5.13.8.3": "Pass",
+    "G36-5.13.8.4": "Fail",
+    "G36-5.13.8.5": "Not started",
+    "G36-5.14.1": "Pre-functional OK",
+    "G36-5.14.3": "Pass",
+    "G36-5.14.4": "Fail",
+    "G36-5.14.5": "Not started",
+    "G36-5.14.5.1": "Pre-functional OK",
+    "G36-5.14.6.1": "Pass",
+    "G36-5.14.6.2": "Fail",
+    "G36-5.14.6.3": "Not started",
+    "G36-5.14.7": "Pre-functional OK",
+    "G36-5.14.8.2": "Pass",
+    "G36-5.14.8.3": "Fail",
+    "G36-5.14.8.4": "Not started",
+    "G36-5.14.8.5": "Pre-functional OK",
+    "G36-5.16.1.1": "Pass",
+    "G36-5.16.1.2": "Fail",
+    "G36-5.16.1.3": "Not started",
+    "G36-5.16.2.1": "Pre-functional OK",
+    "G36-5.16.2.3": "Pass",
+    "G36-5.16.3.1": "Fail",
+    "G36-5.16.3.2": "Not started",
+    "G36-5.16.4.1": "Pre-functional OK",
+    "G36-5.16.4.3": "Pass",
+    "G36-5.16.4.4": "Fail",
+    "G36-5.16.5.1": "Not started",
+    "G36-5.16.5.2": "Pre-functional OK",
+    "G36-5.16.5.4": "Pass",
+    "G36-5.16.6.1": "Fail",
+    "G36-5.16.6.2": "Not started",
+    "G36-5.16.6.3": "Pre-functional OK",
+    "G36-5.16.8.1": "Pass",
+    "G36-5.16.8.2": "Fail",
+    "G36-5.16.9.1": "Not started",
+    "G36-5.16.9.2": "Pre-functional OK",
+    "G36-5.16.9.4": "Pass",
+    "G36-5.16.9.5": "Fail",
+    "G36-5.16.9.6": "Not started",
+    "G36-5.16.9.7": "Pre-functional OK",
+    "G36-5.16.10.1": "Pass",
+    "G36-5.16.10.2": "Fail",
+    "G36-5.16.10.3": "Not started",
+    "G36-5.16.10.4": "Pre-functional OK",
+    "G36-5.16.11.1": "Pass",
+    "G36-5.16.11.2": "Fail",
+    "G36-5.16.11.3": "Not started",
+    "G36-5.16.11.4": "Pre-functional OK",
+    "G36-5.16.12.1": "Pass",
+    "G36-5.16.12.2": "Fail",
+    "G36-5.16.12.3": "Not started",
+    "G36-5.16.13.1": "Pre-functional OK",
+    "G36-5.16.13.3": "Pass",
+    "G36-5.16.13.4": "Fail",
+    "G36-5.16.13.5": "Not started",
+    "G36-5.16.14.1": "Pre-functional OK",
+    "G36-5.16.14.3": "Pass",
+    "G36-5.16.14.4": "Fail",
+    "G36-5.16.14.5": "Not started",
+    "G36-5.16.14.6": "Pre-functional OK",
+    "G36-5.16.14.8": "Pass",
+    "G36-5.16.14.9": "Fail",
+    "G36-5.16.14.10": "Not started",
+    "G36-5.16.14.11": "Pre-functional OK",
+    "G36-5.16.14.13": "Pass",
+    "G36-5.16.14.14": "Fail",
+    "G36-5.16.14.15": "Not started",
+    "G36-5.16.15": "Pre-functional OK",
+    "G36-5.16.16.2": "Pass",
+    "G36-5.16.16.3": "Fail",
+    "G36-5.16.16.4": "Not started",
+    "G36-5.17.1.1": "Pre-functional OK",
+    "G36-5.17.1.3": "Pass",
+    "G36-5.17.2.1": "Fail",
+    "G36-5.17.2.2": "Not started",
+    "G36-5.17.2.3": "Pre-functional OK",
+    "G36-5.17.3.2": "Pass",
+    "G36-5.17.3.3": "Fail",
+    "G36-5.17.4.1": "Not started",
+    "G36-5.17.4.2": "Pre-functional OK",
+    "G36-5.17.4.4": "Pass",
+    "G36-5.17.4.5": "Fail",
+    "G36-5.17.4.6": "Not started",
+    "G36-5.17.4.7": "Pre-functional OK",
+    "G36-5.17.4.9": "Pass",
+    "G36-5.17.4.10": "Fail",
+    "G36-5.17.5": "Not started",
+    "G36-5.17.6.1": "Pre-functional OK",
+    "G36-5.18.1": "Pass",
+    "G36-5.18.2": "Fail",
+    "G36-5.18.3": "Not started",
+    "G36-5.18.4.1": "Pre-functional OK",
+    "G36-5.18.4.3": "Pass",
+    "G36-5.18.4.4": "Fail",
+    "G36-5.18.4.5": "Not started",
+    "G36-5.18.4.6": "Pre-functional OK",
+    "G36-5.18.5.2": "Pass",
+    "G36-5.18.5.3": "Fail",
+    "G36-5.18.6.1": "Not started",
+    "G36-5.18.6.2": "Pre-functional OK",
+    "G36-5.18.7.1": "Pass",
+    "G36-5.18.7.2": "Fail",
+    "G36-5.18.7.3": "Not started",
+    "G36-5.18.8": "Pre-functional OK",
+    "G36-5.18.8.2": "Pass",
+    "G36-5.18.9.1": "Fail",
+    "G36-5.18.10.1": "Not started",
+    "G36-5.18.10.2": "Pre-functional OK",
+    "G36-5.18.11.2": "Pass",
+    "G36-5.18.11.3": "Fail",
+    "G36-5.18.12.1": "Not started",
+    "G36-5.18.12.2": "Pre-functional OK",
+    "G36-5.18.13.1": "Pass",
+    "G36-5.18.13.2": "Fail",
+    "G36-5.18.13.3": "Not started",
+    "G36-5.18.13.4": "Pre-functional OK",
+    "G36-5.18.13.6": "Pass",
+    "G36-5.18.13.7": "Fail",
+    "G36-5.18.13.8": "Not started",
+    "G36-5.18.13.9": "Pre-functional OK",
+    "G36-5.18.13.11": "Pass",
+    "G36-5.18.13.12": "Fail",
+    "G36-5.18.13.13": "Not started",
+    "G36-5.18.14": "Pre-functional OK",
+    "G36-5.18.15.2": "Pass",
+    "G36-5.18.15.3": "Fail",
+    "G36-5.18.15.4": "Not started",
+    "G36-5.19.1.1": "Pre-functional OK",
+    "G36-5.19.2.2": "Pass",
+    "G36-5.20.1": "Fail",
+    "G36-5.20.2.1": "Not started",
+    "G36-5.20.2.2": "Pre-functional OK",
+    "G36-5.20.2.4": "Pass",
+    "G36-5.20.2.5": "Fail",
+    "G36-5.20.2.6": "Not started",
+    "G36-5.20.2.7": "Pre-functional OK",
+    "G36-5.20.3.2": "Pass",
+    "G36-5.20.3.3": "Fail",
+    "G36-5.20.3.4": "Not started",
+    "G36-5.20.3.5": "Pre-functional OK",
+    "G36-5.20.3.7": "Pass",
+    "G36-5.20.3.8": "Fail",
+    "G36-5.20.3.9": "Not started",
+    "G36-5.20.3.10": "Pre-functional OK",
+    "G36-5.20.4.1": "Pass",
+    "G36-5.20.4.2": "Fail",
+    "G36-5.20.4.3": "Not started",
+    "G36-5.20.4.4": "Pre-functional OK",
+    "G36-5.20.4.6": "Pass",
+    "G36-5.20.4.7": "Fail",
+    "G36-5.20.4.8": "Not started",
+    "G36-5.20.4.9": "Pre-functional OK",
+    "G36-5.20.4.11": "Pass",
+    "G36-5.20.4.12": "Fail",
+    "G36-5.20.4.13": "Not started",
+    "G36-5.20.4.14": "Pre-functional OK",
+    "G36-5.20.4.16": "Pass",
+    "G36-5.20.4.17": "Fail",
+    "G36-5.20.4.18": "Not started",
+    "G36-5.20.4.19": "Pre-functional OK",
+    "G36-5.20.4.21": "Pass",
+    "G36-5.20.4.22": "Fail",
+    "G36-5.20.4.23": "Not started",
+    "G36-5.20.4.24": "Pre-functional OK",
+    "G36-5.20.4.26": "Pass",
+    "G36-5.20.4.27": "Fail",
+    "G36-5.20.4.28": "Not started",
+    "G36-5.20.4.29": "Pre-functional OK",
+    "G36-5.20.4.31": "Pass",
+    "G36-5.20.4.32": "Fail",
+    "G36-5.20.4.33": "Not started",
+    "G36-5.20.4.34": "Pre-functional OK",
+    "G36-5.20.5.1": "Pass",
+    "G36-5.20.5.2": "Fail",
+    "G36-5.20.5.3": "Not started",
+    "G36-5.20.5.4": "Pre-functional OK",
+    "G36-5.20.5.6": "Pass",
+    "G36-5.20.5.7": "Fail",
+    "G36-5.20.5.8": "Not started",
+    "G36-5.20.6.1": "Pre-functional OK",
+    "G36-5.20.6.3": "Pass",
+    "G36-5.20.6.4": "Fail",
+    "G36-5.20.6.5": "Not started",
+    "G36-5.20.6.6": "Pre-functional OK",
+    "G36-5.20.6.8": "Pass",
+    "G36-5.20.6.9": "Fail",
+    "G36-5.20.6.10": "Not started",
+    "G36-5.20.6.11": "Pre-functional OK",
+    "G36-5.20.6.13": "Pass",
+    "G36-5.20.6.14": "Fail",
+    "G36-5.20.6.15": "Not started",
+    "G36-5.20.6.16": "Pre-functional OK",
+    "G36-5.20.6.18": "Pass",
+    "G36-5.20.6.19": "Fail",
+    "G36-5.20.7.1": "Not started",
+    "G36-5.20.7.2": "Pre-functional OK",
+    "G36-5.20.7.4": "Pass",
+    "G36-5.20.8.1": "Fail",
+    "G36-5.20.8.2": "Not started",
+    "G36-5.20.8.3": "Pre-functional OK",
+    "G36-5.20.9.1": "Pass",
+    "G36-5.20.9.2": "Fail",
+    "G36-5.20.9.3": "Not started",
+    "G36-5.20.9.4": "Pre-functional OK",
+    "G36-5.20.9.6": "Pass",
+    "G36-5.20.9.7": "Fail",
+    "G36-5.20.9.8": "Not started",
+    "G36-5.20.10.1": "Pre-functional OK",
+    "G36-5.20.10.3": "Pass",
+    "G36-5.20.10.4": "Fail",
+    "G36-5.20.10.5": "Not started",
+    "G36-5.20.10.6": "Pre-functional OK",
+    "G36-5.20.11.1": "Pass",
+    "G36-5.20.12.1": "Fail",
+    "G36-5.20.12.2": "Not started",
+    "G36-5.20.12.3": "Pre-functional OK",
+    "G36-5.20.14.1": "Pass",
+    "G36-5.20.14.2": "Fail",
+    "G36-5.20.15.1": "Not started",
+    "G36-5.20.15.2": "Pre-functional OK",
+    "G36-5.20.16.2": "Pass",
+    "G36-5.20.16.3": "Fail",
+    "G36-5.20.16.4": "Not started",
+    "G36-5.20.16.5": "Pre-functional OK",
+    "G36-5.20.16.7": "Pass",
+    "G36-5.20.17.1": "Fail",
+    "G36-5.20.17.2": "Not started",
+    "G36-5.20.17.3": "Pre-functional OK",
+    "G36-5.20.17.5": "Pass",
+    "G36-5.20.17.6": "Fail",
+    "G36-5.20.17.7": "Not started",
+    "G36-5.20.17.8": "Pre-functional OK",
+    "G36-5.20.17.10": "Pass",
+    "G36-5.20.17.11": "Fail",
+    "G36-5.20.17.12": "Not started",
+    "G36-5.20.18.1": "Pre-functional OK",
+    "G36-5.20.18.3": "Pass",
+    "G36-5.20.18.4": "Fail",
+    "G36-5.20.18.5": "Not started",
+    "G36-5.20.18.6": "Pre-functional OK",
+    "G36-5.20.18.8": "Pass",
+    "G36-5.20.18.9": "Fail",
+    "G36-5.20.18.10": "Not started",
+    "G36-5.20.18.11": "Pre-functional OK",
+    "G36-5.20.18.13": "Pass",
+    "G36-5.21.1": "Fail",
+    "G36-5.21.2.1": "Not started",
+    "G36-5.21.2.2": "Pre-functional OK",
+    "G36-5.21.2.4": "Pass",
+    "G36-5.21.2.5": "Fail",
+    "G36-5.21.3.1": "Not started",
+    "G36-5.21.3.2": "Pre-functional OK",
+    "G36-5.21.3.4": "Pass",
+    "G36-5.21.3.5": "Fail",
+    "G36-5.21.3.6": "Not started",
+    "G36-5.21.3.7": "Pre-functional OK",
+    "G36-5.21.3.9": "Pass",
+    "G36-5.21.3.10": "Fail",
+    "G36-5.21.3.11": "Not started",
+    "G36-5.21.3.12": "Pre-functional OK",
+    "G36-5.21.3.14": "Pass",
+    "G36-5.21.3.15": "Fail",
+    "G36-5.21.3.16": "Not started",
+    "G36-5.21.3.17": "Pre-functional OK",
+    "G36-5.21.4.2": "Pass",
+    "G36-5.21.4.3": "Fail",
+    "G36-5.21.5.1": "Not started",
+    "G36-5.21.5.2": "Pre-functional OK",
+    "G36-5.21.5.4": "Pass",
+    "G36-5.21.5.5": "Fail",
+    "G36-5.21.5.6": "Not started",
+    "G36-5.21.5.7": "Pre-functional OK",
+    "G36-5.21.6.1": "Pass",
+    "G36-5.21.6.2": "Fail",
+    "G36-5.21.6.3": "Not started",
+    "G36-5.21.6.4": "Pre-functional OK",
+    "G36-5.21.6.6": "Pass",
+    "G36-5.21.6.7": "Fail",
+    "G36-5.21.6.8": "Not started",
+    "G36-5.21.6.9": "Pre-functional OK",
+    "G36-5.21.6.11": "Pass",
+    "G36-5.21.6.12": "Fail",
+    "G36-5.21.6.13": "Not started",
+    "G36-5.21.6.14": "Pre-functional OK",
+    "G36-5.21.6.16": "Pass",
+    "G36-5.21.6.17": "Fail",
+    "G36-5.21.7.1": "Not started",
+    "G36-5.21.7.2": "Pre-functional OK",
+    "G36-5.21.7.4": "Pass",
+    "G36-5.21.7.5": "Fail",
+    "G36-5.21.7.6": "Not started",
+    "G36-5.21.7.7": "Pre-functional OK",
+    "G36-5.21.7.9": "Pass",
+    "G36-5.21.7.10": "Fail",
+    "G36-5.21.7.11": "Not started",
+    "G36-5.21.8.1": "Pre-functional OK",
+    "G36-5.21.8.3": "Pass",
+    "G36-5.21.8.4": "Fail",
+    "G36-5.21.8.5": "Not started",
+    "G36-5.21.8.6": "Pre-functional OK",
+    "G36-5.21.9.2": "Pass",
+    "G36-5.21.9.3": "Fail",
+    "G36-5.21.9.4": "Not started",
+    "G36-5.21.9.5": "Pre-functional OK",
+    "G36-5.21.9.7": "Pass",
+    "G36-5.21.10.1": "Fail",
+    "G36-5.21.10.2": "Not started",
+    "G36-5.21.10.3": "Pre-functional OK",
+    "G36-5.21.10.5": "Pass",
+    "G36-5.21.10.6": "Fail",
+    "G36-5.21.10.7": "Not started",
+    "G36-5.21.10.8": "Pre-functional OK",
+    "G36-5.21.11.2": "Pass",
+    "G36-5.21.11.3": "Fail",
+    "G36-5.21.11.4": "Not started",
+    "G36-5.21.11.5": "Pre-functional OK",
+    "G36-5.21.11.7": "Pass",
+    "G36-5.21.11.8": "Fail",
+    "G36-5.21.11.9": "Not started",
+    "G36-5.21.11.10": "Pre-functional OK",
+    "G36-5.21.11.12": "Pass",
+    "G36-5.21.11.13": "Fail",
+    "G36-5.22.1": "Not started",
+    "G36-5.22.2": "Pre-functional OK",
+    "G36-5.22.4.1": "Pass",
+    "G36-5.22.4.2": "Fail",
+    "G36-5.22.4.3": "Not started",
+    "G36-5.22.5.1": "Pre-functional OK",
+    "G36-5.22.5.3": "Pass",
+    "G36-5.22.6.1": "Fail",
+    "G36-5.22.6.2": "Not started",
+    "G36-5.22.6.3": "Pre-functional OK",
+    "G36-5.22.6.5": "Pass",
+    "G36-5.22.6.6": "Fail",
+    "G36-5.22.6.7": "Not started",
+    "G36-5.22.6.8": "Pre-functional OK",
+    "G36-5.22.6.10": "Pass",
+    "G36-5.22.6.11": "Fail",
+    "G36-5.22.6.12": "Not started",
+    "G36-5.22.6.13": "Pre-functional OK",
+    "G36-5.22.8.1": "Pass",
+    "G36-5.22.8.2": "Fail",
+    "G36-5.22.8.3": "Not started",
+    "G36-5.22.8.4": "Pre-functional OK"
+   }
+  }
+ },
+ {
+  "name": "g36_office_capex",
+  "basis": "G36",
+  "texts": {
+   "manual": "Building description — Harbour Point office tower (base building)\nSeven-storey office with a net lettable area of 12,400 m2. Occupied hours 07:00 to 19:00 Monday to Friday (60 hours per week).\nHeating is provided by two gas-fired boilers serving a heating hot water loop; cooling by two water-cooled centrifugal chillers\nwith a cooling tower. Air handling units with VSD supply fans serve VAV boxes with reheat. Basement carpark exhaust fans run on\na fixed time schedule.\nThe building used 2,150,000 kWh of electricity in the last year at an average cost of 0.24 per kWh. HVAC accounts for about\n52% of site electricity. The BMS controls plant to fixed set-points; there is no optimum start, no economy cycle and no\nchilled water reset. Zone set-point 22.5 °C with a 1 °C deadband."
+  },
+  "finance": {
+   "no_capex": false
+  }
+ }
+]

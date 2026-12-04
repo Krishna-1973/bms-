@@ -1,0 +1,64 @@
+{% from "_macros.html" import brand_foot %}
+{% from "_sections.html" import section, building_overview, documents_table, status_summary, gap_summary_table %}
+{% set R = v.R %}
+<article class="report brand xr" id="rep3">
+{% if v.x.is_demo %}<div class="demo-wm" aria-hidden="true">DEMONSTRATION DATA</div><div class="demo-banner" role="note"><b>Demonstration data.</b> This report uses the built-in example building; point statuses are illustrative, not a site survey.</div>{% endif %}
+<header class="bh"><img class="bh-wm" src="{{ v.mark }}" alt=""><img class="bh-logo" src="{{ v.logo_w }}" alt="{{ v.brand.name }}"><div class="bh-r"><span class="bh-k">{{ title }}</span><span class="bh-b">AIRAH DA28 and ASHRAE Guideline 36-2021 · assessed separately</span><span class="bh-t">{{ v.brand.tag }}</span></div></header>
+
+<div class="rcover">
+  <div class="eyebrow">Combined management overview</div>
+  <h1>{{ R.S.name }}</h1>
+  <div class="meta">{{ (v.x.building or {}).address or 'Address not stated' }}</div>
+  <dl>
+    <dt>Report</dt><dd>{{ title }}{% if v.x.version %} · version {{ v.x.version }}{% endif %} · {{ v.x.report_id or 'preview' }}</dd>
+    <dt>Building ID</dt><dd class="mono">{{ (v.x.building or {}).id }}</dd>
+    {% for w in views %}<dt>{{ w.x.framework_label }}</dt><dd class="mono">analysis {{ w.x.run_id }} · data version {{ (w.x.fingerprint or '')[:16] }}</dd>{% endfor %}
+    <dt>Generated</dt><dd>{{ v.x.generated_at }}</dd>
+  </dl>
+  <p class="meta" style="margin-top:10px">The two frameworks measure different things: AIRAH DA28 traces the optimisation strategies to BMS points; ASHRAE G36 traces the standard sequences of operation. Their scores, gaps and savings are shown side by side and are <b>never added together</b>. The detailed evidence is in the four framework reports.</p>
+</div>
+
+{% call section(1, 'Building overview') %}{{ building_overview(v) }}{% endcall %}
+
+{% call section(2, 'Assessment results side by side') %}
+<div class="rgrid2">
+{% for w in views %}{% set E = w.x.run_evidence or {} %}
+  <div>
+    <h4>{{ w.x.framework_label }}</h4>
+    <div class="rgauges">{{ charts.gauge(w.R.overall, 'Overall', 112) }}</div>
+    <div class="tblwrap"><table><tbody>
+      {% for l in w.layers %}<tr><td>{{ l.name }}</td><td class="num">{{ js(w.R.scores[l.k]) }}/100</td></tr>{% endfor %}
+      <tr><td>Required points</td><td class="num">{{ w.R.reqN }} ({{ w.R.missN }} missing)</td></tr>
+      <tr><td>Annual savings identified</td><td class="num">{{ w.qmoney(w.F.sav) }}</td></tr>
+      <tr><td>Gaps (Critical / High)</td><td class="num">{{ (w.x.categories or {}).get('Critical', 0) }} / {{ (w.x.categories or {}).get('High', 0) }}</td></tr>
+      {% if E.clause_summary %}<tr><td>Applicable G36 clauses</td><td class="num">{{ E.clause_summary.applicable }}</td></tr>{% endif %}
+    </tbody></table></div>
+    {% if E.points %}{{ status_summary(w, E.points, 'points') }}{% endif %}
+  </div>
+{% endfor %}
+</div>
+<p class="meta">Savings under the two frameworks overlap (the G36 report covers the subset of strategies with a G36 sequence) and must not be summed.</p>
+{% endcall %}
+
+{% call section(3, 'Critical and high gaps by framework') %}
+{% for w in views %}{% set rows = (w.x.gap_rows or [])|selectattr('severity', 'in', ['Critical', 'High'])|list %}
+<h4>{{ w.x.framework_label }} ({{ rows|length }})</h4>
+{{ gap_summary_table(w, rows[:10]) }}
+{% endfor %}
+{% endcall %}
+
+{% call section(4, 'Energy basis') %}
+<p>{{ v.x.quant.label if v.x.quant else '' }}{% if v.x.quant and not v.x.quant.quantified %} — {{ v.x.quant.reason }}{% endif %}</p>
+{% endcall %}
+
+{% call section(5, 'Documents reviewed') %}{{ documents_table(v) }}{% endcall %}
+
+{% call section(6, 'Limitations') %}
+<ul class="xl">
+  <li>Each framework's figures come from its own analysis run, listed on the cover; both runs were current when this overview was generated.</li>
+  <li>Points marked Mapped, not verified are not treated as verified. No compliance is claimed for either framework.</li>
+  <li>For the evidence, findings and verification procedures, see the Executive and Detailed gap reports of each framework.</li>
+</ul>
+{% endcall %}
+{{ brand_foot(v, title) }}
+</article>

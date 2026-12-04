@@ -1,0 +1,76 @@
+{% macro brand_head(v, kind_title) -%}
+{% if v.x.is_demo %}<div class="demo-wm" aria-hidden="true">DEMONSTRATION DATA</div><div class="demo-banner" role="note"><b>Demonstration data.</b> This report uses the built-in example building; point statuses are illustrative, not a site survey.</div>{% endif %}
+{% if v.x.extraction_still_running %}<div class="demo-banner" role="note"><b>document extraction still running</b></div>{% endif %}
+<header class="bh"><img class="bh-wm" src="{{ v.mark }}" alt=""><img class="bh-logo" src="{{ v.logo_w }}" alt="{{ v.brand.name }}"><div class="bh-r"><span class="bh-k">{{ kind_title }}</span><span class="bh-b">Point basis · {{ v.B.long }}</span><span class="bh-t">{{ v.brand.tag }}</span></div></header>
+{%- endmacro %}
+
+{% macro brand_foot(v, kind_title) -%}
+<footer class="bf">
+  <div class="bf-top">
+    <img src="{{ v.logo_d }}" alt="{{ v.brand.name }}">
+    <div class="bf-sum">
+      <span class="bf-kind">{{ kind_title }}</span>
+      <span class="bf-dot" aria-hidden="true"></span>
+      <span>{{ v.R.S.name }}</span>
+      <span class="bf-dot" aria-hidden="true"></span>
+      <span>{{ v.B.short }} basis</span>
+      {% if v.x.version %}<span class="bf-dot" aria-hidden="true"></span><span>v{{ v.x.version }}</span>{% endif %}
+      {% if v.x.is_demo %}<span class="bf-dot" aria-hidden="true"></span><span>Demonstration data</span>{% endif %}
+      <span class="bf-dot" aria-hidden="true"></span>
+      <span>Confidential</span>
+      <span class="bf-dot" aria-hidden="true"></span>
+      <span>{{ v.date_short }}</span>
+    </div>
+  </div>
+  {% if v.x.run_id %}
+  <dl class="bf-meta">
+    {% if v.x.report_id %}<div><dt>Report ID</dt><dd class="mono">{{ v.x.report_id }}</dd></div>{% endif %}
+    <div><dt>Analysis run</dt><dd class="mono">{{ v.x.run_id }}</dd></div>
+    {% if v.x.fingerprint %}<div><dt>Input fingerprint</dt><dd class="mono">{{ v.x.fingerprint[:12] }}</dd></div>{% endif %}
+    {% if v.x.project_name %}<div><dt>Project</dt><dd>{{ v.x.project_name }}</dd></div>{% endif %}
+    {% if v.x.generated_at %}<div><dt>Generated</dt><dd>{{ v.x.generated_at }}</dd></div>{% endif %}
+  </dl>
+  {% endif %}
+</footer>
+{% if v.x.data_block %}{{ v.x.data_block|safe }}{% endif %}
+{%- endmacro %}
+
+{% macro layer_rows(v, why) -%}
+{% for l in v.layers %}{% set s = v.R.scores[l.k] %}
+<div class="layer"><div class="nm">{{ l.name }}<small>{{ l.sub }}</small></div><div class="bar" role="img" aria-label="{{ l.name }} effectiveness {{ js(s) }} of 100"><b style="width:{{ js(s) }}%;background:{{ sev_color(s) }}"></b><span class="tick" style="left:55%"></span><span class="tick" style="left:75%"></span></div><div class="sv">{{ js(s) }}</div>{% if why %}<div class="why">{{ why[l.k] }}</div>{% endif %}</div>
+{% endfor %}
+{%- endmacro %}
+
+{% macro table(head) -%}
+<div class="tblwrap"><table><thead><tr>{% for h in head %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{{ caller() }}</tbody></table></div>
+{%- endmacro %}
+
+{% macro evidence_basis(v) -%}
+{% set E = v.x.evidence %}
+{% if E %}
+<section class="dimsec evb"><div class="dimsec-h"><h3>Evidence basis</h3><span class="meta">Where each input of this analysis comes from. Figures resting on assumed or unconfirmed inputs are indicative.</span></div>
+<div class="evb-g">
+<div><h4>Point mappings · {{ v.B.short }}</h4>
+{% set P = E.points %}
+{% call table(['Class', 'Points', 'Meaning']) %}
+<tr><td><span class="chip ok">Verified</span></td><td class="num">{{ P.verified }}</td><td>Confirmed on site by a person, a filled matrix Verified column{% if v.g3 %} or a passed G36 clause test{% endif %}</td></tr>
+<tr><td><span class="chip info">Mapped</span></td><td class="num">{{ P.mapped }}</td><td>Site reference set by a person or the uploaded matrix; not yet verified</td></tr>
+<tr><td><span class="chip warn">Auto-mapped</span></td><td class="num">{{ P.auto_mapped }}</td><td>Matched by name from an imported point list; needs checking</td></tr>
+<tr><td><span class="chip na">N/A (inferred)</span></td><td class="num">{{ P.auto_na }}</td><td>Set not applicable because the manual does not mention the plant</td></tr>
+<tr><td><span class="chip na">N/A</span></td><td class="num">{{ P.na }}</td><td>Set not applicable by a person or the matrix</td></tr>
+<tr><td><span class="chip crit">Missing</span></td><td class="num">{{ P.missing }}</td><td>Not mapped</td></tr>
+{% endcall %}
+<h4>Energy baseline</h4>
+<p><span class="chip {{ 'ok' if E.energy.class == 'stated' else 'warn' if E.energy.class == 'derived' else 'crit' }}">{{ E.energy.class|capitalize }}</span> {{ E.energy.note }}</p>
+<p class="meta">Manual facts: {{ E.facts.total }} extracted, {{ E.facts.confirmed }} confirmed, {{ E.facts.rejected }} rejected.</p>
+</div>
+<div><h4>Site inputs</h4>
+{% call table(['Input', 'Value used', 'Class', 'Source']) %}
+{% for r in E.site %}<tr><td>{{ r.input }}</td><td class="num">{{ r.value or '—' }}</td><td><span class="chip {{ {'verified': 'ok', 'entered': 'info', 'stated': 'info', 'derived': 'warn', 'inferred': 'warn', 'assumed': 'warn', 'missing': 'crit'}[r['class']] }}">{{ {'assumed': 'Assumed default'}.get(r['class'], r['class']|capitalize) }}</span></td><td class="meta">{{ r.note }}</td></tr>
+{% endfor %}
+{% endcall %}
+</div>
+</div>
+</section>
+{% endif %}
+{%- endmacro %}

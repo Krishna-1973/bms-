@@ -1,0 +1,83 @@
+{# Shared numbered sections of the executive, detailed gap and overview reports. #}
+
+{% macro section(n, title, sub='', cls='') -%}
+<section class="rsec{{ ' ' ~ cls if cls }}" id="s{{ n }}"><div class="rsec-h"><span class="rsec-n">{{ n }}</span><h3>{{ title }}</h3>{% if sub %}<span class="meta">{{ sub }}</span>{% endif %}</div>
+{{ caller() }}
+</section>
+{%- endmacro %}
+
+{% macro cover(v, kind_title, toc) -%}
+{% set B = v.x.building or {} %}
+<div class="rcover">
+  <div class="eyebrow">{{ v.x.framework_label or v.B.long }} · {{ kind_title }}</div>
+  <h1>{{ v.R.S.name }}</h1>
+  <div class="meta">{{ B.address or 'Address not stated' }}</div>
+  <dl>
+    <dt>Report</dt><dd>{{ kind_title }}{% if v.x.version %} · version {{ v.x.version }}{% endif %}{% if v.x.report_id %} · {{ v.x.report_id }}{% else %} · preview (not stored){% endif %}</dd>
+    <dt>Building ID</dt><dd class="mono">{{ B.id or '—' }}</dd>
+    <dt>Framework</dt><dd>{{ v.x.framework_label or v.B.long }}</dd>
+    <dt>Project</dt><dd>{{ v.x.project_name or '—' }}</dd>
+    <dt>Analysis</dt><dd class="mono">{{ v.x.run_id or '—' }} · data version {{ (v.x.fingerprint or '')[:16] }}</dd>
+    <dt>Generated</dt><dd>{{ v.x.generated_at or v.datetime_full }}</dd>
+    <dt>Status</dt><dd>Draft for review — figures are calculated by the assessment engine; AI-drafted text is labelled and cites its sources.</dd>
+  </dl>
+  {% if toc %}<ol class="rtoc">{% for t in toc %}<li>{{ t }}</li>{% endfor %}</ol>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro building_overview(v) -%}
+{% set B = v.x.building or {} %}{% set S = v.R.S %}
+<div class="rkv">
+  <div><span>Building type</span>{{ B.type or 'Not stated' }}</div>
+  <div><span>Floor area</span>{% if S.area and S.area > 0 %}{{ v.fmt(S.area) }} m²{% else %}Not stated{% endif %}</div>
+  <div><span>Floors</span>{{ B.floors if B.floors is not none else 'Not stated' }}</div>
+  <div><span>Occupied hours</span>{% if S.hoursSet %}{{ v.fmt(S.hours) }} h/week{% else %}Not stated (default {{ v.fmt(S.hours) }} h/week assumed){% endif %}</div>
+  <div><span>Occupancy</span>{{ B.occupancy or 'Not stated' }}</div>
+  <div><span>Energy sources</span>{{ (B.energy_sources or [])|join(', ') or 'Not stated' }}</div>
+  <div><span>HVAC systems</span>{{ (B.hvac or [])|join(', ') or 'Not stated' }}</div>
+  <div><span>BMS platform</span>{{ B.bms or 'Not stated' }}</div>
+  <div><span>Control systems</span>{{ B.controls or 'Not stated' }}</div>
+  <div><span>Benchmark intensity</span>{{ v.fmt(S.bench) }} kWh/m²·yr</div>
+</div>
+{% if v.x.equipment %}<p class="meta">{{ v.x.equipment|length }} equipment items in the inventory ({{ v.x.equipment|selectattr('verification', 'equalto', 'confirmed')|list|length }} confirmed).</p>{% endif %}
+{%- endmacro %}
+
+{% macro documents_table(v, full=False) -%}
+{% set docs = v.x.documents or [] %}
+{% if docs %}
+<div class="tblwrap"><table><thead><tr><th>Document</th><th>Type</th><th>Status</th><th class="num">Pages</th><th class="num">Excerpts</th>{% if full %}<th>Uploaded</th><th>SHA-256</th><th>Reading issues</th>{% endif %}</tr></thead><tbody>
+{% for d in docs %}<tr><td>{{ d.name }}</td><td>{{ d.kind_label }}</td><td>{{ d.status }}</td><td class="num">{{ d.pages or '—' }}</td><td class="num">{{ d.chunks }}</td>{% if full %}<td>{{ d.uploaded }}</td><td class="mono" style="font-size:10.5px">{{ d.sha256[:16] }}…</td><td class="meta">{% if d.unreadable %}unreadable pages {{ d.unreadable[:6]|join(', ') }}{% if d.unreadable|length > 6 %}…{% endif %}{% endif %}{% if d.ocr %}{% if d.unreadable %}; {% endif %}OCR on {{ d.ocr|length }} page(s){% endif %}</td>{% endif %}</tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}<p class="meta">No documents are uploaded for this building. The assessment rests on the values entered in the app{% if v.x.is_demo %} and the demonstration dataset{% endif %}.</p>{% endif %}
+{%- endmacro %}
+
+{% macro narrative(v, key) -%}
+{% set blk = (v.x.narratives or {}).get(key) %}
+{% if blk and blk.status == 'ok' %}
+<div class="ai-block"><div class="ai-lab">AI-drafted from cited evidence{% if blk.model %} · {{ blk.model }}{% endif %}</div>
+{% for p in blk.paragraphs %}{% if p.heading %}<h4 style="margin:8px 0 0">{{ p.heading }}</h4>{% endif %}<p>{{ p.html|safe }}</p>
+{% for c in p.citations %}<div class="cite">“{{ c.quote }}” — {{ c.document_name }}{% if c.location %}, {{ c.location }}{% endif %}</div>{% endfor %}
+{% endfor %}
+<p class="meta">Figures in bold are inserted from the assessment engine; the model wrote only the words around them.{% if blk.reason %} {{ blk.reason }}{% endif %}</p></div>
+{% else %}
+<div class="ai-none">AI narrative not generated for this section. The engine figures and findings in this report are unaffected.</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro framework_note(v, other) -%}
+<p class="meta">The {{ other }} assessment is reported separately. Its scores, gaps and savings are not mixed into this {{ v.x.framework_label or v.B.long }} report{% if v.x.framework_label %}; a combined management overview can be generated when both analyses are current{% endif %}.</p>
+{%- endmacro %}
+
+{% macro status_summary(v, counts, unit) -%}
+{{ v.status_bar(counts) }}
+<p class="meta">{{ counts.get('VERIFIED', 0) }} {{ unit }} verified · {{ counts.get('MAPPED_UNVERIFIED', 0) }} {{ v.status_label('MAPPED_UNVERIFIED')|lower }} · {{ counts.get('INFERRED', 0) }} inferred from documents · {{ counts.get('MISSING', 0) }} missing · {{ counts.get('CONFLICTING', 0) }} conflicting · {{ counts.get('NOT_APPLICABLE', 0) }} not applicable. Mapped points are not treated as verified; confidence never changes a status.</p>
+{%- endmacro %}
+
+{% macro gap_summary_table(v, rows) -%}
+{% if rows %}
+<div class="tblwrap"><table><thead><tr><th>Gap</th><th>Requirement</th><th>Title</th><th>Status</th><th>Severity</th><th>Priority</th><th>Discipline</th></tr></thead><tbody>
+{% for g in rows %}<tr><td class="mono">{{ g.id }}</td><td>{{ g.ref }}</td><td>{{ g.title }}</td><td>{{ v.status_chip(g.status) }}</td><td>{{ v.cat_chip(g.severity) }}</td><td>{{ g.priority }}</td><td>{{ g.discipline }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% else %}<p class="meta">None.</p>{% endif %}
+{%- endmacro %}

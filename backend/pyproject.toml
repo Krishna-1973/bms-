@@ -1,0 +1,83 @@
+[project]
+name = "building-value-discovery"
+version = "2.0.0"
+description = "Building Value Discovery: AIRAH DA28 and ASHRAE G36 BMS point traceability, energy and savings analysis"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 135
+target-version = "py312"
+extend-exclude = ["alembic/versions", "tests/_tmp", "_dev"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "N"]
+ignore = [
+    "E741",   # the engines keep the original single-letter names (l, I, O) for traceability to the JavaScript
+    "N802", "N803", "N806", "N815", "N816",  # same: R, S, W, ST, totC ... mirror the original identifiers
+    "N818",   # NotFound, Conflict ... are the public error names (they map to the API error codes)
+    "B008",   # FastAPI dependencies in defaults
+    "S101",   # assert in tests
+    "UP046",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B", "N", "E501"]
+"scripts/**" = ["S", "E501"]
+"app/engines/**" = ["E501", "B", "S"]
+"app/document_processing/**" = ["E501", "B", "S"]
+# Markup() only wraps numbers, escape()d values and autoescaped template output
+"app/reports/**" = ["E501", "S704"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+warn_unused_configs = true
+warn_redundant_casts = true
+# outside the strict packages below: type-check bodies, but do not require annotations everywhere
+check_untyped_defs = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+disallow_untyped_calls = false
+disallow_untyped_decorators = false
+disallow_any_generics = false
+exclude = ["tests/", "alembic/", "scripts/", "_dev/"]
+
+[[tool.mypy.overrides]]
+module = ["app.core.*", "app.services.*", "app.repositories.*"]
+# strict mode, flag by flag (a per-module `strict = true` is not supported). disallow_any_generics stays off: the
+# services pass engine result dicts (R) through untyped; their shape is the original JavaScript's.
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+disallow_untyped_calls = true
+disallow_untyped_decorators = true
+disallow_subclassing_any = true
+warn_unused_ignores = true
+no_implicit_reexport = true
+strict_equality = true
+extra_checks = true
+
+[[tool.mypy.overrides]]
+module = ["app.engines.*", "app.reports.*", "app.processors.*", "app.document_processing.*"]
+ignore_errors = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers -m \"not ollama\""
+markers = [
+    "ollama: live tests against a running Ollama with the configured models (run with `pytest -m ollama`)",
+    "e2e: browser end-to-end tests (Playwright; need `python -m playwright install chromium`)",
+    "pdf: renders real PDFs (Chromium via Playwright, else WeasyPrint); skipped when no engine is installed",
+]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+omit = ["app/workers/celery_app.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 80
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError"]

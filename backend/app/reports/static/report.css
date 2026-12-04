@@ -1,0 +1,24 @@
+﻿/* Standalone report documents (Download HTML). Appended to base.css, the app stylesheet. */
+body{background:var(--bg);margin:0}
+.report{position:relative}
+.demo-wm{position:fixed;top:45%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font:700 64px/1 var(--f-body);
+  letter-spacing:.08em;color:rgba(180,55,58,.10);white-space:nowrap;pointer-events:none;z-index:5}
+.demo-banner{border:1px solid var(--crit);background:rgba(180,55,58,.07);color:var(--crit);border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:13px}
+.evb-g{display:grid;grid-template-columns:1fr 1.3fr;gap:12px 24px}
+@media screen and (max-width:860px){.evb-g{grid-template-columns:1fr}}
+.rep-id{margin:6px 0 0;font-size:11px;overflow-wrap:anywhere}
+.bf-meta{page-break-inside:avoid}
+.dlwrap{max-width:1000px;margin:24px auto;padding:0 16px}
+.dlwrap.dl-gap{max-width:1240px}
+@media print{
+  body{background:#fff}
+  .dlwrap{margin:0;max-width:none;padding:0}
+  .report{border:0;padding:0;zoom:.58}
+  .dl-gap .report{zoom:.62}
+  .report.brand{--rp:0px}
+  .tblwrap{overflow:visible;max-height:none}
+  th{position:static}
+  tr,.layer,.dimsec-h{break-inside:avoid}
+  h3,h4{break-after:avoid}
+  @page{size:A4;margin:12mm}
+}

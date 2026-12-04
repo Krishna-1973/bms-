@@ -1,0 +1,648 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Value Discovery — User Manual 1.8.1</title>
+<style>
+  :root {
+    --ink: #1a2332;
+    --muted: #5b6578;
+    --line: #dde3ee;
+    --accent: #3d4f8f;
+    --accent-soft: #eef1f8;
+    --good: #1f6b4a;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font: 15px/1.55 "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 28px 22px 72px; }
+
+  /* —— Cover —— */
+  .cover {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 36px 32px 28px;
+    margin-bottom: 22px;
+  }
+  .cover-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .cover-top img.logo { height: 42px; width: auto; }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid #d5dced;
+    border-radius: 999px;
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
+  .cover h1 {
+    margin: 22px 0 8px;
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .cover .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15.5px;
+    max-width: 54ch;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .meta-row strong { color: var(--ink); font-weight: 600; }
+
+  /* —— Sections —— */
+  section { margin: 28px 0; }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--line);
+  }
+  h3 { margin: 18px 0 8px; font-size: 15.5px; }
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 1.25rem; }
+  li { margin: 4px 0; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 12px 0;
+  }
+  .card h3:first-child { margin-top: 0; }
+  .card.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+  }
+  @media (max-width: 640px) {
+    .card.two-col { grid-template-columns: 1fr; }
+  }
+
+  .toc {
+    column-count: 2;
+    column-gap: 28px;
+  }
+  .toc a {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 3px 0;
+    break-inside: avoid;
+  }
+  .toc a:hover { color: var(--accent); text-decoration: underline; }
+  .toc .n {
+    display: inline-block;
+    min-width: 1.5rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  img.shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin: 8px 0 12px;
+    background: #fff;
+  }
+  img.shot.compact {
+    width: auto;
+    max-width: 100%;
+    max-height: 280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  img.shot.hero {
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    object-position: top center;
+  }
+  .shot-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 10px 0 14px;
+  }
+  .shot-pair img.shot {
+    width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    object-position: top center;
+    margin: 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 10px 0 14px;
+    background: #fff;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  code, .path {
+    font-family: ui-monospace, Consolas, "Cascadia Mono", monospace;
+    font-size: 12.5px;
+    background: var(--accent-soft);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 6px 0 10px; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 5px 8px 5px 36px;
+    margin: 0 0 4px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 8px;
+    top: 5px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+  }
+
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+  }
+  .callout strong { color: var(--accent); }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 12px 0;
+  }
+  .flow span {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .flow .arrow { border: 0; background: transparent; color: var(--muted); font-weight: 400; padding: 0 2px; }
+
+  .quick {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.65;
+    background: #1a2332;
+    color: #e8ecf5;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 10px 0 0;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .footer-note {
+    margin-top: 36px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  .screen-only { display: block; }
+  .print-only { display: none; }
+
+  @media (max-width: 640px) {
+    .toc, .shot-pair { grid-template-columns: 1fr; }
+    .cover-top { flex-direction: column; align-items: flex-start; }
+    .cover h1 { font-size: 24px; }
+  }
+
+  @media print {
+    body { background: #fff; font-size: 10.5pt; }
+    .wrap { max-width: none; padding: 0; }
+    .screen-only { display: none !important; }
+    .print-only { display: block; }
+    .cover, .card, table, .steps li {
+      border-color: #cfd6e4;
+      box-shadow: none;
+    }
+    .cover { border-radius: 0; padding: 0 0 10pt; margin-bottom: 10pt; border: 0; border-bottom: 1pt solid #cfd6e4; }
+    .cover h1 { font-size: 22pt; margin: 14pt 0 6pt; }
+    .card { break-inside: avoid; border-radius: 5pt; padding: 10pt 12pt; margin: 8pt 0; }
+    h2 { break-after: avoid; margin: 0 0 8pt; font-size: 14pt; }
+    h3 { break-after: avoid; margin: 10pt 0 4pt; font-size: 11.5pt; }
+    img.shot {
+      break-inside: avoid;
+      border-radius: 5pt;
+      margin: 6pt 0 8pt;
+    }
+    img.shot.compact { max-height: 210px; }
+    img.shot.hero {
+      max-height: 300px;
+      object-fit: contain;
+      object-position: top center;
+    }
+    .shot-pair { break-inside: avoid; }
+    .shot-pair img.shot { max-height: 220px; }
+    table { break-inside: avoid; font-size: 9.5pt; margin: 6pt 0 8pt; }
+    th, td { padding: 5pt 7pt; }
+    .steps li { break-inside: avoid; font-size: 10pt; }
+    a { color: inherit; text-decoration: none; }
+    section { margin: 10pt 0 14pt; }
+    .flow { margin: 8pt 0; }
+    .callout { margin: 8pt 0; padding: 7pt 10pt; font-size: 10pt; }
+    .page-break { break-before: page; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cover">
+    <div class="cover-top">
+      <img class="logo" src="images/logo-dark.png" alt="Building Value Discovery">
+      <span class="badge">User Manual · v1.8.1</span>
+    </div>
+    <h1>Building Value Discovery</h1>
+    <p class="lead">
+      Install the app, upload building files, and generate the Executive and Detailed gap reports.
+      Everything runs locally on Windows with Ollama.
+    </p>
+    <div class="meta-row">
+      <span><strong>Platform</strong> Windows 10 / 11</span>
+      <span><strong>AI</strong> Local (Ollama / Qwen)</span>
+      <span><strong>URL</strong> http://localhost:8000</span>
+      <span><strong>Date</strong> December 2026</span>
+    </div>
+  </header>
+
+  <p class="note screen-only" style="color:var(--muted);font-size:13px;margin:-8px 0 20px">
+    Shareable PDF:
+    <a href="BuildingValueDiscovery-User-Manual-1.8.1.pdf"><strong>BuildingValueDiscovery-User-Manual-1.8.1.pdf</strong></a>
+    · Full text:
+    <a href="USER_MANUAL.md">USER_MANUAL.md</a>
+  </p>
+
+  <section id="contents">
+    <h2>Contents</h2>
+    <div class="card toc">
+      <a href="#overview"><span class="n">1.</span> What this application does</a>
+      <a href="#install"><span class="n">2.</span> How to install</a>
+      <a href="#start"><span class="n">3.</span> Start and stop</a>
+      <a href="#upload"><span class="n">4.</span> What to upload</a>
+      <a href="#use"><span class="n">5.</span> Generate reports</a>
+      <a href="#reports"><span class="n">6.</span> Understanding the reports</a>
+      <a href="#samples"><span class="n">7.</span> Sample files</a>
+      <a href="#troubleshoot"><span class="n">8.</span> Troubleshooting</a>
+      <a href="#quick"><span class="n">9.</span> Quick reference</a>
+    </div>
+  </section>
+
+  <section id="overview">
+    <h2>1. What this application does</h2>
+    <p>
+      Building Value Discovery scores how well a building’s BMS can support
+      <strong>AIRAH DA28</strong> HVAC optimisation strategies.
+    </p>
+    <div class="card two-col">
+      <div>
+        <p style="margin-bottom:6px"><strong>You provide</strong></p>
+        <ol style="margin:0">
+          <li>Energy bills (or annual kWh)</li>
+          <li>The BMS / O&amp;M manual</li>
+          <li>A BMS points list or AIRAH matrix</li>
+        </ol>
+      </div>
+      <div>
+        <p style="margin-bottom:6px"><strong>You receive</strong></p>
+        <ul style="margin:0">
+          <li><strong>Executive report</strong> — scores, savings, layers, decisions</li>
+          <li><strong>Detailed gap analysis</strong> — strategy gaps, sensors, AI safety, evidence</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>Important:</strong> Scores and money are calculated in code from your files.
+      The local AI only finds quotes and drafts evidence — it never invents scores.
+      Nothing you upload leaves this computer.
+    </div>
+    <div class="flow">
+      <span>1 · Upload</span><span class="arrow">→</span>
+      <span>2 · Analyse</span><span class="arrow">→</span>
+      <span>3 · Reports</span>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>2. How to install</h2>
+    <p style="color:var(--muted);font-size:14px;margin-top:-4px">
+      Choose one method. Keep the PC online for the first install (AI models are large).
+    </p>
+
+    <div class="card">
+      <h3>Option A — Setup.exe <span style="color:var(--muted);font-weight:500">(recommended for other PCs)</span></h3>
+      <ol>
+        <li>Open the <code>dist</code> folder.</li>
+        <li>Double-click <code>BuildingValueDiscovery-Setup-1.8.1.exe</code>.</li>
+        <li>Follow the wizard (installs under <code>%LOCALAPPDATA%\BuildingValueDiscovery</code>).</li>
+        <li>Keep the PC online while Python, Ollama, and the AI models install.</li>
+        <li>When finished, the app starts and the browser opens.</li>
+      </ol>
+      <p class="note" style="color:var(--muted);font-size:13px;margin:0">
+        Optional wizard tasks: desktop shortcut, Tesseract OCR, demonstration building, network access for other PCs.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Option B — Install.bat <span style="color:var(--muted);font-weight:500">(this project folder)</span></h3>
+      <ol>
+        <li>Open the application folder.</li>
+        <li>Double-click <code>Install.bat</code>.</li>
+        <li>Wait for checks: Python → Ollama → models → Chromium PDF → database test.</li>
+        <li>Shortcuts are created; the app starts.</li>
+      </ol>
+      <p>Useful options:</p>
+      <p><code>Install.bat -SkipModels</code> &nbsp; <code>Install.bat -EnableDemo</code> &nbsp; <code>Install.bat -AllowNetwork</code></p>
+      <p style="margin:0;color:var(--muted);font-size:13px">
+        Running <code>Install.bat</code> again repairs / updates and keeps your data (stop the app first if it is running).
+      </p>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>File / shortcut</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Start Building Value Discovery</strong></td><td>Start the app</td></tr>
+        <tr><td><strong>Stop Building Value Discovery</strong></td><td>Stop the app</td></tr>
+        <tr><td><code>Start.bat</code> / <code>Stop.bat</code></td><td>Same, from the folder</td></tr>
+        <tr><td><code>Uninstall.bat</code></td><td>Remove install (asks before deleting data)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="start">
+    <h2>3. Start and stop</h2>
+    <div class="card two-col">
+      <div>
+        <h3>Start</h3>
+        <ol style="margin-bottom:8px">
+          <li>Desktop / Start-menu shortcut, or <code>Start.bat</code>.</li>
+          <li>Browser opens at <strong>http://localhost:8000</strong>.</li>
+          <li>Header shows <strong>Live</strong> and the AI model (e.g. <code>qwen3.5:4b</code>).</li>
+        </ol>
+        <p style="margin:0;font-size:13px;color:var(--muted)">
+          <code>Start.bat -Console</code> · <code>Start.bat -Port 8010</code>
+        </p>
+      </div>
+      <div>
+        <h3>Stop</h3>
+        <p style="margin:0">Tray icon → Stop, or double-click <code>Stop.bat</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="upload">
+    <h2>4. What to upload</h2>
+    <img class="shot compact" src="images/10-what-to-upload.png" alt="What to upload">
+
+    <table>
+      <thead>
+        <tr><th>#</th><th>Slot</th><th>What it is</th><th>Formats</th><th>Required?</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1</strong></td>
+          <td><strong>Energy report</strong></td>
+          <td>12–24 months of electricity use (or annual kWh typed in Site settings)</td>
+          <td>PDF, CSV, TXT</td>
+          <td>Yes (file <strong>or</strong> annual kWh)</td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td><strong>BMS manual</strong></td>
+          <td>Building user / O&amp;M / functional description — controls, schedules, plant</td>
+          <td>PDF, TXT, MD</td>
+          <td>Strongly recommended</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td><strong>BMS points</strong></td>
+          <td>AIRAH DA28 matrix or BMS point list with <strong>Site object</strong> and <strong>Verified</strong> filled</td>
+          <td>XLSX, XLSM, CSV, TXT</td>
+          <td>Needed for real Subsystem / Sensor / Control scores</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Points file tip:</strong> If Site object / Verified columns are empty, reports show
+      <strong>0 mapped</strong> and weak Subsystem / Sensor / Control scores.
+      Fill those columns before upload (see sample <code>samples\BMS_Points.xlsx</code>).
+    </div>
+
+    <h3>Site settings</h3>
+    <p>After you choose the BMS manual, many fields fill automatically. You can override:</p>
+    <ul>
+      <li>Building name</li>
+      <li>Annual kWh (if no energy file)</li>
+      <li>Currency (A$ / £ / ₹)</li>
+      <li>Energy rate (/kWh) — needed for money figures</li>
+      <li>Floor area (m²) — needed for EUI / NABERS</li>
+    </ul>
+  </section>
+
+  <section id="use" class="page-break">
+    <h2>5. Generate reports</h2>
+
+    <h3>Step 1 — Upload</h3>
+    <p>Open <strong>http://localhost:8000</strong>. You should see <strong>1 Upload</strong>.</p>
+    <img class="shot hero" src="images/01-home-upload.png" alt="Upload screen">
+
+    <ol class="steps">
+      <li>Click <strong>1 Energy report</strong> → choose your bills PDF/CSV.</li>
+      <li>Click <strong>2 BMS manual</strong> → choose the O&amp;M / functional description PDF.</li>
+      <li>Click <strong>3 BMS points</strong> → choose the filled AIRAH matrix / points XLSX.</li>
+      <li>Check <strong>Site settings</strong> (name, currency, rate, floor area).</li>
+      <li>Leave <strong>Wait for the local AI…</strong> checked if you want quoted facts from the manual (adds a few minutes).</li>
+      <li>Click <strong>Generate both reports</strong>.</li>
+    </ol>
+
+    <h3>Step 2 — Analyse</h3>
+    <p>The screen moves to <strong>2 Analyse</strong>. Keep the tab open.</p>
+    <img class="shot compact" src="images/04-analysing.png" alt="Analysing progress">
+    <div class="card">
+      <p style="margin:0">Typical steps: create building → upload energy → upload BMS manual → upload BMS points → run AIRAH analysis → write Executive report → write Detailed gap analysis.</p>
+    </div>
+
+    <h3>Step 3 — Reports</h3>
+    <p>When finished you see <strong>3 Reports</strong> with both documents.</p>
+    <img class="shot compact" src="images/05-reports-list.png" alt="Reports list">
+    <ul>
+      <li><strong>Preview</strong> — open in the browser</li>
+      <li><strong>Download PDF</strong> — for sharing / printing</li>
+      <li><strong>Download HTML</strong> — offline copy</li>
+    </ul>
+    <p>Use <strong>Start again</strong> to clear and run another building.</p>
+
+    <div class="card">
+      <h3>Optional — chat and AI findings</h3>
+      <ul style="margin-bottom:0">
+        <li><strong>Ask about this building</strong> — questions answered from your uploads with citations</li>
+        <li><strong>Update both reports with the AI findings</strong> — when enrichment finishes</li>
+      </ul>
+      <p style="margin:10px 0 0;color:var(--muted);font-size:13px">
+        AI findings are labelled unverified until a person confirms them. They do not change calculated scores.
+      </p>
+    </div>
+  </section>
+
+  <section id="reports" class="page-break">
+    <h2>6. Understanding the reports</h2>
+
+    <h3>Executive report</h3>
+    <p>High-level decision view: overall score, savings, energy KPIs, BMS &amp; optimisation indicators, location from the manual.</p>
+    <img class="shot hero" src="images/06-executive-report.png" alt="Executive report">
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Meaning</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Location</td><td>From BMS manual cover (not “Not stated” when address is in the PDF)</td></tr>
+        <tr><td>Overall score</td><td>Average of Design / System / Subsystem / Sensor / Control</td></tr>
+        <tr><td>Energy &amp; tariff</td><td>Annual use, reducible %, missing area / demand / PF notes</td></tr>
+        <tr><td>BMS &amp; optimisation</td><td>Mapped / verified / write coverage / AI safety</td></tr>
+        <tr><td>Footer</td><td>Report ID, analysis run, fingerprint, project, generated time</td></tr>
+      </tbody>
+    </table>
+    <img class="shot compact" src="images/07-executive-footer.png" alt="Executive report footer">
+
+    <h3>Detailed gap analysis</h3>
+    <p>Layer-by-layer gaps: strategy logic, subsystems, sensors, AI safety, write points, evidence quotes.</p>
+    <div class="shot-pair">
+      <img class="shot" src="images/08-detailed-gap-report.png" alt="Detailed gap report">
+      <img class="shot" src="images/09-gap-detail-section.png" alt="Gap detail section">
+    </div>
+    <div class="card">
+      <p style="margin:0 0 6px"><strong>How to read common findings</strong></p>
+      <ul style="margin:0">
+        <li><strong>OSS Partial · start only — no optimum stop</strong> — manual has optimum start, not stop</li>
+        <li><strong>AI-EN / AI-HB Not mapped</strong> — needed before supervisory AI writes</li>
+        <li><strong>Write coverage</strong> — weighted share of write points mapped</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="samples">
+    <h2>7. Sample files</h2>
+    <p>Use files in the <code>samples</code> folder (also packaged with the installer):</p>
+    <table>
+      <thead>
+        <tr><th>Sample</th><th>Use as</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>Electricity_12M_Report_Jul2025-Jun2026.pdf</code></td><td>Energy report</td></tr>
+        <tr><td><code>2006.11.16_ Johnson Controls_ Functional Description_ Piccadilly Tower (3).pdf</code></td><td>BMS manual</td></tr>
+        <tr><td><code>BMS_Points.xlsx</code></td><td>BMS points / matrix</td></tr>
+      </tbody>
+    </table>
+    <p>Upload those three, set currency/rate if needed, then <strong>Generate both reports</strong>.</p>
+  </section>
+
+  <section id="troubleshoot">
+    <h2>8. Troubleshooting</h2>
+    <table>
+      <thead>
+        <tr><th>You see</th><th>Cause</th><th>What to do</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Page won’t open</td><td>App not started / wrong port</td><td>Run <code>Start.bat</code>; open http://localhost:8000</td></tr>
+        <tr><td>Connecting… never becomes Live</td><td>Server or Ollama not ready</td><td>Wait; check <code>runtime\logs\server.log</code> and <code>start.log</code></td></tr>
+        <tr><td><strong>TARIFF NEEDED</strong></td><td>No energy rate</td><td>Enter rate in Site settings</td></tr>
+        <tr><td>Subsystem / Sensor <strong>0 mapped</strong></td><td>Empty Site object / Verified</td><td>Fill matrix and re-upload</td></tr>
+        <tr><td>EUI / NABERS missing</td><td>No floor area</td><td>Enter floor area (m²)</td></tr>
+        <tr><td>Location Not stated</td><td>Address not extracted</td><td>Confirm cover has street line; re-upload manual</td></tr>
+        <tr><td>Write coverage 0% with points mapped</td><td>Old build</td><td>Use <strong>1.8.1+</strong></td></tr>
+        <tr><td>Overall <strong>25</strong>, Sensor <strong>0/82</strong></td><td>Stale v1 after upgrade</td><td>Use <strong>1.8.1+</strong>, hard-refresh, open the latest pair</td></tr>
+        <tr><td>Scanned PDF empty</td><td>Needs OCR</td><td>Install with OCR task / Tesseract</td></tr>
+        <tr><td>Install fails on AI models</td><td>Network / disk</td><td>Re-run <code>Install.bat</code>; use <code>-SkipModels</code> only if models already exist</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted);font-size:13px">
+      Logs: <code>runtime\logs\install.log</code>, <code>start.log</code>, <code>server.log</code>
+    </p>
+  </section>
+
+  <section id="quick">
+    <h2>9. Quick reference</h2>
+    <pre class="quick">Install   →  BuildingValueDiscovery-Setup-1.8.1.exe  or  Install.bat
+Start     →  Start.bat  →  http://localhost:8000
+Upload    →  Energy + BMS manual + BMS points
+Settings  →  Currency, rate, floor area
+Generate  →  Generate both reports
+Output    →  Executive PDF + Detailed gap PDF
+Stop      →  Stop.bat</pre>
+  </section>
+
+  <p class="footer-note">
+    Building Value Discovery v1.8.1 — User Manual<br>
+    Screenshots captured from the local app and sample Piccadilly Tower reports.
+  </p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+-r requirements.txt
+
+# tests
+pytest==8.3.4
+pytest-cov==7.1.0
+httpx==0.28.1
+moto==5.2.5
+
+# end-to-end (playwright itself is a runtime dependency; after install: python -m playwright install chromium)
+pytest-playwright==0.10.0
+
+# lint and types
+ruff==0.17.4
+mypy==2.4.1

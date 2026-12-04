@@ -1,0 +1,195 @@
+{# Components of the detailed gap analysis (gap.html). Every value comes from the engine result (v.R) or the stored
+   evidence (v.x); nothing is computed here except layout. #}
+
+{% macro gtable(head, widths=None, reg='', cls='') -%}
+<div class="tblwrap"><table class="gt{{ ' ' ~ cls if cls }}">{% if widths %}<colgroup>{% for w in widths %}<col style="width:{{ w }}%">{% endfor %}</colgroup>{% endif %}<thead><tr>{% for h in head %}<th{% if h is not string %} class="{{ h[1] }}"{% endif %}>{{ h if h is string else h[0] }}</th>{% endfor %}</tr></thead><tbody{% if reg %} data-reg="{{ reg }}"{% endif %}>{{ caller() }}</tbody></table></div>
+{%- endmacro %}
+
+{% macro report_header(v, template_version) -%}
+{% set R = v.R %}{% set Q = v.quantified %}{% set Bd = v.x.building or {} %}
+<div class="rep-head"><div><div class="eyebrow">{{ v.B.short }} point analysis · design · system · subsystem · sensor · control</div><h2>{{ R.S.name }}</h2>
+<div class="meta">{{ Bd.address or 'Address not stated in the BMS manual' }}{% if Bd.bms %} · {{ Bd.bms }}{% endif %}</div>
+<div class="meta">Sources: {{ v.sources() }}</div>
+<div class="meta">{{ v.x.framework_label or v.B.long }}{% if v.x.project_name %} · project {{ v.x.project_name }}{% endif %}{% if v.x.version %} · version {{ v.x.version }}{% endif %} · template {{ template_version }}</div></div>
+<div class="grh-v"><div class="eyebrow">Total value</div>
+{% if Q %}<div class="num grh-big">{{ v.money(R.totC) }}{% if v.priced %}<small> /yr</small>{% endif %}</div><div class="meta">{{ v.fmt(R.totK) }} kWh/yr{% if R.totG %} elec + {{ v.fmt(R.totG) }} kWh/yr gas{% endif %}{% if R.totW %} · {{ v.fmt(R.totW) }} kL/yr water{% endif %} · overall {{ js(R.overall) }}/100</div>
+{% else %}<div class="grh-big"><span class="nq">{{ NOT_QUANTIFIED }}</span></div><div class="meta">no energy baseline · overall {{ js(R.overall) }}/100</div>{% endif %}
+</div></div>
+{%- endmacro %}
+
+{% macro scorecards(v) -%}
+{% set why = v.why() %}
+<div class="gscores">
+{% for l in v.layers %}{% set s = v.R.scores[l.k] %}{% set st = v.layer_status(s) %}
+<div class="layer" data-k="{{ l.k }}" data-score="{{ js(s) }}"><div class="nm">{{ l.name }}<small>{{ l.sub }}</small></div><div class="bar" role="img" aria-label="{{ l.name }} effectiveness {{ js(s) }} of 100"><b style="width:{{ js(s) }}%;background:{{ sev_color(s) }}"></b><span class="tick" style="left:55%"></span><span class="tick" style="left:75%"></span></div><div class="sv">{{ js(s) }}</div><div class="why">{{ chip(st[0], st[1]) }} {{ why[l.k] }}</div></div>
+{% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro layer_block(v, k, title) -%}
+{% set s = v.R.scores[k] %}{% set gs = v.gaps_for(k) %}
+<section class="dimsec gblk" id="g-{{ k }}"><div class="dimsec-h"><h3>{{ title }}</h3><span class="chip {{ sev_chip(s) }}">Score {{ js(s) }}</span><span class="meta">{{ v.why()[k] }} · {{ gs|length }} gap{{ '' if gs|length == 1 else 's' }}</span></div>
+{{ caller() }}
+<h4>Gaps</h4>
+{{ gap_register(v, gs) }}
+</section>
+{%- endmacro %}
+
+{% macro gap_value(v, g) -%}
+{% if v.quantified or not ((g.cost or 0) > 0 or (g.unlock or 0) > 0) %}{{ v.gap_value(g) }}{% else %}<span class="meta">not quantified</span>{% endif %}
+{%- endmacro %}
+
+{% macro gap_register(v, gs) -%}
+{% if gs %}
+{% call gtable(['Gap', 'Standard / design', 'Observed', 'Evidence', 'Recommendation', ('Value', 'num'), 'Priority'], [16, 15, 18, 11, 21, 11, 8], 'gaps', 'ggaps') %}
+{% for g in gs %}<tr data-gap="{{ v.gap_id(g) }}"><td><b>{{ g.title }}</b></td><td>{{ g.standard or '—' }}</td><td>{{ g.observed or '—' }}</td><td>{{ (g.evidence or [])|join('<br>'|safe) or '—' }}</td><td>{{ g.action or '—' }}</td><td class="num">{{ gap_value(v, g) }}</td><td><span class="chip {{ prio_chip(g.priority) }}">{{ g.priority }}</span></td></tr>
+{% endfor %}
+{% endcall %}
+{% else %}<p class="meta">No gaps found in this layer.</p>{% endif %}
+{%- endmacro %}
+
+{% macro finding_register(v, rows) -%}
+{% call gtable(['Finding', 'Expected condition', 'Observed', 'Evidence', 'Recommendation', 'Verification', 'Severity'], [18, 16, 17, 15, 15, 11, 8], 'gaps', 'ggaps') %}
+{% for f in rows %}<tr data-gap="{{ f.id }}"><td><b>{{ f.title }}</b><div class="meta mono">{{ f.id }} · {{ f.ref }}</div></td><td>{{ f.expected or '—' }}</td><td>{{ f.actual or '—' }}{% if f.explanation and f.explanation != f.actual %}<div class="meta">{{ f.explanation }}</div>{% endif %}</td><td>{% for e in f.evidence or [] %}<div>{{ e.document or '—' }}{% if e.page %}, p.{{ e.page }}{% endif %}{% if e.sheet %}, {{ e.sheet }}{% if e.cell_range %}!{{ e.cell_range }}{% endif %}{% endif %}</div>{% if e.quote %}<div class="meta">“{{ e.quote }}”</div>{% endif %}{% else %}—{% endfor %}</td><td>{{ f.action or '—' }}</td><td>{{ f.verification or '—' }}</td><td>{{ v.cat_chip(f.severity) }}</td></tr>
+{% endfor %}
+{% endcall %}
+{%- endmacro %}
+
+{# ---------------------------------------------------------------- design #}
+
+{% macro strategy_logic(v, ROLES) -%}
+<div class="tblwrap"><table class="gt glogic"><colgroup><col style="width:4%"><col style="width:26%">{% for r in ROLES %}<col style="width:{{ (60 / (ROLES|length + 1))|round(2) }}%">{% endfor %}<col style="width:{{ (60 / (ROLES|length + 1))|round(2) }}%"><col style="width:10%"></colgroup><thead><tr><th>#</th><th>Strategy</th>{% for r in ROLES %}<th class="c">{{ 'Constr.' if r == 'Constraint' else r }}</th>{% endfor %}<th class="c">Docs</th><th>Manual</th></tr></thead><tbody data-reg="logic">
+{% for s in v.rs %}<tr{% if not s.app %} class="gna"{% endif %}><td class="mono">{{ s.n }}</td><td>{{ s.name }}</td>{% for r in ROLES %}{% if r in s.roles %}<td class="c yes">✓</td>{% elif r in s.req %}<td class="c no">✗</td>{% else %}<td class="c meta">·</td>{% endif %}{% endfor %}<td class="c">{% if s.docMissing %}<span class="no">✗</span>{% else %}<span class="yes">✓</span>{% endif %}</td><td class="man">{% if s.mf.state == 'yes' %}<span class="yes">Matches</span>{% elif s.mf.state == 'partial' %}<span class="warn">Partial</span>{% set why = s.mf.reason or ('start only — no optimum stop' if s.n == 1 else 'figure / override only' if s.n == 3 else none) %}{% if why %} <span class="meta">· {{ why }}</span>{% endif %}{% if s.mf.page %} <span class="meta">· p.{{ s.mf.page }}</span>{% endif %}{% elif s.mf.state == 'no' %}<span class="no">Fixed</span>{% if s.mf.page %} <span class="meta">· p.{{ s.mf.page }}</span>{% endif %}{% else %}{{ 'not found' if (s.mf.quote or '') == 'not found' else '—' }}{% endif %}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{%- endmacro %}
+
+{% macro g36_clauses(v) -%}
+{% set G = v.R.g36 %}
+<h4>G36 sequence clause readiness</h4>
+<p class="meta">Equipment switched on from the building manual: {{ G.eq|join(', ') }}. A clause is point-ready when every §4 point it references is mapped (N/A options excluded).{% if G.tested %} {{ G.tested }} clauses have a test status; {{ G.pass }} passed.{% endif %}</p>
+{% call gtable(['Section', ('Applicable clauses', 'num'), ('Point-ready', 'num'), ('Partial', 'num'), 'Ready %', 'Top missing points'], [32, 11, 10, 9, 10, 28], 'clauses') %}
+{% for x in G.secs %}{% set rr = x.ready / x.tot if x.tot else 0 %}<tr><td><b>{{ x.sec }}</b> {{ x.name }}</td><td class="num">{{ x.tot }}</td><td class="num">{{ x.ready }}</td><td class="num">{{ x.part }}</td><td><span class="chip {{ sev_chip(rr * 100) }}">{{ v.pct(rr) }}</span></td><td class="mono">{{ x.top|join(', ') or '—' }}</td></tr>
+{% endfor %}
+<tr class="tot"><td>Total</td><td class="num">{{ G.tot }}</td><td class="num">{{ G.ready }}</td><td class="num">{{ G.part }}</td><td>{{ v.pct(v.R.clauseReady) }}</td><td></td></tr>
+{% endcall %}
+{%- endmacro %}
+
+{% macro write_conflicts(v) -%}
+{% if v.R.conf %}
+{% call gtable(['Point', 'Written by', 'Arbitration rule (matrix)', 'Site status'], [14, 30, 44, 12], 'conflicts') %}
+{% for c in v.R.conf %}<tr><td class="mono">{{ c.tag }}</td><td>{{ c.by }}</td><td>{{ c.rule or 'No arbitration rule defined' }}</td><td><span class="chip warn">Confirm in BMS</span></td></tr>
+{% endfor %}
+{% endcall %}
+{% else %}<p class="meta">Every write point has a single owner; no arbitration is needed.</p>{% endif %}
+{%- endmacro %}
+
+{# ---------------------------------------------------------------- system #}
+
+{% macro domain_delivery(v) -%}
+{% call gtable(['Domain', ('Strategies', 'num'), 'Weighted delivery'], [50, 15, 35], 'domains') %}
+{% for d, x, n in v.domains() %}<tr><td>{{ d }}</td><td class="num">{{ n }}</td><td><span class="chip {{ sev_chip(x * 100) }}">{{ v.pct(x) }}</span></td></tr>
+{% endfor %}
+{% endcall %}
+{%- endmacro %}
+
+{% macro strategy_readiness(v) -%}
+{% call gtable(['#', 'Strategy', 'Phase', ('Guide max', 'num'), ('Point readiness', 'num'), 'Manual', 'Status', ('Value/yr', 'num')], [4, 27, 13, 12, 10, 13, 12, 9], 'strategies') %}
+{% for s in v.rs %}<tr{% if not s.app %} class="gna"{% endif %}><td class="mono">{{ s.n }}</td><td>{{ s.name }}</td><td>{{ s.phase }}</td><td class="num">{{ s.save }}</td><td class="num">{{ v.pct(s.rd) if s.app else '—' }}</td><td>{% if s.mf.state == 'yes' %}Described{% elif s.mf.state == 'partial' %}{% set why = s.mf.reason or ('start only — no optimum stop' if s.n == 1 else 'figure / override only' if s.n == 3 else none) %}Partial{% if why %} — {{ why }}{% endif %}{% if s.mf.page %} (p.{{ s.mf.page }}){% endif %}{% elif s.mf.state == 'no' %}Fixed / disabled{% if s.mf.page %} (p.{{ s.mf.page }}){% endif %}{% else %}{{ 'not found' if (s.mf.quote or '') == 'not found' else 'Not documented' }}{% endif %}</td><td><span class="chip {{ st_chip(s.status) }}">{{ v.status[s.status] }}</span></td><td class="num">{% if (s.cost or 0) > 0 %}{{ v.money(s.cost) if v.quantified else 'not quantified' }}{% else %}—{% endif %}</td></tr>
+{% endfor %}
+{% endcall %}
+{% if v.out_s %}<p class="meta">Strategies without a G36 §5 sequence ({% for s in v.out_s %}#{{ s.n }}{% if not loop.last %}, {% endif %}{% endfor %}) are outside the scope of this G36 report and carry no savings here.</p>{% endif %}
+{%- endmacro %}
+
+{# ---------------------------------------------------------------- subsystem, sensor #}
+
+{% macro subsystem_coverage(v) -%}
+{% call gtable(['Subsystem', ('Points', 'num'), ('Verified', 'num'), ('Mapped', 'num'), ('Missing', 'num'), ('N/A', 'num'), 'Weighted coverage', 'Top missing'], [20, 8, 9, 9, 9, 7, 12, 26], 'subsystems') %}
+{% for g in v.subsystem_rows() %}<tr><td>{{ g.name }}</td><td class="num">{{ g.n }}</td><td class="num">{{ g.ver }}</td><td class="num">{{ g.mapped }}</td><td class="num">{{ g.missing }}</td><td class="num">{{ g.na }}</td><td>{% if g.cov is none %}<span class="chip na">N/A</span>{% else %}<span class="chip {{ sev_chip(g.cov * 100) }}">{{ v.pct(g.cov) }}</span>{% endif %}</td><td class="mono">{{ g.top|join(', ') or '—' }}</td></tr>
+{% endfor %}
+{% endcall %}
+{%- endmacro %}
+
+{% macro sensor_register(v) -%}
+{% set M = v.R.missSen %}
+{% if M %}
+{% call gtable(['Tag', 'Description', 'Subsystem', 'Roles', 'Strategies', ('Unlocks', 'num')], [15, 32, 17, 16, 12, 8], 'sensors') %}
+{% for m in M %}<tr><td class="mono">{{ m.p.tag }}</td><td>{{ m.p.desc }}</td><td>{{ m.p.sub }}</td><td>{{ m.roles|join(', ') }}</td><td class="mono">{% for n in m.u.list %}#{{ n }}{% if not loop.last %} {% endif %}{% endfor %}</td><td class="num">{% if m.u.value > 0 %}{{ v.short(m.u.value) if v.quantified else 'not quantified' }}{% else %}—{% endif %}</td></tr>
+{% endfor %}
+{% endcall %}
+{% else %}<p class="meta">No read point is missing.</p>{% endif %}
+{%- endmacro %}
+
+{# ---------------------------------------------------------------- control #}
+
+{% macro ai_safety(v) -%}
+{% call gtable(['Point', 'Description', 'Site reference', 'Status'], [14, 42, 28, 16], 'safety') %}
+{% for x in v.R.safe %}<tr>
+  <td class="mono">{{ x.tag }}</td>
+  <td>{{ x.desc }}{% if x.s == 0 and x.detail %}<div class="meta">{{ x.detail }}</div>{% endif %}</td>
+  <td class="mono meta">{{ x.ref or '—' }}</td>
+  <td><span class="chip {{ 'ok' if x.s == 2 else 'info' if x.s == 1 else 'na' if x.s == 3 else 'crit' }}">{{ v.stname[x.s] }}</span></td>
+</tr>{% endfor %}
+{% endcall %}
+{% set ai = v.ai_readiness() %}
+<div class="gai {{ ai[0] }}" role="note"><b>Supervisory AI control: {{ ai[1] }}</b><div class="meta" style="margin-top:4px">{{ ai[2] }}</div></div>
+{%- endmacro %}
+
+{% macro closed_loop(v) -%}
+{% call gtable(['#', 'Strategy', ('Outputs mapped', 'c'), ('Feedback mapped', 'c'), 'Loop'], [5, 47, 16, 16, 16], 'loops') %}
+{% for s in v.ctrl %}{% set closed = s.outsMapped and s.fbMapped %}<tr><td class="mono">{{ s.n }}</td><td>{{ s.name }}</td><td class="c {{ 'yes' if s.outsMapped else 'no' }}">{{ '✓' if s.outsMapped else '✗' }}</td><td class="c {{ 'yes' if s.fbMapped else 'no' }}">{{ '✓' if s.fbMapped else '✗' }}</td><td><span class="chip {{ 'ok' if closed else 'crit' }}">{{ 'Closed' if closed else 'Open' }}</span></td></tr>
+{% endfor %}
+{% endcall %}
+{%- endmacro %}
+
+{% macro write_point_table(v) -%}
+{% call gtable(['Tag', 'Description', 'Object', ('Written by', 'num'), 'Status'], [17, 47, 12, 10, 14], 'writes') %}
+{% for p in v.write_points() %}<tr><td class="mono">{{ p.tag }}</td><td>{{ p.desc }}</td><td class="mono">{{ p.obj or '—' }}</td><td class="num">{{ p.nW }}</td><td><span class="chip {{ 'ok' if p.s == 2 else 'info' if p.s == 1 else 'na' if p.s == 3 else 'crit' }}">{{ v.stname[p.s] }}</span></td></tr>
+{% endfor %}
+{% endcall %}
+{%- endmacro %}
+
+{# ---------------------------------------------------------------- closing #}
+
+{% macro method_block(v) -%}
+{% set E = v.x.evidence %}
+<section class="dimsec gblk" id="g-method"><div class="dimsec-h"><h3>Method &amp; assumptions</h3></div>
+<p class="note"><b>Point basis</b> — {{ v.B.method }} {% if v.g3 %}<b>Design</b> = 30% role completeness (input, output, feedback from each §5 clause; monitoring strategies need inputs) + 15% documentation + 15% write-conflict arbitration (one output owner per G36 sequence) + 25% agreement between manual and the G36 sequences + 15% G36 §5 clause point-readiness. {% else %}<b>Design</b> = 40% strategy role completeness (trigger, input, constraint, output, feedback, safety, M&amp;V; management strategies need trigger, input, output, M&amp;V) + 15% documentation (guard-rails, fallback, KPI, commissioning test) + 15% write-conflict arbitration (defined rules count 70% until confirmed on site) + 30% agreement between manual and design. {% endif %}<b>System</b> = 60% saving-weighted strategy delivery by domain (active 100%, unverified 70%, ready 30%, partial 15%, blocked 0) + 40% energy outcome (EUI vs benchmark, load factor vs occupied hours). <b>Subsystem</b> = point coverage weighted by the number of strategies using each point (verified 100%, mapped 75%). <b>Sensor</b> = 70% role-weighted read-link coverage + 30% verified share. <b>Control</b> = 35% write-point coverage + 25% closed-loop strategies + 20% {{ 'G36 safety &amp; alarm points'|safe if v.g3 else 'AI safety points' }} + 20% strategies active. {% if v.g3 %}G36 points are set N/A when the manual does not show their equipment type, and §4 'if applicable' points when their option is not described. Only the G36-covered OEH strategies are scored.{% else %}Heating, air-cooled, carpark and EEV points are set N/A automatically when the manual does not mention that plant.{% endif %} Savings: OEH indicative maxima × realisation (35% control, 8% management), combined multiplicatively, capped at 30% of site energy. Layer status: Effective at 75/100 or more, Partial from 55, Ineffective below 55.</p>
+{% set blk = (v.x.narratives or {}).get('methodology_findings') %}
+{% if blk and blk.status == 'ok' %}
+<div class="ai-block"><div class="ai-lab">AI-drafted from cited evidence{% if blk.model %} · {{ blk.model }}{% endif %}</div>
+{% for p in blk.paragraphs %}<p>{{ p.html|safe }}</p>{% for c in p.citations %}<div class="cite">“{{ c.quote }}” — {{ c.document_name }}{% if c.location %}, {{ c.location }}{% endif %}</div>{% endfor %}{% endfor %}
+</div>
+{% endif %}
+{% if v.x.ai_status %}<p class="note"><b>AI assistance</b> — {{ {'done': 'findings drafted from cited excerpts and validated', 'partial': 'some findings drafted, others failed validation', 'unavailable': 'not available for this run', 'failed': 'failed for this run', 'pending': 'not yet run', 'running': 'still running when this report was generated'}.get(v.x.ai_status, v.x.ai_status) }}{% if (v.x.ai_summary or {}).get('model') %} (model: {{ v.x.ai_summary.model }}){% endif %}. AI never sets scores, savings or severity.</p>{% endif %}
+{% if E %}
+<h4>Assumptions</h4>
+{% set P = E.points %}
+<p class="note"><b>Point mappings</b> — {{ P.verified }} Verified · {{ P.mapped }} Mapped, not verified ({{ P.auto_mapped }} auto-mapped from a point list and to be checked) · {{ P.missing }} Missing · {{ P.na + P.auto_na }} Not applicable ({{ P.auto_na }} inferred because the manual does not mention the plant). A mapped point is never counted as verified. <b>Energy baseline</b> — {{ E.energy.class }}: {{ E.energy.note }}</p>
+{% set A = E.site|selectattr('class', 'in', ['assumed', 'missing', 'inferred', 'derived'])|list %}
+{% if A %}
+{% call gtable(['Input', ('Value used', 'num'), 'Basis', 'Source'], [26, 18, 14, 42], 'assumptions') %}
+{% for r in A %}<tr><td>{{ r.input }}</td><td class="num">{{ r.value or '—' }}</td><td><span class="chip {{ 'crit' if r['class'] == 'missing' else 'warn' }}">{{ 'Assumed default' if r['class'] == 'assumed' else r['class']|capitalize }}</span></td><td class="meta">{{ r.note }}</td></tr>
+{% endfor %}
+{% endcall %}
+{% endif %}
+{% endif %}
+<h4>Limitations</h4>
+<ul class="xl gl">
+  <li>This report covers {{ v.B.long }} only and claims no compliance; it reports the evidence and the gaps.</li>
+  <li>Points marked Mapped (including auto-mapped matches) are not verified evidence until they are checked on site.</li>
+  <li>{% if v.quantified %}Energy: {{ v.x.quant.label if v.x.quant else v.src_txt() }}. Savings are indicative, combined so they are not double counted, and to be measured to ASHRAE Guideline 14; the “unlocks” values on point gaps overlap with the strategy values and are not additive.{% else %}Savings, costs and carbon are {{ NOT_QUANTIFIED }}: there is no energy baseline (see the final notes).{% endif %}</li>
+  <li>AI-drafted text is labelled, uses only cited excerpts and engine figures, and never raises an evidence status.</li>
+</ul>
+</section>
+{%- endmacro %}
+
+{% macro final_notes(v) -%}
+{% set FA = v.final_assessment() %}
+<section class="dimsec gblk" id="g-final"><div class="dimsec-h"><h3>Final engineering notes</h3><span class="chip {{ FA.maturity[0] }}">{{ FA.maturity[1] }}</span><span class="meta">overall {{ js(FA.overall) }}/100</span></div>
+<p>{{ FA.summary }} <b class="{{ 'no' if FA.ai[0] == 'crit' else '' }}">Supervisory AI control: {{ FA.ai[1] }}</b> (see the safety points under Control effectiveness).</p>
+<p>{% if FA.quantified and not v.priced %}<span class="nq">TARIFF NEEDED</span> — {{ FA.quant.tariff_reason }}{% elif FA.quantified %}Indicative annual opportunity of <b>{{ v.money(FA.value) }}</b> ({{ FA.quant.label or v.src_txt() }}); it depends on the actions above and is to be measured after implementation.{% else %}<span class="nq">{{ NOT_QUANTIFIED }}</span> — {{ FA.quant.reason or FA.quant.label }}{% endif %}</p>
+<h4>Recommended next steps</h4>
+<ol class="xl gl">{% for s in FA.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+</section>
+{%- endmacro %}

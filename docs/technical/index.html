@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Value Discovery — Technical Document 1.8.1</title>
+<style>
+  :root {
+    --ink: #1a2332;
+    --muted: #5b6578;
+    --line: #dde3ee;
+    --accent: #3d4f8f;
+    --accent-soft: #eef1f8;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font: 15px/1.55 "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 28px 22px 72px; }
+
+  .cover {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 36px 32px 28px;
+    margin-bottom: 22px;
+  }
+  .cover-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .cover-top img.logo { height: 42px; width: auto; }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid #d5dced;
+    border-radius: 999px;
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
+  .cover h1 {
+    margin: 22px 0 8px;
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .cover .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15.5px;
+    max-width: 58ch;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .meta-row strong { color: var(--ink); font-weight: 600; }
+
+  section { margin: 28px 0; page-break-inside: avoid; }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--line);
+  }
+  h3 { margin: 18px 0 8px; font-size: 15.5px; }
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 1.25rem; }
+  li { margin: 4px 0; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 12px 0;
+  }
+  .card h3:first-child { margin-top: 0; }
+
+  .toc { column-count: 2; column-gap: 28px; }
+  .toc a {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 3px 0;
+    break-inside: avoid;
+  }
+  .toc a:hover { color: var(--accent); text-decoration: underline; }
+  .toc .n {
+    display: inline-block;
+    min-width: 1.5rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 10px 0 14px;
+    background: #fff;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  code, .path {
+    font-family: ui-monospace, Consolas, "Cascadia Mono", monospace;
+    font-size: 12.5px;
+    background: var(--accent-soft);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  pre {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font: 12px/1.45 ui-monospace, Consolas, "Cascadia Mono", monospace;
+    margin: 10px 0 14px;
+  }
+
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+  }
+  .callout strong { color: var(--accent); }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 12px 0;
+  }
+  .flow span {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .flow .arrow { border: 0; background: transparent; color: var(--muted); font-weight: 400; padding: 0 2px; }
+
+  .arch {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: pre;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    overflow-x: auto;
+  }
+
+  footer.doc-end {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .wrap { max-width: none; padding: 0; }
+    .cover { border-radius: 0; border: 0; border-bottom: 1px solid var(--line); }
+    a { color: inherit; text-decoration: none; }
+    .toc { column-count: 2; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cover">
+    <div class="cover-top">
+      <img class="logo" src="logo-dark.png" alt="Building Value Discovery">
+      <span class="badge">Technical Document · 1.8.1</span>
+    </div>
+    <h1>Technical Document</h1>
+    <p class="lead">
+      Architecture, processing pipeline, calculation engines, local AI boundaries,
+      API surface, deployment modes and quality gates for Building Value Discovery.
+    </p>
+    <div class="meta-row">
+      <span><strong>Product</strong> Building Value Discovery</span>
+      <span><strong>Version</strong> 1.8.1</span>
+      <span><strong>Audience</strong> Engineers &amp; integrators</span>
+      <span><strong>Companion</strong> User Manual 1.8.1</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2 style="border:0;padding:0;margin:0 0 10px">Contents</h2>
+    <nav class="toc">
+      <a href="#s1"><span class="n">1</span> Purpose</a>
+      <a href="#s2"><span class="n">2</span> System overview</a>
+      <a href="#s3"><span class="n">3</span> Domain model</a>
+      <a href="#s4"><span class="n">4</span> Processing pipeline</a>
+      <a href="#s5"><span class="n">5</span> Calculation engines</a>
+      <a href="#s6"><span class="n">6</span> Document intelligence &amp; AI</a>
+      <a href="#s7"><span class="n">7</span> API</a>
+      <a href="#s8"><span class="n">8</span> Frontend</a>
+      <a href="#s9"><span class="n">9</span> Data storage &amp; schema</a>
+      <a href="#s10"><span class="n">10</span> Security &amp; network</a>
+      <a href="#s11"><span class="n">11</span> Deployment</a>
+      <a href="#s12"><span class="n">12</span> Configuration</a>
+      <a href="#s13"><span class="n">13</span> Project layout</a>
+      <a href="#s14"><span class="n">14</span> Testing &amp; quality</a>
+      <a href="#s15"><span class="n">15</span> Related documents</a>
+    </nav>
+  </section>
+
+  <section id="s1">
+    <h2>1 · Purpose</h2>
+    <p>
+      Building Value Discovery (BVD) scores how well a building’s BMS can support the
+      20 OEH HVAC optimisation strategies. It traces each strategy through the points
+      register, utility bills and building manual; scores design, system, subsystem,
+      sensor and control effectiveness; finds gaps; and values savings, NPV, payback
+      and carbon. It also gives an indicative NABERS Energy rating before and after.
+    </p>
+    <table>
+      <thead><tr><th>Framework</th><th>Slug</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td>AIRAH DA28</td><td><code>airah</code></td><td>Traceability matrix of 20 strategies and linked points</td></tr>
+        <tr><td>ASHRAE Guideline 36</td><td><code>ashrae-g36</code></td><td>Clause coverage against high-performance sequences</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <strong>Design rule.</strong> Scores, savings, money and carbon are calculated by
+      deterministic Python. A local model may quote evidence, draft findings and answer
+      questions — never change a score. Analysis and reports work with AI off.
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>2 · System overview</h2>
+    <div class="arch">┌─────────────┐     ┌──────────────────────────────────────────┐
+│  Frontend   │────▶│  FastAPI backend  /api/v1                │
+│  (static)   │     │  routers → services → engines / AI / PDF │
+└─────────────┘     └───────────┬──────────────────────────────┘
+                                │
+        ┌───────────────────────┼───────────────────────┐
+        ▼                       ▼                       ▼
+   SQLite / Postgres      Local files / MinIO      Ollama (optional)
+   (+ pgvector)           documents &amp; reports      chat + embeddings</div>
+    <table>
+      <thead><tr><th>Mode</th><th>Database</th><th>Storage</th><th>Tasks</th><th>Typical use</th></tr></thead>
+      <tbody>
+        <tr><td>Windows / local</td><td>SQLite</td><td>Local files</td><td>In-process (eager)</td><td>Single PC</td></tr>
+        <tr><td>Docker Compose</td><td>PostgreSQL 16 + pgvector</td><td>MinIO (S3)</td><td>Celery + Redis</td><td>Shared stack</td></tr>
+      </tbody>
+    </table>
+    <p>Compose services: nginx, FastAPI, Celery worker, PostgreSQL, Redis, MinIO, optional Ollama profile.</p>
+  </section>
+
+  <section id="s3">
+    <h2>3 · Domain model</h2>
+    <table>
+      <thead><tr><th>Entity</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Building</strong></td><td>Site under assessment; owns documents, points, bills, manuals, projects</td></tr>
+        <tr><td><strong>Project</strong></td><td>Assessment workspace; financial assumptions and report versions</td></tr>
+        <tr><td><strong>Document</strong></td><td>Uploaded file; indexed for retrieval</td></tr>
+        <tr><td><strong>Analysis run</strong></td><td>One <code>airah</code> or <code>ashrae-g36</code> execution on current inputs</td></tr>
+        <tr><td><strong>Report</strong></td><td>Versioned Executive or Detailed gap output, tied to a run fingerprint</td></tr>
+        <tr><td><strong>AiFinding</strong></td><td>Cited finding; never mutates run results</td></tr>
+      </tbody>
+    </table>
+    <p>Building-scoped IDs are checked against the path; a foreign ID returns 404.</p>
+  </section>
+
+  <section id="s4">
+    <h2>4 · Processing pipeline</h2>
+    <div class="flow">
+      <span>Upload</span><span class="arrow">→</span>
+      <span>Parse</span><span class="arrow">→</span>
+      <span>Index</span><span class="arrow">→</span>
+      <span>Analyse</span><span class="arrow">→</span>
+      <span>Reports</span><span class="arrow">→</span>
+      <span>AI findings</span>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>Step</th><th>API</th><th>Reader</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Create building</td><td><code>POST /buildings</code></td><td>—</td><td>Building + default project</td></tr>
+        <tr><td>2</td><td>Energy report</td><td><code>POST …/bills/electricity</code></td><td>Code</td><td>Monthly kWh, peak, annual total</td></tr>
+        <tr><td>3</td><td>BMS manual</td><td><code>POST …/manuals</code></td><td>Code</td><td>Setpoints, plant, constraints</td></tr>
+        <tr><td>4</td><td>AI extraction</td><td>background</td><td>Qwen</td><td>Facts with quotes (unverified)</td></tr>
+        <tr><td>5</td><td>Site settings</td><td><code>PUT …/profile</code></td><td>—</td><td>Currency, tariff, floor area</td></tr>
+        <tr><td>6</td><td>Points / matrix</td><td><code>POST …/points/import</code></td><td>Code</td><td>Strategies, points, links</td></tr>
+        <tr><td>7</td><td>Analyse</td><td><code>POST …/analysis/*</code></td><td>Engines</td><td>Scores, gaps, kWh, money, NABERS</td></tr>
+        <tr><td>8</td><td>Reports</td><td><code>POST …/reports/pair</code></td><td>Jinja → PDF</td><td>Executive + Detailed gap</td></tr>
+        <tr><td>9</td><td>AI findings</td><td>background</td><td>findings_service</td><td>Cited findings per strategy</td></tr>
+      </tbody>
+    </table>
+    <h3>What feeds scores vs AI</h3>
+    <table>
+      <thead><tr><th>Input</th><th>Deterministic</th><th>AI (cited only)</th></tr></thead>
+      <tbody>
+        <tr><td>Electricity report</td><td>kWh, peak, baseline, load factor</td><td>Search / chat</td></tr>
+        <tr><td>BMS manual</td><td>Feature state, comfort, hours, constraints</td><td>Facts, findings, chat</td></tr>
+        <tr><td>Matrix / point list</td><td>Mapped / verified → layer scores</td><td>Search / findings</td></tr>
+        <tr><td>Tariff + currency</td><td>Spend, savings, NPV, payback</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s5">
+    <h2>5 · Calculation engines</h2>
+    <p>
+      Port of <code>legacy/original.html</code> (unchanged methodology reference) into
+      Python under <code>backend/app/engines/</code>.
+    </p>
+    <table>
+      <thead><tr><th>Package</th><th>Responsibility</th></tr></thead>
+      <tbody>
+        <tr><td><code>engines/core</code></td><td>Shared analysis, feature regex, energy</td></tr>
+        <tr><td><code>engines/airah</code></td><td>DA28 catalogue, subsystems, strategy scoring</td></tr>
+        <tr><td><code>engines/ashrae_g36</code></td><td>Clause coverage and applicability</td></tr>
+        <tr><td><code>engines/financial</code></td><td>Capex, NPV, IRR, payback</td></tr>
+        <tr><td><code>engines/nabers</code></td><td>Indicative NABERS Energy before/after</td></tr>
+        <tr><td><code>engines/evidence_status</code></td><td>VERIFIED · MAPPED_UNVERIFIED · INFERRED · MISSING · CONFLICTING · N/A</td></tr>
+        <tr><td><code>engines/gaps</code></td><td>Gap category labels (additive; no score changes)</td></tr>
+      </tbody>
+    </table>
+    <div class="card">
+      <h3>Parity</h3>
+      <p style="margin:0">
+        14 scenarios / 156 parity tests compare Python engines to the original JavaScript
+        within 0.5% (scores and statuses exact). Approved methodology deltas are listed
+        in <code>docs/VALIDATION.md</code>.
+      </p>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2>6 · Document intelligence &amp; AI</h2>
+    <p>
+      Nothing leaves the machine. With <code>AI_ENABLED=false</code> or no reachable model,
+      documents remain readable; analysis and reports continue.
+    </p>
+    <table>
+      <thead><tr><th>AI does</th><th>AI never does</th></tr></thead>
+      <tbody>
+        <tr><td>Classify documents; extract facts with quotes</td><td>Apply inputs as analysis sources (user must Apply)</td></tr>
+        <tr><td>Draft findings from retrieved excerpts</td><td>Invent points, equipment, savings or compliance</td></tr>
+        <tr><td>Write narrative around engine figures</td><td>Change scores, readiness, savings, NPV or payback</td></tr>
+        <tr><td>Answer building-scoped chat with citations</td><td>Mix buildings or treat auto-mapped points as verified</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>Setting</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><code>OLLAMA_MODEL</code></td><td>Primary chat / JSON (installer picks by GPU)</td></tr>
+        <tr><td><code>OLLAMA_FALLBACK_MODEL</code></td><td>Used if primary missing or call fails</td></tr>
+        <tr><td><code>OLLAMA_EMBEDDING_MODEL</code></td><td><code>bge-m3</code> (1024-d vectors)</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Guardrails: structured JSON; citation resolve against chunk text; findings status
+      capped by deterministic evidence; report validation re-checks citations before approval.
+    </p>
+  </section>
+
+  <section id="s7">
+    <h2>7 · API</h2>
+    <ul>
+      <li>Base path: <code>/api/v1</code></li>
+      <li>Live docs: <code>/docs</code> · schema: <code>/openapi.json</code></li>
+      <li>Generated reference: <code>docs/API.md</code></li>
+      <li>Error envelope: <code>{"error": {"code", "message", "details", "request_id"}}</code></li>
+      <li>Async: <code>?async=true</code> → 202 + poll status URL</li>
+    </ul>
+    <table>
+      <thead><tr><th>Group</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>Health / auth</td><td><code>/health</code>, <code>/auth/me</code></td></tr>
+        <tr><td>Buildings / projects</td><td>CRUD, profile, assumptions</td></tr>
+        <tr><td>Inputs</td><td>bills, manuals, points, documents</td></tr>
+        <tr><td>Analysis</td><td>airah, ashrae-g36, complete, history</td></tr>
+        <tr><td>Reports</td><td>generate, pair, preview, approve</td></tr>
+        <tr><td>AI / findings</td><td>status, models, chat, findings</td></tr>
+      </tbody>
+    </table>
+    <p>
+      When <code>API_KEY</code> is set, send <code>X-API-Key</code> or
+      <code>Authorization: Bearer</code>. See <code>docs/INTEGRATION.md</code>.
+    </p>
+  </section>
+
+  <section id="s8">
+    <h2>8 · Frontend</h2>
+    <p>
+      <code>frontend/app/</code> — plain HTML, CSS and JS (no build step). Assets in
+      <code>frontend/assets/</code>. Surfaces: upload and generate; documents; dashboard;
+      analysis centre; assistant; versioned report preview. UI opens the latest ready
+      report pair (<code>latest_only</code>) with cache-bust version query.
+    </p>
+  </section>
+
+  <section id="s9">
+    <h2>9 · Data storage &amp; schema</h2>
+    <table>
+      <thead><tr><th>Concern</th><th>Local</th><th>Docker</th></tr></thead>
+      <tbody>
+        <tr><td>Relational data</td><td>SQLite</td><td>PostgreSQL 16</td></tr>
+        <tr><td>Embeddings</td><td>SQLite-compatible</td><td>pgvector HNSW</td></tr>
+        <tr><td>Files</td><td>Local directory</td><td>MinIO private bucket</td></tr>
+        <tr><td>Migrations</td><td>Alembic</td><td>Same on start</td></tr>
+      </tbody>
+    </table>
+    <p>Reference DDL: <code>database/schema.sql</code>. Catalogues are seeded on upgrade.</p>
+  </section>
+
+  <section id="s10">
+    <h2>10 · Security &amp; network</h2>
+    <p>Default: localhost only; no API key on the same PC.</p>
+    <p><code>Install.bat -AllowNetwork</code> (or Setup.exe option):</p>
+    <ol>
+      <li>Sets <code>APP_HOST=0.0.0.0</code> and fixed port (default 8000)</li>
+      <li>Opens Windows Firewall; optional <code>-AllowFrom</code> CIDR</li>
+      <li>Creates API key; writes <code>runtime/connection.txt</code></li>
+      <li>Optional CORS via <code>-AllowedOrigins</code></li>
+    </ol>
+    <p>Frontend and API share one origin/port. AI endpoints never expose the Ollama address.</p>
+  </section>
+
+  <section id="s11">
+    <h2>11 · Deployment</h2>
+    <h3>Windows installer</h3>
+    <p>
+      <code>Install.bat</code> / <code>BuildingValueDiscovery-Setup-1.8.1.exe</code> installs
+      Python 3.12, Ollama + models, venv, Tesseract, Playwright Chromium; settings in
+      <code>runtime/bvd.env</code>; data under <code>data/</code>; Start/Stop shortcuts and tray icon.
+      Fresh install seeds Piccadilly demonstration scores.
+    </p>
+    <h3>Docker</h3>
+<pre>cp .env.example .env
+docker compose up -d --build</pre>
+    <table>
+      <thead><tr><th>URL</th><th>Service</th></tr></thead>
+      <tbody>
+        <tr><td>http://localhost:8080</td><td>Frontend (nginx)</td></tr>
+        <tr><td>http://localhost:8000/api/v1</td><td>API</td></tr>
+        <tr><td>http://localhost:8000/docs</td><td>Swagger</td></tr>
+        <tr><td>http://localhost:9001</td><td>MinIO console</td></tr>
+      </tbody>
+    </table>
+    <h3>Local without Docker</h3>
+    <p>
+      Python 3.12, SQLite, local storage, <code>CELERY_EAGER=true</code>, uvicorn on port 8000
+      serving API + <code>FRONTEND_DIR</code>.
+    </p>
+    <p>PDF engines: <code>PDF_ENGINE</code> = <code>auto</code> | <code>chromium</code> | <code>weasyprint</code> | <code>off</code>.</p>
+  </section>
+
+  <section id="s12">
+    <h2>12 · Configuration (selected)</h2>
+    <table>
+      <thead><tr><th>Variable</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>DATABASE_URL</code></td><td>SQLAlchemy URL (Postgres or SQLite)</td></tr>
+        <tr><td><code>STORAGE_BACKEND</code> / S3_*</td><td>File storage</td></tr>
+        <tr><td><code>CELERY_EAGER</code></td><td>In-process tasks when true</td></tr>
+        <tr><td><code>AI_ENABLED</code>, <code>OLLAMA_*</code></td><td>Local model</td></tr>
+        <tr><td><code>API_KEY</code>, <code>APP_HOST</code>, <code>CORS_ORIGINS</code></td><td>Network integration</td></tr>
+        <tr><td><code>ENABLE_DEMO</code></td><td>Demonstration building</td></tr>
+        <tr><td><code>MAX_UPLOAD_MB</code></td><td>Upload size limit</td></tr>
+        <tr><td><code>PDF_ENGINE</code></td><td>Report PDF renderer</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s13">
+    <h2>13 · Project layout</h2>
+<pre>legacy/original.html          methodology reference (unchanged)
+frontend/app/                 report UI (static)
+backend/app/
+  api/v1/                     REST routers
+  ai/                         Ollama, prompts, citations, retrieval
+  engines/                    AIRAH, G36, energy, financial, NABERS
+  document_processing/        bills, manual, matrix parsers
+  document_intelligence/      extract, classify, chunk, index
+  reports/                    Jinja templates, render, validation
+  workers/                    Celery tasks
+backend/alembic/              migrations
+backend/tests/                unit, API, parity, AI, e2e
+docs/                         AI, API, architecture, this document
+installer/                    Windows setup packaging</pre>
+  </section>
+
+  <section id="s14">
+    <h2>14 · Testing &amp; quality gates</h2>
+    <table>
+      <thead><tr><th>Check</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td><code>pytest --cov</code></td><td>Fails under 80% coverage</td></tr>
+        <tr><td><code>pytest -m "not e2e"</code></td><td>Skip browser tests</td></tr>
+        <tr><td><code>pytest -m ollama</code></td><td>Live local model checks</td></tr>
+        <tr><td><code>ruff</code> / <code>mypy</code></td><td>Lint and typed packages</td></tr>
+        <tr><td>Parity suite</td><td>14 scenarios vs original JS</td></tr>
+        <tr><td>AI guardrails</td><td>Citation and status caps (test double)</td></tr>
+        <tr><td>Report validation</td><td>Structure, tampering, HTML/PDF checks</td></tr>
+      </tbody>
+    </table>
+    <p>Details: <code>docs/VALIDATION.md</code>.</p>
+  </section>
+
+  <section id="s15">
+    <h2>15 · Related documents</h2>
+    <table>
+      <thead><tr><th>Document</th><th>Contents</th></tr></thead>
+      <tbody>
+        <tr><td><code>docs/ARCHITECTURE.md</code></td><td>Deterministic vs AI boundaries</td></tr>
+        <tr><td><code>docs/FLOW.md</code></td><td>Upload → report sequence</td></tr>
+        <tr><td><code>docs/AI.md</code></td><td>Models, pipeline, guardrails</td></tr>
+        <tr><td><code>docs/API.md</code></td><td>Full endpoint reference</td></tr>
+        <tr><td><code>docs/INTEGRATION.md</code></td><td>Network API key and call sequence</td></tr>
+        <tr><td><code>docs/VALIDATION.md</code></td><td>Parity and coverage</td></tr>
+        <tr><td><code>docs/GAP_PRIORITISATION.md</code></td><td>Evidence status and gap categories</td></tr>
+        <tr><td><code>docs/user-manual/</code></td><td>End-user install and workflow</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="doc-end">
+    Building Value Discovery · Technical Document · Version 1.8.1 · Confidential
+  </footer>
+
+</div>
+</body>
+</html>
