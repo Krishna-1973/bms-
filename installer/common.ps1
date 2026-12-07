@@ -100,6 +100,18 @@ function Update-SessionPath {
     $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
 }
 
+# Cursor (and similar) shells set PLAYWRIGHT_BROWSERS_PATH to an empty sandbox cache, so Chromium
+# PDF rendering fails even when browsers are already installed under %LOCALAPPDATA%\ms-playwright.
+function Reset-PlaywrightBrowsersPath {
+    $current = $env:PLAYWRIGHT_BROWSERS_PATH
+    if (-not $current) { return }
+    $default = Join-Path $env:LOCALAPPDATA 'ms-playwright'
+    if ($current -like '*cursor-sandbox-cache*' -or -not (Test-Path $current)) {
+        if (Test-Path $default) { $env:PLAYWRIGHT_BROWSERS_PATH = $default }
+        else { Remove-Item Env:PLAYWRIGHT_BROWSERS_PATH -ErrorAction SilentlyContinue }
+    }
+}
+
 # ---------------------------------------------------------------- native programs, downloads, retries
 
 # Runs a native program and returns its trimmed stdout, or $null when it fails or is missing.

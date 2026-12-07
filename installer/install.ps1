@@ -566,6 +566,8 @@ $script:KeyCreated = $false
 try {
     Write-Host "$AppName installer" -ForegroundColor White
     Write-Host "Installing into $Root"
+    Update-SessionPath
+    Reset-PlaywrightBrowsersPath
     $existing = Read-Config
     if ($LocalOnly -and ($AllowNetwork -or $AllowFrom -or $NewApiKey)) { throw '-LocalOnly cannot be combined with -AllowNetwork, -AllowFrom or -NewApiKey.' }
     $script:Network = if ($LocalOnly) { $false }

@@ -135,6 +135,8 @@ $transcript = $true
 try { Start-Transcript -Path $StartLog | Out-Null } catch { $transcript = $false }
 try {
     if ($Console) { $Host.UI.RawUI.WindowTitle = $AppName }
+    Update-SessionPath
+    Reset-PlaywrightBrowsersPath
     $cfg = Import-Config
 
     # one launcher at a time: a second double-click waits for the first one and opens the browser
