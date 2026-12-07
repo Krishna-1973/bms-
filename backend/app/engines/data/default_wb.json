@@ -1,0 +1,3713 @@
+{
+ "S": [
+  {
+   "n": 1,
+   "name": "Optimum start/stop (OSS)",
+   "dom": "Supervisory control",
+   "phase": "1 - Quick wins",
+   "period": "Pre-occupancy",
+   "save": "10% HVAC",
+   "act": "Schedule optimisation",
+   "logic": "Learn building thermal response (warm-up/cool-down rate vs OAT & forecast). Compute latest start that reaches comfort band at occupancy, and earliest stop that holds band until vacancy.",
+   "guard": "Start no earlier than 3 h before occupancy; never later than schedule start; stop no earlier than 60 min before vacancy.",
+   "fb": "BMS reverts to fixed time schedule.",
+   "kpi": "kWh/day pre-occupancy; % days comfort reached at occupancy start",
+   "cx": "Compare 2 weeks OSS vs fixed schedule; verify zones in band at occupancy."
+  },
+  {
+   "n": 2,
+   "name": "Space temperature set-points",
+   "dom": "Supervisory control",
+   "phase": "1 - Quick wins",
+   "period": "Occupied & unoccupied",
+   "save": "20% HVAC",
+   "act": "Set-point adaptation",
+   "logic": "Occupied dead-band 22-24 C (adaptive to OAT); widen to setback band when zone vacant or after hours; restore on occupancy/after-hours request.",
+   "guard": "Occupied limits 21-25 C; unoccupied setback limits 16-30 C; RH limit respected.",
+   "fb": "BMS holds last written / default set-points.",
+   "kpi": "kWh/m2; % occupied hours in band; hot/cold complaints",
+   "cx": "Step test one floor; confirm VAVs track new set-points without hunting."
+  },
+  {
+   "n": 3,
+   "name": "Master AHU supply air temperature",
+   "dom": "Supervisory control",
+   "phase": "2 - Controls",
+   "period": "Occupied",
+   "save": "15% HVAC",
+   "act": "Load-based reset",
+   "logic": "Trim & respond: count zone cooling requests (damper >90% or zone above set-point). Raise SAT 0.2 K per interval with no requests; lower 0.3 K per request beyond ignore count.",
+   "guard": "SAT 12-18 C; hold at minimum when return RH above limit (dehumidification).",
+   "fb": "BMS fixed SAT set-point (e.g. 13 C).",
+   "kpi": "AHU chilled water valve %; kWh chiller + fan; zone request count",
+   "cx": "Trend SAT, requests, valve for 1 week; check no zone starves."
+  },
+  {
+   "n": 4,
+   "name": "Chiller/compressor staging",
+   "dom": "Supervisory control",
+   "phase": "3 - Mechanical",
+   "period": "Pre-occupancy & occupied",
+   "save": "10% chillers",
+   "act": "Demand matching",
+   "logic": "Forecast cooling load (kWr) from weather & schedule; choose chiller combination that keeps each machine near peak kW/kWr; stage on/off with anti-cycling timers.",
+   "guard": "Min run 30 min, min off 15 min; respect chiller alarms/lockouts; maintain minimum CHW flow.",
+   "fb": "BMS native lead/lag staging on CHW temperature.",
+   "kpi": "Plant kW/kWr; staging events/day; part-load ratio",
+   "cx": "Witness stage-up/down at load thresholds; confirm no short-cycling."
+  },
+  {
+   "n": 5,
+   "name": "Duct static pressure reset (DSPR)",
+   "dom": "Plant parameters",
+   "phase": "1 - Quick wins",
+   "period": "Occupied",
+   "save": "30% fans",
+   "act": "VSD trim control",
+   "logic": "Trim & respond on VAV damper positions: if no damper >90%, trim set-point 10 Pa every 5 min; respond +15 Pa per request. Fan affinity: 10% speed cut ~27% power.",
+   "guard": "Set-point 100-375 Pa (site-tuned); max change 25 Pa per step.",
+   "fb": "BMS fixed static pressure set-point.",
+   "kpi": "Supply fan kW; average fan speed; % VAVs starved",
+   "cx": "Close/open damper test; confirm set-point responds and most-open damper settles 85-95%."
+  },
+  {
+   "n": 6,
+   "name": "Heating hot water temperature reset",
+   "dom": "Plant parameters",
+   "phase": "2 - Controls",
+   "period": "Occupied",
+   "save": "5% boilers",
+   "act": "Temp reset",
+   "logic": "Reset HW supply set-point on OAT and on heating demand (highest reheat/heating valve). Lower when valves below ~70%; raise on demand.",
+   "guard": "Non-condensing boilers: keep return above flue-condensation limit (~55 C); range typically 60-82 C.",
+   "fb": "BMS fixed or OAT-only reset curve.",
+   "kpi": "Gas MJ per heating degree day; boiler efficiency",
+   "cx": "Trend HW-ST, max valve and zone temps through a cold morning."
+  },
+  {
+   "n": 7,
+   "name": "Chilled water temperature reset",
+   "dom": "Plant parameters",
+   "phase": "1 - Quick wins",
+   "period": "Occupied",
+   "save": "15% chillers",
+   "act": "Temp reset",
+   "logic": "Raise CHW supply set-point when highest coil valve <85% and humidity OK; lower on demand. Each 1 C rise saves ~2-3% chiller energy.",
+   "guard": "CHW-STSP 6-10 C; lock to minimum when return/zone RH high; check pump energy does not offset chiller saving.",
+   "fb": "BMS fixed CHW set-point (e.g. 6 C).",
+   "kpi": "Chiller kW/kWr; combined chiller+pump kW",
+   "cx": "Raise in 0.5 C steps; confirm max coil valve <95% and RH within limit."
+  },
+  {
+   "n": 8,
+   "name": "Condenser water temperature reset",
+   "dom": "Plant parameters",
+   "phase": "2 - Controls",
+   "period": "Occupied",
+   "save": "15% chillers",
+   "act": "Temp reset",
+   "logic": "Set CW supply set-point = outdoor wet-bulb + tower approach (e.g. +3-4 K); optimise tower fan vs chiller kW trade-off.",
+   "guard": "Never below chiller manufacturer's minimum entering CW temperature / minimum lift.",
+   "fb": "BMS fixed CW set-point (e.g. 29.5 C).",
+   "kpi": "Chiller kW + tower fan kW per kWr",
+   "cx": "Trend CW-ST vs OA-WB; confirm chiller stable at minimum CW temp."
+  },
+  {
+   "n": 9,
+   "name": "Electronic expansion valves (EEV)",
+   "dom": "Plant parameters",
+   "phase": "3 - Mechanical",
+   "period": "Occupied",
+   "save": "15% compressors",
+   "act": "Precise modulation",
+   "logic": "Retrofit EEV; AI writes superheat set-point to local EEV controller, lowering superheat at part-load to enable low head pressure operation.",
+   "guard": "Superheat 3-8 K; floating head pressure permitted only with EEV fitted; compressor protection by local controller.",
+   "fb": "Local EEV controller holds factory superheat set-point.",
+   "kpi": "Compressor kW/kWr at part-load",
+   "cx": "Witness superheat stability across load range; no liquid flood-back."
+  },
+  {
+   "n": 10,
+   "name": "Economy cycle (free cooling)",
+   "dom": "Ventilation & airflow",
+   "phase": "2 - Controls",
+   "period": "Occupied",
+   "save": "20% cooling",
+   "act": "Enthalpy comparison",
+   "logic": "Every 5 min compare outdoor vs return enthalpy. If OA lower (and OAT below high limit) enable economy: modulate OA/RA dampers to hold SAT before mechanical cooling.",
+   "guard": "High-limit OAT ~22 C; OA dew-point lockout; fire mode overrides; minimum OA always maintained.",
+   "fb": "BMS minimum OA position only.",
+   "kpi": "Economy hours; chiller kWh avoided",
+   "cx": "Simulate OA enthalpy below RA; confirm dampers open and CHW valve closes first."
+  },
+  {
+   "n": 11,
+   "name": "Night purge",
+   "dom": "Ventilation & airflow",
+   "phase": "2 - Controls",
+   "period": "Off-hours",
+   "save": "20% pre-treat",
+   "act": "Schedule + OA control",
+   "logic": "When tomorrow is forecast warm and zones end the day warm, run supply fans on 100% OA overnight while OA is ≥3 K cooler than space, to flush stored heat.",
+   "guard": "Only in unoccupied window; stop when space reaches heating set-point +1 K; OA dew-point and minimum OAT (~12 C) limits; fan kWh must be < cooling kWh avoided.",
+   "fb": "Purge disabled; normal unoccupied mode.",
+   "kpi": "Morning cool-down kWh; fan kWh overnight",
+   "cx": "Trend a warm night: purge runs, space temperature falls, stops at limit."
+  },
+  {
+   "n": 12,
+   "name": "DCV - CO2 (occupied zones)",
+   "dom": "Ventilation & airflow",
+   "phase": "2 - Controls",
+   "period": "Occupied",
+   "save": "20% ventilation",
+   "act": "Sensor-driven VSD",
+   "logic": "Reset AHU minimum OA set-point between base rate and design rate on highest zone CO2: ramp up from ~700 ppm, full design OA at 800 ppm.",
+   "guard": "Never below AS 1668.2 base OA rate; full OA on sensor fault.",
+   "fb": "BMS fixed design minimum OA.",
+   "kpi": "OA flow L/s vs occupancy; pre-treat kWh; zone CO2 %time >800 ppm",
+   "cx": "Bump-test CO2 sensor; confirm OA set-point ramps and OA flow follows."
+  },
+  {
+   "n": 13,
+   "name": "DCV - CO (carparks)",
+   "dom": "Ventilation & airflow",
+   "phase": "2 - Controls",
+   "period": "24/7",
+   "save": "80% fans",
+   "act": "Sensor-driven VSD",
+   "logic": "Modulate carpark exhaust (and supply) fan speed proportionally to highest CO reading; minimum speed or off when CO low.",
+   "guard": "Thresholds per AS 1668.2 and site fire engineering; fire mode overrides to full; fans to 100% on sensor fault.",
+   "fb": "Fans run on time schedule at fixed speed.",
+   "kpi": "Carpark fan kWh; CO peak & 8-h average",
+   "cx": "Calibration-gas test at each sensor; verify speed ramps and fire override."
+  },
+  {
+   "n": 14,
+   "name": "Secondary CHW pumping (dP reset)",
+   "dom": "Variable speed drives",
+   "phase": "3 - Mechanical",
+   "period": "Occupied",
+   "save": "30% pumps",
+   "act": "dP reset + VSD",
+   "logic": "Trim & respond on coil valve positions: lower dP set-point while no valve >90%; raise on requests. Pump VSD tracks dP set-point.",
+   "guard": "dP set-point between site minimum and design; minimum pump speed / chiller minimum flow respected.",
+   "fb": "BMS fixed dP set-point.",
+   "kpi": "Secondary pump kW; average speed; max valve position",
+   "cx": "Close valves progressively; confirm dP set-point and speed fall without starving coils."
+  },
+  {
+   "n": 15,
+   "name": "Variable head pressure - air-cooled",
+   "dom": "Variable speed drives",
+   "phase": "3 - Mechanical",
+   "period": "Occupied",
+   "save": "30% condenser fans",
+   "act": "OAT-based reset",
+   "logic": "Float condensing pressure down with OAT by modulating condenser fan speed, reducing compressor lift.",
+   "guard": "Minimum head pressure for expansion device (lower with EEV - see #9); fan speed limits.",
+   "fb": "Fixed head pressure set-point.",
+   "kpi": "Compressor + condenser fan kW per kWr",
+   "cx": "Trend condensing pressure vs OAT at part-load; confirm stable superheat."
+  },
+  {
+   "n": 16,
+   "name": "Variable head pressure - water-cooled",
+   "dom": "Variable speed drives",
+   "phase": "3 - Mechanical",
+   "period": "Occupied",
+   "save": "30% CW pumps",
+   "act": "WB-based reset",
+   "logic": "Reset condenser water set-point and CW pump/tower fan speed on outdoor wet-bulb to lower condensing pressure.",
+   "guard": "Shares CW set-point with #8 - single owner required; chiller minimum CW flow and temperature.",
+   "fb": "Fixed CW set-point; constant CW pump speed.",
+   "kpi": "CW pump + tower fan + chiller kW per kWr",
+   "cx": "Trend CW pump speed and chiller kW across wet-bulb range."
+  },
+  {
+   "n": 17,
+   "name": "Energy management planning",
+   "dom": "Operations & management",
+   "phase": "4 - Management",
+   "period": "Continuous",
+   "save": "50% overall",
+   "act": "KPI & M&V reporting",
+   "logic": "Build weather/occupancy-normalised baseline (IPMVP Option C), set SMART KPIs, track variance, rank opportunities, record savings for ESCs and NABERS.",
+   "guard": "Baseline frozen once approved; changes logged as non-routine adjustments.",
+   "fb": "n/a - reporting only.",
+   "kpi": "kWh/m2/yr; NABERS rating; savings vs baseline; ESCs created",
+   "cx": "Reconcile baseline model to 12 months of utility bills (CV(RMSE) within IPMVP limits)."
+  },
+  {
+   "n": 18,
+   "name": "Training & awareness",
+   "dom": "Operations & management",
+   "phase": "4 - Management",
+   "period": "Continuous",
+   "save": "10% HVAC",
+   "act": "Dashboard feedback",
+   "logic": "Detect manual overrides, hand-mode equipment and after-hours requests that cost energy; push real-time feedback and alerts to operators.",
+   "guard": "Alerts only - no writes to BMS control points.",
+   "fb": "n/a - reporting only.",
+   "kpi": "Override count & duration; override kWh cost",
+   "cx": "Place a test override; confirm alert raised with cost estimate."
+  },
+  {
+   "n": 19,
+   "name": "Efficiency maintenance",
+   "dom": "Operations & management",
+   "phase": "4 - Management",
+   "period": "Continuous",
+   "save": "20% HVAC",
+   "act": "Predictive alerts",
+   "logic": "Detect coil fouling (dT drift), filter loading, low refrigerant charge (superheat/pressures), duct leakage (fan vs VAV flow), belt/bearing wear (kW vs speed, vibration); raise CMMS work orders.",
+   "guard": "Alerts / work orders only - no writes to BMS control points.",
+   "fb": "n/a - reporting only.",
+   "kpi": "Work orders raised/closed; kWh recovered after maintenance",
+   "cx": "Inject known fault (e.g. block filter) and confirm detection and work order."
+  },
+  {
+   "n": 20,
+   "name": "Control software management",
+   "dom": "Operations & management",
+   "phase": "4 - Management",
+   "period": "Continuous",
+   "save": "10% HVAC",
+   "act": "Audit & compliance",
+   "logic": "Audit BMS program versions, permanent overrides, disabled strategies and schedule drift; alert when strategies are lost after maintenance.",
+   "guard": "Read-only audit of BMS; re-enabling strategies requires operator approval.",
+   "fb": "n/a - reporting only.",
+   "kpi": "% strategies active; overrides >24 h; program changes logged",
+   "cx": "Disable one strategy in BMS; confirm audit flags it within one cycle."
+  }
+ ],
+ "P": [
+  {
+   "id": "P001",
+   "tag": "AI-EN",
+   "desc": "AI supervisory enable (Auto / Local hand-back)",
+   "eq": "AI platform",
+   "obj": "BV",
+   "unit": "On/Off",
+   "src": "BMS",
+   "note": "AI must not write when Off",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P002",
+   "tag": "AI-HB",
+   "desc": "AI heartbeat / watchdog",
+   "eq": "AI platform",
+   "obj": "BV / AV",
+   "unit": "-",
+   "src": "BMS",
+   "note": "BMS reverts to local fallback if lost > 5 min",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P003",
+   "tag": "BMS-PRI",
+   "desc": "BACnet priority array / operator override status",
+   "eq": "BMS",
+   "obj": "Property (Priority_Array)",
+   "unit": "-",
+   "src": "BMS",
+   "note": "Read before every write",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P004",
+   "tag": "FIRE",
+   "desc": "Fire mode / FIP status",
+   "eq": "Fire system",
+   "obj": "BI",
+   "unit": "Normal/Alarm",
+   "src": "BMS (FIP interface)",
+   "note": "Overrides all ventilation strategies",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P005",
+   "tag": "SCHED-OCC",
+   "desc": "Occupancy schedule",
+   "eq": "BMS",
+   "obj": "Schedule",
+   "unit": "-",
+   "src": "BMS",
+   "note": "Weekly schedule",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P006",
+   "tag": "SCHED-HOL",
+   "desc": "Holiday calendar",
+   "eq": "BMS",
+   "obj": "Calendar",
+   "unit": "-",
+   "src": "BMS",
+   "note": "Public holidays / shutdowns",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P007",
+   "tag": "OSS-START",
+   "desc": "Optimum start time",
+   "eq": "BMS",
+   "obj": "AV",
+   "unit": "min before occ.",
+   "src": "BMS",
+   "note": "0-180 min",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P008",
+   "tag": "OSS-STOP",
+   "desc": "Optimum stop time",
+   "eq": "BMS",
+   "obj": "AV",
+   "unit": "min before vac.",
+   "src": "BMS",
+   "note": "0-60 min",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P009",
+   "tag": "WX-FCST",
+   "desc": "24 h weather forecast (OAT, RH, solar)",
+   "eq": "External",
+   "obj": "API",
+   "unit": "C / %RH / W/m2",
+   "src": "Weather API",
+   "note": "Hourly, 24-48 h ahead",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P010",
+   "tag": "TARIFF",
+   "desc": "Energy tariff period / price",
+   "eq": "External",
+   "obj": "API",
+   "unit": "$/kWh",
+   "src": "Retailer / tariff file",
+   "note": "Peak / shoulder / off-peak",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P011",
+   "tag": "NABERS-TGT",
+   "desc": "NABERS / energy target",
+   "eq": "AI platform",
+   "obj": "Config",
+   "unit": "stars / kWh/m2",
+   "src": "AI platform",
+   "note": "Set by owner",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P012",
+   "tag": "OA-T",
+   "desc": "Outdoor air dry-bulb temperature",
+   "eq": "Outdoor",
+   "obj": "AI",
+   "unit": "C",
+   "src": "BMS",
+   "note": "-10 to 50",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P013",
+   "tag": "OA-RH",
+   "desc": "Outdoor air relative humidity",
+   "eq": "Outdoor",
+   "obj": "AI",
+   "unit": "%RH",
+   "src": "BMS",
+   "note": "0-100",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P014",
+   "tag": "OA-H",
+   "desc": "Outdoor air enthalpy (calculated)",
+   "eq": "Outdoor",
+   "obj": "AV",
+   "unit": "kJ/kg",
+   "src": "BMS / AI calc",
+   "note": "From OA-T, OA-RH",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P015",
+   "tag": "OA-WB",
+   "desc": "Outdoor wet-bulb temperature (calculated)",
+   "eq": "Outdoor",
+   "obj": "AV",
+   "unit": "C",
+   "src": "BMS / AI calc",
+   "note": "From OA-T, OA-RH",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P016",
+   "tag": "ZN-T",
+   "desc": "Zone space temperature",
+   "eq": "Zone / VAV",
+   "obj": "AI",
+   "unit": "C",
+   "src": "BMS",
+   "note": "Per zone",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P017",
+   "tag": "ZN-CSP",
+   "desc": "Zone cooling set-point",
+   "eq": "Zone / VAV",
+   "obj": "AV",
+   "unit": "C",
+   "src": "BMS",
+   "note": "21-30",
+   "dir": "R+W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P018",
+   "tag": "ZN-HSP",
+   "desc": "Zone heating set-point",
+   "eq": "Zone / VAV",
+   "obj": "AV",
+   "unit": "C",
+   "src": "BMS",
+   "note": "16-23",
+   "dir": "R+W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P019",
+   "tag": "ZN-OCC",
+   "desc": "Zone occupancy (sensor / count)",
+   "eq": "Zone",
+   "obj": "BI / AV",
+   "unit": "-/people",
+   "src": "BMS / occupancy system",
+   "note": "Per zone",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P020",
+   "tag": "ZN-CO2",
+   "desc": "Zone CO2 concentration",
+   "eq": "Zone",
+   "obj": "AI",
+   "unit": "ppm",
+   "src": "BMS",
+   "note": "400-2000",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P021",
+   "tag": "ZN-RH",
+   "desc": "Zone relative humidity",
+   "eq": "Zone",
+   "obj": "AI",
+   "unit": "%RH",
+   "src": "BMS",
+   "note": "Limit typically 60-65%",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P022",
+   "tag": "ZN-AH",
+   "desc": "After-hours request / override button",
+   "eq": "Zone",
+   "obj": "BI",
+   "unit": "On/Off",
+   "src": "BMS",
+   "note": "Timed override",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P023",
+   "tag": "VAV-DPR",
+   "desc": "VAV damper position",
+   "eq": "VAV",
+   "obj": "AI / AO feedback",
+   "unit": "%",
+   "src": "BMS",
+   "note": "0-100",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P024",
+   "tag": "VAV-FLOW",
+   "desc": "VAV measured airflow",
+   "eq": "VAV",
+   "obj": "AI",
+   "unit": "L/s",
+   "src": "BMS",
+   "note": "Per box",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P025",
+   "tag": "VAV-FLOWSP",
+   "desc": "VAV airflow set-point",
+   "eq": "VAV",
+   "obj": "AV",
+   "unit": "L/s",
+   "src": "BMS",
+   "note": "Min-max design",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P026",
+   "tag": "VAV-CREQ",
+   "desc": "VAV cooling request (calculated)",
+   "eq": "VAV",
+   "obj": "AV / BV",
+   "unit": "count",
+   "src": "BMS / AI calc",
+   "note": "Trim & respond input",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P027",
+   "tag": "VAV-RHV",
+   "desc": "VAV reheat valve position",
+   "eq": "VAV",
+   "obj": "AO feedback",
+   "unit": "%",
+   "src": "BMS",
+   "note": "0-100",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P028",
+   "tag": "AHU-MODE",
+   "desc": "AHU operating mode (Off/Occ/Unocc/Warm-up/Cool-down/Purge)",
+   "eq": "AHU",
+   "obj": "MSV",
+   "unit": "state",
+   "src": "BMS",
+   "note": "Multi-state",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P029",
+   "tag": "AHU-SF-CMD",
+   "desc": "Supply fan start/stop command",
+   "eq": "AHU",
+   "obj": "BO",
+   "unit": "On/Off",
+   "src": "BMS",
+   "note": "-",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P030",
+   "tag": "AHU-SF-STS",
+   "desc": "Supply fan run status",
+   "eq": "AHU",
+   "obj": "BI",
+   "unit": "On/Off",
+   "src": "BMS",
+   "note": "Current switch / VSD run",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P031",
+   "tag": "AHU-SF-SPD",
+   "desc": "Supply fan VSD speed feedback",
+   "eq": "AHU",
+   "obj": "AI",
+   "unit": "%",
+   "src": "BMS / VSD",
+   "note": "0-100",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P032",
+   "tag": "AHU-SF-KW",
+   "desc": "Supply fan power",
+   "eq": "AHU",
+   "obj": "AI",
+   "unit": "kW",
+   "src": "VSD / meter",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P033",
+   "tag": "AHU-SAFLOW",
+   "desc": "AHU supply airflow",
+   "eq": "AHU",
+   "obj": "AI",
+   "unit": "L/s",
+   "src": "BMS",
+   "note": "Duct leakage check",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P034",
+   "tag": "AHU-SAT",
+   "desc": "Supply air temperature",
+   "eq": "AHU",
+   "obj": "AI",
+   "unit": "C",
+   "src": "BMS",
+   "note": "10-35",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P035",
+   "tag": "AHU-SATSP",
+   "desc": "Supply air temperature set-point",
+   "eq": "AHU",
+   "obj": "AV",
+   "unit": "C",
+   "src": "BMS",
+   "note": "12-18 cooling",
+   "dir": "R+W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P036",
+   "tag": "AHU-RAT",
+   "desc": "Return air temperature",
+   "eq": "AHU",
+   "obj": "AI",
+   "unit": "C",
+   "src": "BMS",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P037",
+   "tag": "AHU-RARH",
+   "desc": "Return air relative humidity",
+   "eq": "AHU",
+   "obj": "AI",
+   "unit": "%RH",
+   "src": "BMS",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P038",
+   "tag": "RA-H",
+   "desc": "Return air enthalpy (calculated)",
+   "eq": "AHU",
+   "obj": "AV",
+   "unit": "kJ/kg",
+   "src": "BMS / AI calc",
+   "note": "From RAT, RARH",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P039",
+   "tag": "AHU-MAT",
+   "desc": "Mixed air temperature",
+   "eq": "AHU",
+   "obj": "AI",
+   "unit": "C",
+   "src": "BMS",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P040",
+   "tag": "AHU-DSP",
+   "desc": "Duct static pressure",
+   "eq": "AHU",
+   "obj": "AI",
+   "unit": "Pa",
+   "src": "BMS",
+   "note": "0-500",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P041",
+   "tag": "AHU-DSPSP",
+   "desc": "Duct static pressure set-point",
+   "eq": "AHU",
+   "obj": "AV",
+   "unit": "Pa",
+   "src": "BMS",
+   "note": "100-375 (site-tuned)",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P042",
+   "tag": "AHU-OAD-CMD",
+   "desc": "Outside air damper command",
+   "eq": "AHU",
+   "obj": "AO",
+   "unit": "%",
+   "src": "BMS",
+   "note": "0-100",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P043",
+   "tag": "AHU-RAD-CMD",
+   "desc": "Return air damper command",
+   "eq": "AHU",
+   "obj": "AO",
+   "unit": "%",
+   "src": "BMS",
+   "note": "0-100",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P044",
+   "tag": "AHU-OAD-POS",
+   "desc": "Outside air damper position feedback",
+   "eq": "AHU",
+   "obj": "AI",
+   "unit": "%",
+   "src": "BMS",
+   "note": "0-100",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P045",
+   "tag": "AHU-OAMIN",
+   "desc": "Minimum outside air set-point",
+   "eq": "AHU",
+   "obj": "AV",
+   "unit": "L/s",
+   "src": "BMS",
+   "note": "Base rate to design rate",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P046",
+   "tag": "AHU-OAFLOW",
+   "desc": "Outside airflow",
+   "eq": "AHU",
+   "obj": "AI",
+   "unit": "L/s",
+   "src": "BMS",
+   "note": "Airflow station",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P047",
+   "tag": "AHU-ECON-EN",
+   "desc": "Economy cycle enable",
+   "eq": "AHU",
+   "obj": "BV",
+   "unit": "On/Off",
+   "src": "BMS",
+   "note": "-",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P048",
+   "tag": "AHU-NP-EN",
+   "desc": "Night purge enable",
+   "eq": "AHU",
+   "obj": "BV",
+   "unit": "On/Off",
+   "src": "BMS",
+   "note": "-",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P049",
+   "tag": "AHU-CHWV",
+   "desc": "AHU chilled water valve position",
+   "eq": "AHU",
+   "obj": "AO feedback",
+   "unit": "%",
+   "src": "BMS",
+   "note": "0-100",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P050",
+   "tag": "AHU-HWV",
+   "desc": "AHU heating hot water valve position",
+   "eq": "AHU",
+   "obj": "AO feedback",
+   "unit": "%",
+   "src": "BMS",
+   "note": "0-100",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P051",
+   "tag": "AHU-FLT-DP",
+   "desc": "Filter differential pressure",
+   "eq": "AHU",
+   "obj": "AI",
+   "unit": "Pa",
+   "src": "BMS",
+   "note": "Clean to dirty limit",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P052",
+   "tag": "AHU-CC-EWT",
+   "desc": "Cooling coil entering water temperature",
+   "eq": "AHU",
+   "obj": "AI",
+   "unit": "C",
+   "src": "BMS",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P053",
+   "tag": "AHU-CC-LWT",
+   "desc": "Cooling coil leaving water temperature",
+   "eq": "AHU",
+   "obj": "AI",
+   "unit": "C",
+   "src": "BMS",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P054",
+   "tag": "AHU-HOA",
+   "desc": "Hand/Off/Auto switch status",
+   "eq": "AHU / plant",
+   "obj": "BI / MSI",
+   "unit": "state",
+   "src": "BMS",
+   "note": "Hand = manual override",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P055",
+   "tag": "FAN-VIB",
+   "desc": "Fan/motor vibration (optional sensor)",
+   "eq": "AHU / plant",
+   "obj": "AI",
+   "unit": "mm/s",
+   "src": "Condition monitoring",
+   "note": "ISO 10816 bands",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P056",
+   "tag": "RUNHRS",
+   "desc": "Equipment run hours",
+   "eq": "All plant",
+   "obj": "AV / Accumulator",
+   "unit": "h",
+   "src": "BMS",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P057",
+   "tag": "PLANT-LOAD",
+   "desc": "Cooling plant load (calculated)",
+   "eq": "Chiller plant",
+   "obj": "AV",
+   "unit": "kWr",
+   "src": "BMS / AI calc",
+   "note": "Flow x dT",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P058",
+   "tag": "CH-EN-n",
+   "desc": "Chiller n enable command",
+   "eq": "Chiller",
+   "obj": "BO",
+   "unit": "On/Off",
+   "src": "BMS",
+   "note": "Per chiller",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P059",
+   "tag": "CH-STS-n",
+   "desc": "Chiller n run status",
+   "eq": "Chiller",
+   "obj": "BI",
+   "unit": "On/Off",
+   "src": "BMS / chiller gateway",
+   "note": "Per chiller",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P060",
+   "tag": "CH-KW-n",
+   "desc": "Chiller n power",
+   "eq": "Chiller",
+   "obj": "AI",
+   "unit": "kW",
+   "src": "Meter / chiller gateway",
+   "note": "Per chiller",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P061",
+   "tag": "CH-PLR-n",
+   "desc": "Chiller n part-load ratio",
+   "eq": "Chiller",
+   "obj": "AI",
+   "unit": "%",
+   "src": "Chiller gateway",
+   "note": "Per chiller",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P062",
+   "tag": "CH-ALM-n",
+   "desc": "Chiller n alarm / lockout",
+   "eq": "Chiller",
+   "obj": "BI",
+   "unit": "Normal/Alarm",
+   "src": "Chiller gateway",
+   "note": "Per chiller",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P063",
+   "tag": "CH-SEQ",
+   "desc": "Chiller lead/lag & stage command",
+   "eq": "Chiller plant",
+   "obj": "MSV",
+   "unit": "stage",
+   "src": "BMS",
+   "note": "Stage 0..n",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P064",
+   "tag": "CHWP-EN-n",
+   "desc": "Primary CHW pump n enable",
+   "eq": "Chiller plant",
+   "obj": "BO",
+   "unit": "On/Off",
+   "src": "BMS",
+   "note": "Paired with chiller",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P065",
+   "tag": "CHW-ST",
+   "desc": "Chilled water supply temperature",
+   "eq": "Chiller plant",
+   "obj": "AI",
+   "unit": "C",
+   "src": "BMS",
+   "note": "5-12",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P066",
+   "tag": "CHW-RT",
+   "desc": "Chilled water return temperature",
+   "eq": "Chiller plant",
+   "obj": "AI",
+   "unit": "C",
+   "src": "BMS",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P067",
+   "tag": "CHW-STSP",
+   "desc": "Chilled water supply set-point",
+   "eq": "Chiller plant",
+   "obj": "AV",
+   "unit": "C",
+   "src": "BMS / chiller gateway",
+   "note": "6-10",
+   "dir": "R+W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P068",
+   "tag": "CHW-FLOW",
+   "desc": "Chilled water flow",
+   "eq": "Chiller plant",
+   "obj": "AI",
+   "unit": "L/s",
+   "src": "BMS",
+   "note": "Min flow per chiller",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P069",
+   "tag": "CHW-VLV-MAX",
+   "desc": "Highest CHW coil valve position (calculated)",
+   "eq": "Chiller plant",
+   "obj": "AV",
+   "unit": "%",
+   "src": "BMS / AI calc",
+   "note": "Max of AHU-CHWV",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P070",
+   "tag": "CH-SUCP",
+   "desc": "Compressor suction pressure (chiller / DX)",
+   "eq": "Chiller / DX",
+   "obj": "AI",
+   "unit": "kPa",
+   "src": "Chiller gateway",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P071",
+   "tag": "CH-CONDP",
+   "desc": "Condensing / head pressure (chiller / DX)",
+   "eq": "Chiller / DX",
+   "obj": "AI",
+   "unit": "kPa",
+   "src": "Chiller gateway",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P072",
+   "tag": "CH-SH",
+   "desc": "Refrigerant suction superheat",
+   "eq": "Chiller / DX",
+   "obj": "AI",
+   "unit": "K",
+   "src": "Chiller gateway",
+   "note": "3-8 with EEV",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P073",
+   "tag": "EEV-SHSP",
+   "desc": "EEV superheat set-point",
+   "eq": "Chiller / DX",
+   "obj": "AV",
+   "unit": "K",
+   "src": "EEV controller",
+   "note": "3-8",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P074",
+   "tag": "EEV-POS",
+   "desc": "EEV position (manual / commissioning only)",
+   "eq": "Chiller / DX",
+   "obj": "AO",
+   "unit": "%",
+   "src": "EEV controller",
+   "note": "Normally local loop",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P075",
+   "tag": "CW-ST",
+   "desc": "Condenser water supply temperature (to chiller)",
+   "eq": "Condenser water",
+   "obj": "AI",
+   "unit": "C",
+   "src": "BMS",
+   "note": "Min per chiller OEM",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P076",
+   "tag": "CW-RT",
+   "desc": "Condenser water return temperature",
+   "eq": "Condenser water",
+   "obj": "AI",
+   "unit": "C",
+   "src": "BMS",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P077",
+   "tag": "CW-STSP",
+   "desc": "Condenser water supply set-point",
+   "eq": "Condenser water",
+   "obj": "AV",
+   "unit": "C",
+   "src": "BMS",
+   "note": "WB + approach",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P078",
+   "tag": "CW-FLOW",
+   "desc": "Condenser water flow",
+   "eq": "Condenser water",
+   "obj": "AI",
+   "unit": "L/s",
+   "src": "BMS",
+   "note": "Min flow per chiller",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P079",
+   "tag": "CT-FAN-SPD",
+   "desc": "Cooling tower fan speed command",
+   "eq": "Condenser water",
+   "obj": "AO",
+   "unit": "%",
+   "src": "BMS / VSD",
+   "note": "0-100",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P080",
+   "tag": "CT-FAN-KW",
+   "desc": "Cooling tower fan power",
+   "eq": "Condenser water",
+   "obj": "AI",
+   "unit": "kW",
+   "src": "VSD / meter",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P081",
+   "tag": "CWP-SPD",
+   "desc": "Condenser water pump speed command",
+   "eq": "Condenser water",
+   "obj": "AO",
+   "unit": "%",
+   "src": "BMS / VSD",
+   "note": "Min speed limit",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P082",
+   "tag": "CWP-KW",
+   "desc": "Condenser water pump power",
+   "eq": "Condenser water",
+   "obj": "AI",
+   "unit": "kW",
+   "src": "VSD / meter",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P083",
+   "tag": "ACC-HPSP",
+   "desc": "Air-cooled condenser head pressure set-point",
+   "eq": "Air-cooled condenser",
+   "obj": "AV",
+   "unit": "kPa",
+   "src": "Condenser controller",
+   "note": "Min per expansion device",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P084",
+   "tag": "ACC-FAN-SPD",
+   "desc": "Air-cooled condenser fan speed command",
+   "eq": "Air-cooled condenser",
+   "obj": "AO",
+   "unit": "%",
+   "src": "Condenser controller",
+   "note": "0-100",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P085",
+   "tag": "ACC-FAN-KW",
+   "desc": "Air-cooled condenser fan power",
+   "eq": "Air-cooled condenser",
+   "obj": "AI",
+   "unit": "kW",
+   "src": "Meter",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P086",
+   "tag": "SCHW-DP",
+   "desc": "Secondary CHW differential pressure",
+   "eq": "Secondary CHW",
+   "obj": "AI",
+   "unit": "kPa",
+   "src": "BMS",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P087",
+   "tag": "SCHW-DPSP",
+   "desc": "Secondary CHW dP set-point",
+   "eq": "Secondary CHW",
+   "obj": "AV",
+   "unit": "kPa",
+   "src": "BMS",
+   "note": "Site minimum to design",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P088",
+   "tag": "SCHWP-SPD",
+   "desc": "Secondary CHW pump speed command",
+   "eq": "Secondary CHW",
+   "obj": "AO",
+   "unit": "%",
+   "src": "BMS / VSD",
+   "note": "Min speed limit",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P089",
+   "tag": "SCHWP-STS",
+   "desc": "Secondary CHW pump status",
+   "eq": "Secondary CHW",
+   "obj": "BI",
+   "unit": "On/Off",
+   "src": "BMS",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P090",
+   "tag": "SCHWP-KW",
+   "desc": "Secondary CHW pump power",
+   "eq": "Secondary CHW",
+   "obj": "AI",
+   "unit": "kW",
+   "src": "VSD / meter",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P091",
+   "tag": "HW-ST",
+   "desc": "Heating hot water supply temperature",
+   "eq": "Heating",
+   "obj": "AI",
+   "unit": "C",
+   "src": "BMS",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P092",
+   "tag": "HW-RT",
+   "desc": "Heating hot water return temperature",
+   "eq": "Heating",
+   "obj": "AI",
+   "unit": "C",
+   "src": "BMS",
+   "note": "Above condensation limit (non-cond.)",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P093",
+   "tag": "HW-STSP",
+   "desc": "Heating hot water supply set-point",
+   "eq": "Heating",
+   "obj": "AV",
+   "unit": "C",
+   "src": "BMS / boiler controller",
+   "note": "60-82",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P094",
+   "tag": "HW-VLV-MAX",
+   "desc": "Highest heating valve position (calculated)",
+   "eq": "Heating",
+   "obj": "AV",
+   "unit": "%",
+   "src": "BMS / AI calc",
+   "note": "Max of AHU-HWV, VAV-RHV",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P095",
+   "tag": "BLR-FIRE",
+   "desc": "Boiler firing rate",
+   "eq": "Heating",
+   "obj": "AI",
+   "unit": "%",
+   "src": "Boiler controller",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P096",
+   "tag": "GAS-M",
+   "desc": "Gas meter",
+   "eq": "Meters",
+   "obj": "AI / Accumulator",
+   "unit": "MJ",
+   "src": "Meter",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P097",
+   "tag": "CP-CO",
+   "desc": "Carpark CO concentration",
+   "eq": "Carpark",
+   "obj": "AI",
+   "unit": "ppm",
+   "src": "BMS / CO panel",
+   "note": "Per sensor",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P098",
+   "tag": "CP-EF-CMD",
+   "desc": "Carpark exhaust fan start/stop",
+   "eq": "Carpark",
+   "obj": "BO",
+   "unit": "On/Off",
+   "src": "BMS",
+   "note": "-",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P099",
+   "tag": "CP-EF-STS",
+   "desc": "Carpark exhaust fan status",
+   "eq": "Carpark",
+   "obj": "BI",
+   "unit": "On/Off",
+   "src": "BMS",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P100",
+   "tag": "CP-EF-SPD",
+   "desc": "Carpark exhaust fan speed command",
+   "eq": "Carpark",
+   "obj": "AO",
+   "unit": "%",
+   "src": "BMS / VSD",
+   "note": "Min speed per design",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P101",
+   "tag": "CP-SF-SPD",
+   "desc": "Carpark supply fan speed command",
+   "eq": "Carpark",
+   "obj": "AO",
+   "unit": "%",
+   "src": "BMS / VSD",
+   "note": "Tracks exhaust",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P102",
+   "tag": "CP-EF-KW",
+   "desc": "Carpark fan power",
+   "eq": "Carpark",
+   "obj": "AI",
+   "unit": "kW",
+   "src": "VSD / meter",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P103",
+   "tag": "EM-HVAC-KW",
+   "desc": "HVAC sub-meter demand",
+   "eq": "Meters",
+   "obj": "AI",
+   "unit": "kW",
+   "src": "Meter",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P104",
+   "tag": "EM-HVAC-KWH",
+   "desc": "HVAC sub-meter energy",
+   "eq": "Meters",
+   "obj": "Accumulator",
+   "unit": "kWh",
+   "src": "Meter",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P105",
+   "tag": "EM-BLDG-KWH",
+   "desc": "Whole-building main meter energy",
+   "eq": "Meters",
+   "obj": "Accumulator",
+   "unit": "kWh",
+   "src": "Meter / utility",
+   "note": "-",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P106",
+   "tag": "TREND",
+   "desc": "BMS trend logs (all mapped points)",
+   "eq": "BMS",
+   "obj": "Trend Log",
+   "unit": "-",
+   "src": "BMS",
+   "note": "15-min or faster",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P107",
+   "tag": "BMS-PROG",
+   "desc": "BMS controller program version / checksum",
+   "eq": "BMS",
+   "obj": "File / Device property",
+   "unit": "-",
+   "src": "BMS",
+   "note": "Per controller",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P108",
+   "tag": "STRAT-STS",
+   "desc": "Strategy active status (per strategy 1-16)",
+   "eq": "BMS",
+   "obj": "BV",
+   "unit": "Active/Inactive",
+   "src": "BMS",
+   "note": "Confirms sequence enabled",
+   "dir": "R",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P109",
+   "tag": "MV-BASE",
+   "desc": "M&V baseline model",
+   "eq": "AI platform",
+   "obj": "Data object",
+   "unit": "kWh",
+   "src": "AI platform",
+   "note": "IPMVP Option C",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P110",
+   "tag": "KPI-REG",
+   "desc": "KPI register (kWh/m2, kW/kWr, comfort %)",
+   "eq": "AI platform",
+   "obj": "Data object",
+   "unit": "various",
+   "src": "AI platform / dashboard",
+   "note": "-",
+   "dir": "R+W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P111",
+   "tag": "ESC-REG",
+   "desc": "Energy savings / ESC record",
+   "eq": "AI platform",
+   "obj": "Data object",
+   "unit": "MWh-e",
+   "src": "AI platform",
+   "note": "NSW ESS",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P112",
+   "tag": "DASH-ALERT",
+   "desc": "Operator dashboard alert / notification",
+   "eq": "AI platform",
+   "obj": "Notification",
+   "unit": "-",
+   "src": "Dashboard / email",
+   "note": "-",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  },
+  {
+   "id": "P113",
+   "tag": "CMMS-WO",
+   "desc": "CMMS work order",
+   "eq": "CMMS",
+   "obj": "API",
+   "unit": "-",
+   "src": "CMMS",
+   "note": "Predictive maintenance",
+   "dir": "W",
+   "site": null,
+   "dev": null,
+   "ver": null
+  }
+ ],
+ "L": [
+  {
+   "s": 1,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "No writes when AI disabled"
+  },
+  {
+   "s": 1,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Respect higher-priority operator overrides"
+  },
+  {
+   "s": 1,
+   "tag": "SCHED-OCC",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Target occupancy start/end"
+  },
+  {
+   "s": 1,
+   "tag": "SCHED-HOL",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Skip holidays"
+  },
+  {
+   "s": 1,
+   "tag": "ZN-T",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Measured warm-up / cool-down rate"
+  },
+  {
+   "s": 1,
+   "tag": "ZN-CSP",
+   "rw": "R",
+   "role": "Input",
+   "why": "Comfort target at occupancy"
+  },
+  {
+   "s": 1,
+   "tag": "ZN-HSP",
+   "rw": "R",
+   "role": "Input",
+   "why": "Comfort target at occupancy"
+  },
+  {
+   "s": 1,
+   "tag": "OA-T",
+   "rw": "R",
+   "role": "Input",
+   "why": "Thermal load model"
+  },
+  {
+   "s": 1,
+   "tag": "WX-FCST",
+   "rw": "R",
+   "role": "Input",
+   "why": "Predict morning load"
+  },
+  {
+   "s": 1,
+   "tag": "AHU-SF-STS",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Confirm plant started"
+  },
+  {
+   "s": 1,
+   "tag": "EM-HVAC-KW",
+   "rw": "R",
+   "role": "M&V",
+   "why": "Pre-occupancy kWh"
+  },
+  {
+   "s": 1,
+   "tag": "OSS-START",
+   "rw": "W",
+   "role": "Output",
+   "why": "Calculated start offset"
+  },
+  {
+   "s": 1,
+   "tag": "OSS-STOP",
+   "rw": "W",
+   "role": "Output",
+   "why": "Calculated stop offset"
+  },
+  {
+   "s": 1,
+   "tag": "AHU-MODE",
+   "rw": "W",
+   "role": "Output",
+   "why": "Warm-up / cool-down / occupied"
+  },
+  {
+   "s": 1,
+   "tag": "AHU-SF-CMD",
+   "rw": "W",
+   "role": "Output",
+   "why": "Start/stop AHU"
+  },
+  {
+   "s": 1,
+   "tag": "AI-HB",
+   "rw": "W",
+   "role": "Safety",
+   "why": "Heartbeat - BMS fallback on loss"
+  },
+  {
+   "s": 2,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "No writes when AI disabled"
+  },
+  {
+   "s": 2,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Respect higher-priority operator overrides"
+  },
+  {
+   "s": 2,
+   "tag": "ZN-OCC",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Occupied vs vacant band"
+  },
+  {
+   "s": 2,
+   "tag": "SCHED-OCC",
+   "rw": "R",
+   "role": "Input",
+   "why": "Occupied period"
+  },
+  {
+   "s": 2,
+   "tag": "ZN-AH",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Restore occupied band after hours"
+  },
+  {
+   "s": 2,
+   "tag": "ZN-T",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Zone response"
+  },
+  {
+   "s": 2,
+   "tag": "OA-T",
+   "rw": "R",
+   "role": "Input",
+   "why": "Adaptive comfort shift"
+  },
+  {
+   "s": 2,
+   "tag": "ZN-RH",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Humidity limit"
+  },
+  {
+   "s": 2,
+   "tag": "EM-HVAC-KW",
+   "rw": "R",
+   "role": "M&V",
+   "why": "HVAC demand"
+  },
+  {
+   "s": 2,
+   "tag": "ZN-CSP",
+   "rw": "W",
+   "role": "Output",
+   "why": "Cooling set-point (22-24 C band top)"
+  },
+  {
+   "s": 2,
+   "tag": "ZN-HSP",
+   "rw": "W",
+   "role": "Output",
+   "why": "Heating set-point (band bottom)"
+  },
+  {
+   "s": 2,
+   "tag": "AI-HB",
+   "rw": "W",
+   "role": "Safety",
+   "why": "Heartbeat - BMS fallback on loss"
+  },
+  {
+   "s": 3,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "No writes when AI disabled"
+  },
+  {
+   "s": 3,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Respect higher-priority operator overrides"
+  },
+  {
+   "s": 3,
+   "tag": "VAV-CREQ",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Trim & respond requests"
+  },
+  {
+   "s": 3,
+   "tag": "ZN-T",
+   "rw": "R",
+   "role": "Input",
+   "why": "Most-loaded zone"
+  },
+  {
+   "s": 3,
+   "tag": "ZN-CSP",
+   "rw": "R",
+   "role": "Input",
+   "why": "Zone error"
+  },
+  {
+   "s": 3,
+   "tag": "VAV-DPR",
+   "rw": "R",
+   "role": "Input",
+   "why": "Damper saturation"
+  },
+  {
+   "s": 3,
+   "tag": "AHU-SAT",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Achieved SAT"
+  },
+  {
+   "s": 3,
+   "tag": "AHU-RARH",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Dehumidification lock"
+  },
+  {
+   "s": 3,
+   "tag": "OA-T",
+   "rw": "R",
+   "role": "Input",
+   "why": "Reset range"
+  },
+  {
+   "s": 3,
+   "tag": "AHU-CHWV",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Cooling coil effort"
+  },
+  {
+   "s": 3,
+   "tag": "AHU-SATSP",
+   "rw": "W",
+   "role": "Output",
+   "why": "Reset SAT set-point 12-18 C"
+  },
+  {
+   "s": 3,
+   "tag": "AI-HB",
+   "rw": "W",
+   "role": "Safety",
+   "why": "Heartbeat - BMS fallback on loss"
+  },
+  {
+   "s": 4,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "No writes when AI disabled"
+  },
+  {
+   "s": 4,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Respect higher-priority operator overrides"
+  },
+  {
+   "s": 4,
+   "tag": "PLANT-LOAD",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Current cooling demand"
+  },
+  {
+   "s": 4,
+   "tag": "WX-FCST",
+   "rw": "R",
+   "role": "Input",
+   "why": "Forecast load"
+  },
+  {
+   "s": 4,
+   "tag": "CH-PLR-n",
+   "rw": "R",
+   "role": "Input",
+   "why": "Machine loading"
+  },
+  {
+   "s": 4,
+   "tag": "CH-KW-n",
+   "rw": "R",
+   "role": "Input",
+   "why": "kW/kWr per machine"
+  },
+  {
+   "s": 4,
+   "tag": "CH-STS-n",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Machine running"
+  },
+  {
+   "s": 4,
+   "tag": "CH-ALM-n",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Exclude faulted chiller"
+  },
+  {
+   "s": 4,
+   "tag": "CHW-ST",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Supply temp held"
+  },
+  {
+   "s": 4,
+   "tag": "CHW-RT",
+   "rw": "R",
+   "role": "Input",
+   "why": "Load calc"
+  },
+  {
+   "s": 4,
+   "tag": "CHW-FLOW",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Minimum flow"
+  },
+  {
+   "s": 4,
+   "tag": "CHW-STSP",
+   "rw": "R",
+   "role": "Input",
+   "why": "Current target"
+  },
+  {
+   "s": 4,
+   "tag": "CH-SEQ",
+   "rw": "W",
+   "role": "Output",
+   "why": "Stage / lead-lag"
+  },
+  {
+   "s": 4,
+   "tag": "CH-EN-n",
+   "rw": "W",
+   "role": "Output",
+   "why": "Enable chillers"
+  },
+  {
+   "s": 4,
+   "tag": "CHWP-EN-n",
+   "rw": "W",
+   "role": "Output",
+   "why": "Enable paired pumps"
+  },
+  {
+   "s": 4,
+   "tag": "AI-HB",
+   "rw": "W",
+   "role": "Safety",
+   "why": "Heartbeat - BMS fallback on loss"
+  },
+  {
+   "s": 5,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "No writes when AI disabled"
+  },
+  {
+   "s": 5,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Respect higher-priority operator overrides"
+  },
+  {
+   "s": 5,
+   "tag": "VAV-DPR",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Most-open damper"
+  },
+  {
+   "s": 5,
+   "tag": "VAV-FLOW",
+   "rw": "R",
+   "role": "Input",
+   "why": "Airflow satisfied"
+  },
+  {
+   "s": 5,
+   "tag": "VAV-FLOWSP",
+   "rw": "R",
+   "role": "Input",
+   "why": "Airflow target"
+  },
+  {
+   "s": 5,
+   "tag": "AHU-DSP",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Achieved static"
+  },
+  {
+   "s": 5,
+   "tag": "AHU-SF-SPD",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Fan speed"
+  },
+  {
+   "s": 5,
+   "tag": "AHU-SF-KW",
+   "rw": "R",
+   "role": "M&V",
+   "why": "Fan power"
+  },
+  {
+   "s": 5,
+   "tag": "AHU-DSPSP",
+   "rw": "W",
+   "role": "Output",
+   "why": "Reset static set-point"
+  },
+  {
+   "s": 5,
+   "tag": "AI-HB",
+   "rw": "W",
+   "role": "Safety",
+   "why": "Heartbeat - BMS fallback on loss"
+  },
+  {
+   "s": 6,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "No writes when AI disabled"
+  },
+  {
+   "s": 6,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Respect higher-priority operator overrides"
+  },
+  {
+   "s": 6,
+   "tag": "HW-VLV-MAX",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Heating demand"
+  },
+  {
+   "s": 6,
+   "tag": "VAV-RHV",
+   "rw": "R",
+   "role": "Input",
+   "why": "Reheat demand"
+  },
+  {
+   "s": 6,
+   "tag": "AHU-HWV",
+   "rw": "R",
+   "role": "Input",
+   "why": "Coil demand"
+  },
+  {
+   "s": 6,
+   "tag": "OA-T",
+   "rw": "R",
+   "role": "Input",
+   "why": "OAT reset curve"
+  },
+  {
+   "s": 6,
+   "tag": "HW-ST",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Achieved HW temp"
+  },
+  {
+   "s": 6,
+   "tag": "HW-RT",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Condensation limit"
+  },
+  {
+   "s": 6,
+   "tag": "BLR-FIRE",
+   "rw": "R",
+   "role": "Input",
+   "why": "Boiler loading"
+  },
+  {
+   "s": 6,
+   "tag": "ZN-T",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Comfort check"
+  },
+  {
+   "s": 6,
+   "tag": "GAS-M",
+   "rw": "R",
+   "role": "M&V",
+   "why": "Gas use"
+  },
+  {
+   "s": 6,
+   "tag": "HW-STSP",
+   "rw": "W",
+   "role": "Output",
+   "why": "Reset HW set-point"
+  },
+  {
+   "s": 6,
+   "tag": "AI-HB",
+   "rw": "W",
+   "role": "Safety",
+   "why": "Heartbeat - BMS fallback on loss"
+  },
+  {
+   "s": 7,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "No writes when AI disabled"
+  },
+  {
+   "s": 7,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Respect higher-priority operator overrides"
+  },
+  {
+   "s": 7,
+   "tag": "CHW-VLV-MAX",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Highest coil demand"
+  },
+  {
+   "s": 7,
+   "tag": "AHU-CHWV",
+   "rw": "R",
+   "role": "Input",
+   "why": "Coil valves"
+  },
+  {
+   "s": 7,
+   "tag": "AHU-RARH",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Humidity limit"
+  },
+  {
+   "s": 7,
+   "tag": "ZN-RH",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Humidity limit"
+  },
+  {
+   "s": 7,
+   "tag": "CHW-ST",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Achieved CHW temp"
+  },
+  {
+   "s": 7,
+   "tag": "CHW-RT",
+   "rw": "R",
+   "role": "Input",
+   "why": "Load / dT"
+  },
+  {
+   "s": 7,
+   "tag": "PLANT-LOAD",
+   "rw": "R",
+   "role": "Input",
+   "why": "Load"
+  },
+  {
+   "s": 7,
+   "tag": "OA-T",
+   "rw": "R",
+   "role": "Input",
+   "why": "Reset bias"
+  },
+  {
+   "s": 7,
+   "tag": "CH-KW-n",
+   "rw": "R",
+   "role": "M&V",
+   "why": "Chiller power"
+  },
+  {
+   "s": 7,
+   "tag": "SCHWP-KW",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Pump energy trade-off"
+  },
+  {
+   "s": 7,
+   "tag": "CHW-STSP",
+   "rw": "W",
+   "role": "Output",
+   "why": "Raise/lower CHW set-point 6-10 C"
+  },
+  {
+   "s": 7,
+   "tag": "AI-HB",
+   "rw": "W",
+   "role": "Safety",
+   "why": "Heartbeat - BMS fallback on loss"
+  },
+  {
+   "s": 8,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "No writes when AI disabled"
+  },
+  {
+   "s": 8,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Respect higher-priority operator overrides"
+  },
+  {
+   "s": 8,
+   "tag": "OA-WB",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Wet-bulb drives achievable CW temp"
+  },
+  {
+   "s": 8,
+   "tag": "OA-T",
+   "rw": "R",
+   "role": "Input",
+   "why": "WB calc"
+  },
+  {
+   "s": 8,
+   "tag": "OA-RH",
+   "rw": "R",
+   "role": "Input",
+   "why": "WB calc"
+  },
+  {
+   "s": 8,
+   "tag": "CW-ST",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Achieved CW temp"
+  },
+  {
+   "s": 8,
+   "tag": "CW-RT",
+   "rw": "R",
+   "role": "Input",
+   "why": "Tower load"
+  },
+  {
+   "s": 8,
+   "tag": "PLANT-LOAD",
+   "rw": "R",
+   "role": "Input",
+   "why": "Load"
+  },
+  {
+   "s": 8,
+   "tag": "CH-CONDP",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Minimum lift"
+  },
+  {
+   "s": 8,
+   "tag": "CH-KW-n",
+   "rw": "R",
+   "role": "M&V",
+   "why": "Chiller power"
+  },
+  {
+   "s": 8,
+   "tag": "CT-FAN-KW",
+   "rw": "R",
+   "role": "M&V",
+   "why": "Tower fan power"
+  },
+  {
+   "s": 8,
+   "tag": "CW-STSP",
+   "rw": "W",
+   "role": "Output",
+   "why": "CW set-point = WB + approach"
+  },
+  {
+   "s": 8,
+   "tag": "CT-FAN-SPD",
+   "rw": "W",
+   "role": "Output",
+   "why": "Tower fan speed"
+  },
+  {
+   "s": 8,
+   "tag": "AI-HB",
+   "rw": "W",
+   "role": "Safety",
+   "why": "Heartbeat - BMS fallback on loss"
+  },
+  {
+   "s": 9,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "No writes when AI disabled"
+  },
+  {
+   "s": 9,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Respect higher-priority operator overrides"
+  },
+  {
+   "s": 9,
+   "tag": "CH-SH",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Superheat"
+  },
+  {
+   "s": 9,
+   "tag": "CH-SUCP",
+   "rw": "R",
+   "role": "Input",
+   "why": "Evaporating pressure"
+  },
+  {
+   "s": 9,
+   "tag": "CH-CONDP",
+   "rw": "R",
+   "role": "Input",
+   "why": "Head pressure"
+  },
+  {
+   "s": 9,
+   "tag": "CH-PLR-n",
+   "rw": "R",
+   "role": "Input",
+   "why": "Part-load"
+  },
+  {
+   "s": 9,
+   "tag": "CHW-ST",
+   "rw": "R",
+   "role": "Input",
+   "why": "Leaving temp"
+  },
+  {
+   "s": 9,
+   "tag": "CH-KW-n",
+   "rw": "R",
+   "role": "M&V",
+   "why": "Compressor power"
+  },
+  {
+   "s": 9,
+   "tag": "EEV-SHSP",
+   "rw": "W",
+   "role": "Output",
+   "why": "Superheat set-point to EEV controller"
+  },
+  {
+   "s": 9,
+   "tag": "EEV-POS",
+   "rw": "W",
+   "role": "Output",
+   "why": "Commissioning / manual only"
+  },
+  {
+   "s": 9,
+   "tag": "AI-HB",
+   "rw": "W",
+   "role": "Safety",
+   "why": "Heartbeat - BMS fallback on loss"
+  },
+  {
+   "s": 10,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "No writes when AI disabled"
+  },
+  {
+   "s": 10,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Respect higher-priority operator overrides"
+  },
+  {
+   "s": 10,
+   "tag": "OA-H",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Enthalpy comparison"
+  },
+  {
+   "s": 10,
+   "tag": "RA-H",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Enthalpy comparison"
+  },
+  {
+   "s": 10,
+   "tag": "OA-T",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "High-limit lockout"
+  },
+  {
+   "s": 10,
+   "tag": "OA-RH",
+   "rw": "R",
+   "role": "Input",
+   "why": "Enthalpy / dew-point"
+  },
+  {
+   "s": 10,
+   "tag": "AHU-RAT",
+   "rw": "R",
+   "role": "Input",
+   "why": "Return condition"
+  },
+  {
+   "s": 10,
+   "tag": "AHU-RARH",
+   "rw": "R",
+   "role": "Input",
+   "why": "Return condition"
+  },
+  {
+   "s": 10,
+   "tag": "AHU-MAT",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Mixed air achieved"
+  },
+  {
+   "s": 10,
+   "tag": "AHU-SATSP",
+   "rw": "R",
+   "role": "Input",
+   "why": "Mixing target"
+  },
+  {
+   "s": 10,
+   "tag": "AHU-OAD-POS",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Damper position"
+  },
+  {
+   "s": 10,
+   "tag": "FIRE",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Fire override"
+  },
+  {
+   "s": 10,
+   "tag": "AHU-ECON-EN",
+   "rw": "W",
+   "role": "Output",
+   "why": "Enable economy"
+  },
+  {
+   "s": 10,
+   "tag": "AHU-OAD-CMD",
+   "rw": "W",
+   "role": "Output",
+   "why": "Modulate OA damper"
+  },
+  {
+   "s": 10,
+   "tag": "AHU-RAD-CMD",
+   "rw": "W",
+   "role": "Output",
+   "why": "Modulate RA damper"
+  },
+  {
+   "s": 10,
+   "tag": "AI-HB",
+   "rw": "W",
+   "role": "Safety",
+   "why": "Heartbeat - BMS fallback on loss"
+  },
+  {
+   "s": 11,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "No writes when AI disabled"
+  },
+  {
+   "s": 11,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Respect higher-priority operator overrides"
+  },
+  {
+   "s": 11,
+   "tag": "WX-FCST",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Warm day forecast"
+  },
+  {
+   "s": 11,
+   "tag": "ZN-T",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Space warm at end of day"
+  },
+  {
+   "s": 11,
+   "tag": "OA-T",
+   "rw": "R",
+   "role": "Input",
+   "why": "OA ≥3 K cooler than space"
+  },
+  {
+   "s": 11,
+   "tag": "OA-RH",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Dew-point limit"
+  },
+  {
+   "s": 11,
+   "tag": "OA-H",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Enthalpy check"
+  },
+  {
+   "s": 11,
+   "tag": "SCHED-OCC",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Unoccupied window only"
+  },
+  {
+   "s": 11,
+   "tag": "ZN-HSP",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Stop before overcooling"
+  },
+  {
+   "s": 11,
+   "tag": "AHU-OAD-POS",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "100% OA"
+  },
+  {
+   "s": 11,
+   "tag": "AHU-SF-KW",
+   "rw": "R",
+   "role": "M&V",
+   "why": "Purge fan energy"
+  },
+  {
+   "s": 11,
+   "tag": "FIRE",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Fire override"
+  },
+  {
+   "s": 11,
+   "tag": "AHU-NP-EN",
+   "rw": "W",
+   "role": "Output",
+   "why": "Enable purge"
+  },
+  {
+   "s": 11,
+   "tag": "AHU-MODE",
+   "rw": "W",
+   "role": "Output",
+   "why": "Purge mode"
+  },
+  {
+   "s": 11,
+   "tag": "AHU-SF-CMD",
+   "rw": "W",
+   "role": "Output",
+   "why": "Run fans"
+  },
+  {
+   "s": 11,
+   "tag": "AHU-OAD-CMD",
+   "rw": "W",
+   "role": "Output",
+   "why": "OA damper 100%"
+  },
+  {
+   "s": 11,
+   "tag": "AHU-RAD-CMD",
+   "rw": "W",
+   "role": "Output",
+   "why": "RA damper closed"
+  },
+  {
+   "s": 11,
+   "tag": "AI-HB",
+   "rw": "W",
+   "role": "Safety",
+   "why": "Heartbeat - BMS fallback on loss"
+  },
+  {
+   "s": 12,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "No writes when AI disabled"
+  },
+  {
+   "s": 12,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Respect higher-priority operator overrides"
+  },
+  {
+   "s": 12,
+   "tag": "ZN-CO2",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Highest zone CO2"
+  },
+  {
+   "s": 12,
+   "tag": "ZN-OCC",
+   "rw": "R",
+   "role": "Input",
+   "why": "Occupancy estimate"
+  },
+  {
+   "s": 12,
+   "tag": "SCHED-OCC",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Pre-occupancy purge"
+  },
+  {
+   "s": 12,
+   "tag": "AHU-OAFLOW",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "OA delivered"
+  },
+  {
+   "s": 12,
+   "tag": "AHU-OAD-POS",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Damper position"
+  },
+  {
+   "s": 12,
+   "tag": "FIRE",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Fire override"
+  },
+  {
+   "s": 12,
+   "tag": "AHU-OAMIN",
+   "rw": "W",
+   "role": "Output",
+   "why": "Reset minimum OA set-point"
+  },
+  {
+   "s": 12,
+   "tag": "AHU-OAD-CMD",
+   "rw": "W",
+   "role": "Output",
+   "why": "OA damper (if no OA flow loop)"
+  },
+  {
+   "s": 12,
+   "tag": "AI-HB",
+   "rw": "W",
+   "role": "Safety",
+   "why": "Heartbeat - BMS fallback on loss"
+  },
+  {
+   "s": 13,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "No writes when AI disabled"
+  },
+  {
+   "s": 13,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Respect higher-priority operator overrides"
+  },
+  {
+   "s": 13,
+   "tag": "CP-CO",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Highest CO reading"
+  },
+  {
+   "s": 13,
+   "tag": "CP-EF-STS",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Fan running"
+  },
+  {
+   "s": 13,
+   "tag": "SCHED-OCC",
+   "rw": "R",
+   "role": "Input",
+   "why": "Opening hours minimum"
+  },
+  {
+   "s": 13,
+   "tag": "FIRE",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Fire mode override"
+  },
+  {
+   "s": 13,
+   "tag": "CP-EF-KW",
+   "rw": "R",
+   "role": "M&V",
+   "why": "Fan power"
+  },
+  {
+   "s": 13,
+   "tag": "CP-EF-CMD",
+   "rw": "W",
+   "role": "Output",
+   "why": "Start/stop fans"
+  },
+  {
+   "s": 13,
+   "tag": "CP-EF-SPD",
+   "rw": "W",
+   "role": "Output",
+   "why": "Exhaust speed"
+  },
+  {
+   "s": 13,
+   "tag": "CP-SF-SPD",
+   "rw": "W",
+   "role": "Output",
+   "why": "Supply speed"
+  },
+  {
+   "s": 13,
+   "tag": "AI-HB",
+   "rw": "W",
+   "role": "Safety",
+   "why": "Heartbeat - BMS fallback on loss"
+  },
+  {
+   "s": 14,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "No writes when AI disabled"
+  },
+  {
+   "s": 14,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Respect higher-priority operator overrides"
+  },
+  {
+   "s": 14,
+   "tag": "AHU-CHWV",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Coil valve positions"
+  },
+  {
+   "s": 14,
+   "tag": "CHW-VLV-MAX",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Most-open valve"
+  },
+  {
+   "s": 14,
+   "tag": "SCHW-DP",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Achieved dP"
+  },
+  {
+   "s": 14,
+   "tag": "SCHWP-STS",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Pump running"
+  },
+  {
+   "s": 14,
+   "tag": "CHW-FLOW",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Minimum flow"
+  },
+  {
+   "s": 14,
+   "tag": "SCHWP-KW",
+   "rw": "R",
+   "role": "M&V",
+   "why": "Pump power"
+  },
+  {
+   "s": 14,
+   "tag": "SCHW-DPSP",
+   "rw": "W",
+   "role": "Output",
+   "why": "Reset dP set-point"
+  },
+  {
+   "s": 14,
+   "tag": "SCHWP-SPD",
+   "rw": "W",
+   "role": "Output",
+   "why": "Pump speed trim"
+  },
+  {
+   "s": 14,
+   "tag": "AI-HB",
+   "rw": "W",
+   "role": "Safety",
+   "why": "Heartbeat - BMS fallback on loss"
+  },
+  {
+   "s": 15,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "No writes when AI disabled"
+  },
+  {
+   "s": 15,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Respect higher-priority operator overrides"
+  },
+  {
+   "s": 15,
+   "tag": "OA-T",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Float head pressure with OAT"
+  },
+  {
+   "s": 15,
+   "tag": "CH-CONDP",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Head pressure"
+  },
+  {
+   "s": 15,
+   "tag": "CH-SUCP",
+   "rw": "R",
+   "role": "Input",
+   "why": "Lift"
+  },
+  {
+   "s": 15,
+   "tag": "CH-SH",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Expansion device stability"
+  },
+  {
+   "s": 15,
+   "tag": "CH-PLR-n",
+   "rw": "R",
+   "role": "Input",
+   "why": "Part-load"
+  },
+  {
+   "s": 15,
+   "tag": "CH-KW-n",
+   "rw": "R",
+   "role": "M&V",
+   "why": "Compressor power"
+  },
+  {
+   "s": 15,
+   "tag": "ACC-FAN-KW",
+   "rw": "R",
+   "role": "M&V",
+   "why": "Condenser fan power"
+  },
+  {
+   "s": 15,
+   "tag": "ACC-HPSP",
+   "rw": "W",
+   "role": "Output",
+   "why": "Head pressure set-point"
+  },
+  {
+   "s": 15,
+   "tag": "ACC-FAN-SPD",
+   "rw": "W",
+   "role": "Output",
+   "why": "Condenser fan speed"
+  },
+  {
+   "s": 15,
+   "tag": "AI-HB",
+   "rw": "W",
+   "role": "Safety",
+   "why": "Heartbeat - BMS fallback on loss"
+  },
+  {
+   "s": 16,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "No writes when AI disabled"
+  },
+  {
+   "s": 16,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Respect higher-priority operator overrides"
+  },
+  {
+   "s": 16,
+   "tag": "OA-WB",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Wet-bulb reset"
+  },
+  {
+   "s": 16,
+   "tag": "CW-ST",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Achieved CW temp"
+  },
+  {
+   "s": 16,
+   "tag": "CW-FLOW",
+   "rw": "R",
+   "role": "Constraint",
+   "why": "Minimum flow"
+  },
+  {
+   "s": 16,
+   "tag": "CH-CONDP",
+   "rw": "R",
+   "role": "Feedback",
+   "why": "Head pressure"
+  },
+  {
+   "s": 16,
+   "tag": "CH-KW-n",
+   "rw": "R",
+   "role": "M&V",
+   "why": "Chiller power"
+  },
+  {
+   "s": 16,
+   "tag": "CWP-KW",
+   "rw": "R",
+   "role": "M&V",
+   "why": "CW pump power"
+  },
+  {
+   "s": 16,
+   "tag": "CT-FAN-KW",
+   "rw": "R",
+   "role": "M&V",
+   "why": "Tower fan power"
+  },
+  {
+   "s": 16,
+   "tag": "CW-STSP",
+   "rw": "W",
+   "role": "Output",
+   "why": "CW set-point (shared with #8)"
+  },
+  {
+   "s": 16,
+   "tag": "CWP-SPD",
+   "rw": "W",
+   "role": "Output",
+   "why": "CW pump speed"
+  },
+  {
+   "s": 16,
+   "tag": "CT-FAN-SPD",
+   "rw": "W",
+   "role": "Output",
+   "why": "Tower fan speed (shared with #8)"
+  },
+  {
+   "s": 16,
+   "tag": "AI-HB",
+   "rw": "W",
+   "role": "Safety",
+   "why": "Heartbeat - BMS fallback on loss"
+  },
+  {
+   "s": 17,
+   "tag": "EM-HVAC-KWH",
+   "rw": "R",
+   "role": "Input",
+   "why": "HVAC energy"
+  },
+  {
+   "s": 17,
+   "tag": "EM-BLDG-KWH",
+   "rw": "R",
+   "role": "Input",
+   "why": "Building energy"
+  },
+  {
+   "s": 17,
+   "tag": "GAS-M",
+   "rw": "R",
+   "role": "Input",
+   "why": "Gas energy"
+  },
+  {
+   "s": 17,
+   "tag": "OA-T",
+   "rw": "R",
+   "role": "Input",
+   "why": "Degree-day normalisation"
+  },
+  {
+   "s": 17,
+   "tag": "SCHED-OCC",
+   "rw": "R",
+   "role": "Input",
+   "why": "Operating hours"
+  },
+  {
+   "s": 17,
+   "tag": "NABERS-TGT",
+   "rw": "R",
+   "role": "Input",
+   "why": "Target"
+  },
+  {
+   "s": 17,
+   "tag": "TARIFF",
+   "rw": "R",
+   "role": "Input",
+   "why": "Cost calc"
+  },
+  {
+   "s": 17,
+   "tag": "TREND",
+   "rw": "R",
+   "role": "Input",
+   "why": "History"
+  },
+  {
+   "s": 17,
+   "tag": "MV-BASE",
+   "rw": "W",
+   "role": "Output",
+   "why": "Baseline model"
+  },
+  {
+   "s": 17,
+   "tag": "KPI-REG",
+   "rw": "W",
+   "role": "Output",
+   "why": "SMART KPIs"
+  },
+  {
+   "s": 17,
+   "tag": "ESC-REG",
+   "rw": "W",
+   "role": "Output",
+   "why": "Savings record"
+  },
+  {
+   "s": 17,
+   "tag": "DASH-ALERT",
+   "rw": "W",
+   "role": "Output",
+   "why": "Variance alert"
+  },
+  {
+   "s": 18,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Manual overrides"
+  },
+  {
+   "s": 18,
+   "tag": "AHU-HOA",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Plant in hand"
+  },
+  {
+   "s": 18,
+   "tag": "ZN-AH",
+   "rw": "R",
+   "role": "Input",
+   "why": "After-hours usage"
+  },
+  {
+   "s": 18,
+   "tag": "KPI-REG",
+   "rw": "R",
+   "role": "Input",
+   "why": "Performance context"
+  },
+  {
+   "s": 18,
+   "tag": "EM-HVAC-KW",
+   "rw": "R",
+   "role": "Input",
+   "why": "Override cost"
+  },
+  {
+   "s": 18,
+   "tag": "TARIFF",
+   "rw": "R",
+   "role": "Input",
+   "why": "Override cost"
+  },
+  {
+   "s": 18,
+   "tag": "DASH-ALERT",
+   "rw": "W",
+   "role": "Output",
+   "why": "Operator feedback"
+  },
+  {
+   "s": 19,
+   "tag": "AHU-CC-EWT",
+   "rw": "R",
+   "role": "Input",
+   "why": "Coil dT drift"
+  },
+  {
+   "s": 19,
+   "tag": "AHU-CC-LWT",
+   "rw": "R",
+   "role": "Input",
+   "why": "Coil dT drift"
+  },
+  {
+   "s": 19,
+   "tag": "AHU-MAT",
+   "rw": "R",
+   "role": "Input",
+   "why": "Air-side dT"
+  },
+  {
+   "s": 19,
+   "tag": "AHU-SAT",
+   "rw": "R",
+   "role": "Input",
+   "why": "Air-side dT"
+  },
+  {
+   "s": 19,
+   "tag": "AHU-FLT-DP",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Filter loading"
+  },
+  {
+   "s": 19,
+   "tag": "CH-SH",
+   "rw": "R",
+   "role": "Input",
+   "why": "Refrigerant charge"
+  },
+  {
+   "s": 19,
+   "tag": "CH-SUCP",
+   "rw": "R",
+   "role": "Input",
+   "why": "Refrigerant charge"
+  },
+  {
+   "s": 19,
+   "tag": "CH-CONDP",
+   "rw": "R",
+   "role": "Input",
+   "why": "Refrigerant / fouling"
+  },
+  {
+   "s": 19,
+   "tag": "AHU-SAFLOW",
+   "rw": "R",
+   "role": "Input",
+   "why": "Duct leakage (fan vs VAV sum)"
+  },
+  {
+   "s": 19,
+   "tag": "VAV-FLOW",
+   "rw": "R",
+   "role": "Input",
+   "why": "Duct leakage"
+  },
+  {
+   "s": 19,
+   "tag": "AHU-SF-SPD",
+   "rw": "R",
+   "role": "Input",
+   "why": "Belt slip (kW vs speed)"
+  },
+  {
+   "s": 19,
+   "tag": "AHU-SF-KW",
+   "rw": "R",
+   "role": "Input",
+   "why": "Belt slip / bearing"
+  },
+  {
+   "s": 19,
+   "tag": "FAN-VIB",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Bearing wear"
+  },
+  {
+   "s": 19,
+   "tag": "RUNHRS",
+   "rw": "R",
+   "role": "Input",
+   "why": "Maintenance interval"
+  },
+  {
+   "s": 19,
+   "tag": "CHW-ST",
+   "rw": "R",
+   "role": "Input",
+   "why": "Plant dT"
+  },
+  {
+   "s": 19,
+   "tag": "CHW-RT",
+   "rw": "R",
+   "role": "Input",
+   "why": "Plant dT"
+  },
+  {
+   "s": 19,
+   "tag": "CMMS-WO",
+   "rw": "W",
+   "role": "Output",
+   "why": "Predictive work order"
+  },
+  {
+   "s": 19,
+   "tag": "DASH-ALERT",
+   "rw": "W",
+   "role": "Output",
+   "why": "Fault alert"
+  },
+  {
+   "s": 20,
+   "tag": "BMS-PROG",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Program version drift"
+  },
+  {
+   "s": 20,
+   "tag": "BMS-PRI",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Permanent overrides"
+  },
+  {
+   "s": 20,
+   "tag": "STRAT-STS",
+   "rw": "R",
+   "role": "Trigger",
+   "why": "Disabled strategies"
+  },
+  {
+   "s": 20,
+   "tag": "TREND",
+   "rw": "R",
+   "role": "Input",
+   "why": "Behaviour check"
+  },
+  {
+   "s": 20,
+   "tag": "AI-EN",
+   "rw": "R",
+   "role": "Input",
+   "why": "Hand-back state"
+  },
+  {
+   "s": 20,
+   "tag": "SCHED-OCC",
+   "rw": "R",
+   "role": "Input",
+   "why": "Schedule drift"
+  },
+  {
+   "s": 20,
+   "tag": "DASH-ALERT",
+   "rw": "W",
+   "role": "Output",
+   "why": "Audit alert"
+  },
+  {
+   "s": 20,
+   "tag": "CMMS-WO",
+   "rw": "W",
+   "role": "Output",
+   "why": "Corrective work order"
+  }
+ ],
+ "C": [
+  {
+   "tag": "AHU-MODE",
+   "desc": "AHU operating mode (Off/Occ/Unocc/Warm-up/Cool-down/Purge)",
+   "by": "#1 Optimum start/stop (OSS), #11 Night purge",
+   "n": 2,
+   "rule": "Mode priority: Fire > Night purge (#11, unoccupied only) > OSS warm-up/cool-down (#1). Purge must release before OSS start."
+  },
+  {
+   "tag": "AHU-SF-CMD",
+   "desc": "Supply fan start/stop command",
+   "by": "#1 Optimum start/stop (OSS), #11 Night purge",
+   "n": 2,
+   "rule": "Same as AHU-MODE: #11 owns fans in unoccupied purge window, #1 owns start/stop otherwise."
+  },
+  {
+   "tag": "AHU-OAD-CMD",
+   "desc": "Outside air damper command",
+   "by": "#10 Economy cycle (free cooling), #11 Night purge, #12 DCV - CO2 (occupied zones)",
+   "n": 3,
+   "rule": "Fire > Night purge (#11, 100%) > Economy (#10) > DCV minimum (#12). Damper command = MAX(economy demand, DCV minimum) when occupied."
+  },
+  {
+   "tag": "AHU-RAD-CMD",
+   "desc": "Return air damper command",
+   "by": "#10 Economy cycle (free cooling), #11 Night purge",
+   "n": 2,
+   "rule": "Night purge (#11) > Economy (#10); RA = 100 - OA command."
+  },
+  {
+   "tag": "CW-STSP",
+   "desc": "Condenser water supply set-point",
+   "by": "#8 Condenser water temperature reset, #16 Variable head pressure - water-cooled",
+   "n": 2,
+   "rule": "Single owner: one CW reset routine combining #8 (temperature reset) and #16 (head pressure); #16 supplies pump/fan optimisation only."
+  },
+  {
+   "tag": "CT-FAN-SPD",
+   "desc": "Cooling tower fan speed command",
+   "by": "#8 Condenser water temperature reset, #16 Variable head pressure - water-cooled",
+   "n": 2,
+   "rule": "Tower fan loop follows CW-STSP; #8 and #16 must use one combined optimiser output."
+  },
+  {
+   "tag": "DASH-ALERT",
+   "desc": "Operator dashboard alert / notification",
+   "by": "#17 Energy management planning, #18 Training & awareness, #19 Efficiency maintenance, #20 Control software management",
+   "n": 4,
+   "rule": "Non-control output - multiple writers allowed; tag alerts by strategy number."
+  },
+  {
+   "tag": "CMMS-WO",
+   "desc": "CMMS work order",
+   "by": "#19 Efficiency maintenance, #20 Control software management",
+   "n": 2,
+   "rule": "Non-control output - de-duplicate work orders by asset and fault code."
+  }
+ ]
+}

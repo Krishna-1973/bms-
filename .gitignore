@@ -28,8 +28,11 @@ backend/tests/_tmp/
 
 # Windows installer: Python environment, configuration, logs, local data and the built Setup.exe
 runtime/
-data/
+/data/
 dist/
+
+# Keep methodology JSON under backend/app/engines/data/ (must be in git).
+# Only the repo-root /data/ folder (SQLite DB, uploads) stays ignored.
 
 # real project documents for tests/test_real_documents.py (client data)
 samples/

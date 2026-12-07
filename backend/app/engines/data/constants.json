@@ -1,0 +1,80 @@
+{
+ "LAYERS": [
+  {"k": "D", "name": "Design", "sub": "Strategy logic, arbitration, design intent"},
+  {"k": "S", "name": "System", "sub": "20 strategies by domain + energy outcome"},
+  {"k": "B", "name": "Subsystem", "sub": "Point coverage per plant group"},
+  {"k": "N", "name": "Sensor", "sub": "Read points by role, verification"},
+  {"k": "C", "name": "Control", "sub": "Write points, closed loop, safety layer"}
+ ],
+ "DOMAINS": ["Supervisory control", "Plant parameters", "Ventilation & airflow", "Variable speed drives", "Operations & management"],
+ "SUBMAP": {
+  "AHU": "Air handling", "AHU / plant": "Air handling", "Chiller": "Chilled water plant", "Chiller / DX": "Chilled water plant",
+  "Chiller plant": "Chilled water plant", "Secondary CHW": "Chilled water plant", "Condenser water": "Heat rejection",
+  "Air-cooled condenser": "Heat rejection", "Heating": "Heating", "VAV": "Zones & terminals", "Zone": "Zones & terminals",
+  "Zone / VAV": "Zones & terminals", "Carpark": "Carpark ventilation", "Meters": "Metering & data", "Outdoor": "Metering & data",
+  "External": "Metering & data", "BMS": "BMS & AI integration", "AI platform": "BMS & AI integration",
+  "Fire system": "BMS & AI integration", "CMMS": "BMS & AI integration", "All plant": "BMS & AI integration"
+ },
+ "ROLEW": {"Trigger": 1, "Feedback": 1, "Constraint": 1, "Safety": 1, "Output": 1, "Input": 0.7, "M&V": 0.6},
+ "REQ_CTRL": ["Trigger", "Input", "Constraint", "Output", "Feedback", "Safety", "M&V"],
+ "REQ_MGMT": ["Trigger", "Input", "Output", "M&V"],
+ "SAFETY_TAGS": ["AI-EN", "AI-HB", "BMS-PRI", "FIRE"],
+ "STV": [0, 0.75, 1, null],
+ "STNAME": ["Not mapped", "Mapped", "Verified", "N/A"],
+ "STATUS": {
+  "active": "Active", "unverified": "Active, unverified", "ready": "Ready to enable", "partial": "Partial points",
+  "blocked": "Blocked", "na": "Not applicable", "out": "Outside G36 scope"
+ },
+ "ACH": {"active": 1, "unverified": 0.7, "ready": 0.3, "partial": 0.15, "blocked": 0},
+ "BASES": {
+  "AIRAH": {
+   "key": "AIRAH", "short": "AIRAH DA28", "long": "AIRAH DA28 Building Management and Control Systems",
+   "file": "HVAC_AI_Points_Traceability_Matrix_AIRAH_specs.xlsx",
+   "upload": "<strong>Upload filled AIRAH matrix</strong> (.xlsx). Reads Site object reference and Verified (Y/N).",
+   "pointStd": "AIRAH DA28: points list complete for every controlled subsystem",
+   "sensorStd": "AIRAH DA28",
+   "verifyStd": "AIRAH DA28 point-to-point and calibration check before AI writes",
+   "resetStd": "Design intent per OEH strategies; AIRAH DA28 control functional description",
+   "zoneStd": "Strategy #2: occupied deadband 22–24 °C, limits 21–25 °C; unoccupied setback 16–30 °C",
+   "note": "Points, read/write links and roles come from the AIRAH DA28-based traceability matrix for the 20 OEH strategies.",
+   "method": "Point basis AIRAH DA28: points, read/write links and roles from the AIRAH traceability matrix."
+  },
+  "G36": {
+   "key": "G36", "short": "ASHRAE G36", "long": "ASHRAE Guideline 36-2021 High-Performance Sequences of Operation",
+   "file": "G36_Traceability_Matrix_Point_Mapping.xlsx",
+   "upload": "<strong>Upload filled G36 workbook</strong> (.xlsx). Reads Point_Mapping (Included Y/N, project point name) and clause test status.",
+   "pointStd": "G36 §4 hardwired point list: every R point, and each A point where its option applies",
+   "sensorStd": "G36 §4 input point",
+   "verifyStd": "G36 §5.1 programming checks and point-to-point / calibration before sequences are tested",
+   "resetStd": "ASHRAE G36 §5 trim & respond reset sequences",
+   "zoneStd": "G36 §5.3 thermal-zone setpoints (typical §3 defaults about 21 °C heating / 24 °C cooling occupied, wide unoccupied setback, ≥ 0.5 °C between heating and cooling)",
+   "note": "Only the G36-2021 §4 hardwired points, one row per Point ID exactly as in Point_Mapping (R required, A if the option applies, O optional), traced to the §5 sequence clauses. Equipment and options are switched on from the building manual. Strategies G36 does not cover are shown as outside scope.",
+   "method": "Point basis ASHRAE G36-2021: only §4 hardwired points (R, and A where the manual shows the option applies) traced to §5 clauses; OEH strategies with no G36 sequence are outside scope and carry no value."
+  }
+ },
+ "AIRAH2G36": {
+  "AHU-SF-CMD": "AHU-SF-SS", "OA-T": "PLT-OAT", "OA-RH": "PLT-OARH", "AHU-FLT-DP": "AHU-FILT-DP", "CH-EN-n": "CH-SS",
+  "CH-STS-n": "CH-STS", "CH-ALM-n": "CH-FLT", "CHW-STSP": "CH-CHWST-SP", "AHU-SAFLOW": "AHU-SA-FLOW",
+  "AHU-OAFLOW": "AHU-OA-FLOW", "CT-FAN-SPD": "CT-SPD", "VAV-FLOW": "VAV-DA-FLOW", "VAV-DPR": "VAV-DMP-CMD",
+  "VAV-RHV": "VAV-HTG-CMD", "CHWP-EN-n": "CHWP-SS", "AHU-CHWV": "AHU-CCV-CMD", "AHU-HWV": "AHU-HCV-CMD",
+  "SCHW-DP": "CHW-DP", "SCHWP-SPD": "CHWP-SPD", "SCHWP-STS": "CHWP-STS", "HW-STSP": "BLR-HWST-SP"
+ },
+ "G36ZONE_EQ": ["VAV-CO", "VAV-RH", "FPTU", "DD-IN", "DD-DIS", "FCU"],
+ "NABERS_TYPES": [
+  {"value": "75", "label": "Office — base building"},
+  {"value": "140", "label": "Office — whole building"},
+  {"value": "60", "label": "Office — tenancy"},
+  {"value": "180", "label": "Hotel"},
+  {"value": "110", "label": "Shopping centre"},
+  {"value": "45", "label": "Apartment building"}
+ ],
+ "CURRENCIES": [
+  {"value": "£|en-GB", "label": "£ GBP"},
+  {"value": "₹|en-IN", "label": "₹ INR"},
+  {"value": "A$|en-AU", "label": "A$ AUD"},
+  {"value": "$|en-US", "label": "$ USD"}
+ ],
+ "FINANCE_DEFAULTS": {
+  "no_capex": true, "pt": 600, "cx": 4000, "plat": 1.5, "tar": 5000, "esc": 5, "disc": 10, "yrs": 10, "grid": 0.208, "gas_co2": 0.183
+ }
+}
