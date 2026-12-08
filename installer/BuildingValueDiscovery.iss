@@ -59,8 +59,10 @@ Source: "..\Stop.bat"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\Uninstall.bat"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\docs\*"; DestDir: "{app}\docs"; Flags: recursesubdirs ignoreversion
-Source: "..\samples\*"; DestDir: "{app}\samples"; Flags: recursesubdirs createallsubdirs ignoreversion; \
+; Ship only default matrices — not client energy/manual PDFs (those stay gitignored / local).
+Source: "..\samples\defaults\*"; DestDir: "{app}\samples\defaults"; Flags: recursesubdirs createallsubdirs ignoreversion; \
   Excludes: "*.tmp,~$*"
+Source: "..\samples\BMS_Points.xlsx"; DestDir: "{app}\samples"; Flags: ignoreversion skipifsourcedoesntexist
 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{#PowerShell}"; Parameters: "{#Hidden} ""{app}\installer\start.ps1"""; \

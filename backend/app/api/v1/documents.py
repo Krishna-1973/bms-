@@ -65,6 +65,7 @@ def status_out(doc: BuildingDocument) -> DocumentStatusOut:
                          "that looks like one is marked requires_review with a suggestion, and `apply` makes it an input.")
 async def upload_documents(b: BuildingDep, db: DB, actor: ActorDep, files: list[UploadFile] = File(...),
                            kind: DocumentKindIn = Form("auto"), kinds: list[DocumentKindIn] | None = Form(None)):
+    from fastapi.concurrency import run_in_threadpool
     if not files:
         raise ValidationFailed("No file uploaded.")
     if len(files) > MAX_FILES:
@@ -75,7 +76,7 @@ async def upload_documents(b: BuildingDep, db: DB, actor: ActorDep, files: list[
     out = DocumentsUploadOut(documents=[])
     for i, f in enumerate(files):
         name, data = await read_upload(f)
-        doc, dup = document_service.store_document(db, b, name, data, kinds[i] if kinds else kind)
+        doc, dup = await run_in_threadpool(document_service.store_document, db, b, name, data, kinds[i] if kinds else kind)
         out.documents.append(DocumentOut.model_validate(doc))
         if dup:
             out.duplicates.append(doc.id)

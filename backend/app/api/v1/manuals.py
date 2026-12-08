@@ -42,6 +42,7 @@ async def site_preview(file: UploadFile = File(...)):
                          "pattern and confidence (stated / derived / inferred). Facts start unverified.")
 async def upload_manual(b: BuildingDep, db: DB, actor: ActorDep, file: UploadFile = File(...),
                         async_: bool = Query(False, alias="async", description="Read the manual in the background (202)")):
+    from fastapi.concurrency import run_in_threadpool
     name, data = await read_upload(file)
     if async_:
         from ...core.database import on_commit
@@ -51,7 +52,7 @@ async def upload_manual(b: BuildingDep, db: DB, actor: ActorDep, file: UploadFil
         return JSONResponse(status_code=202, content={
             "document_id": str(doc.id), "status": doc.status,
             "status_url": f"/api/v1/buildings/{b.id}/documents/{doc.id}"})
-    out = document_service.upload_manual(db, b, name, data, actor)
+    out = await run_in_threadpool(document_service.upload_manual, db, b, name, data, actor)
     d = building_service.detail(db, b)
     return UploadResult(documents=[DocumentOut.model_validate(x) for x in out.documents], duplicates=out.duplicates,
                         messages=out.messages, warnings=out.warnings, toast=out.toast, profile=d.profile, state=d.state)

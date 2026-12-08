@@ -5,138 +5,194 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Building Value Discovery</title>
 <link rel="icon" type="image/png" href="/assets/mark.png">
-<link rel="stylesheet" href="app.css?v=1.8.6">
-<script src="app.js?v=1.8.6" defer></script>
+<!-- System fonts only — no remote Google Fonts (keeps installs local / air-gapped). -->
+<link rel="stylesheet" href="app.css?v=1.8.6-ui3">
+<script src="app.js?v=1.8.6-ui3" defer></script>
 </head>
 <body>
+<div class="wrap">
 <header class="top">
   <div class="brand">
-    <div class="badge" aria-hidden="true">BVD</div>
-    <div>
-      <div class="brand-t">Building Value Discovery <span class="ver">v1.8.6</span></div>
-      <div class="brand-s">Energy bills → BMS manual → Executive report &amp; Detailed gap analysis</div>
+    <div class="eyebrow">HVAC &amp; BMS value discovery · AI optimisation readiness</div>
+    <h1>Building Value Discovery <span class="ver">v1.8.6</span></h1>
+    <p>Energy bills → BMS manual → Executive report &amp; Detailed gap analysis. Points are traced against the
+      AIRAH DA28 and ASHRAE G36 matrices.</p>
+    <div class="std" aria-label="Standards used">
+      <span>AIRAH DA28</span><span>ASHRAE G36-2021</span><span>Traceability matrix</span><span>NABERS indicative</span>
     </div>
   </div>
   <div class="header-right">
-    <div id="liveBar" class="live-bar" aria-live="polite">
-      <span id="liveDot" class="dot"></span>
-      <span id="liveText">Connecting…</span>
+    <div class="header-row">
+      <div id="liveBar" class="live-bar" aria-live="polite">
+        <span id="liveDot" class="dot"></span>
+        <span id="liveText">Connecting…</span>
+      </div>
+      <button id="themeBtn" class="btn small" type="button" aria-label="Switch colour theme">Theme: auto</button>
     </div>
     <nav class="steps" aria-label="Progress">
-      <span class="step active" data-step="1">1 Upload</span>
-      <span class="step" data-step="2">2 Analyse</span>
-      <span class="step" data-step="3">3 Reports</span>
+      <span class="step active" data-step="1"><b>01</b> Upload</span>
+      <span class="step" data-step="2"><b>02</b> Analyse</span>
+      <span class="step" data-step="3"><b>03</b> Reports</span>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <div id="banner" class="banner" role="alert" hidden></div>
+<div id="banner" class="banner" role="alert" hidden></div>
 
-  <section id="form" class="card" aria-labelledby="upTitle">
-    <h1 id="upTitle">Upload your documents</h1>
-    <p class="muted">PDF, CSV, TXT or XLSX. Each box feeds a different part of the analysis.</p>
+<div class="grid">
+  <!-- inputs rail -->
+  <section id="form" class="rail" aria-labelledby="upTitle">
+    <h2 id="upTitle" class="sr-only">Upload your documents</h2>
 
-    <div class="cats">
-      <label class="cat">
-        <span class="cat-h"><span class="num">1</span> Energy report</span>
-        <span class="cat-d">12 to 24 months of electricity bills (PDF or CSV). Or enter the annual kWh below.</span>
-        <input type="file" id="fEnergy" multiple accept=".pdf,.csv,.txt,.tsv">
-        <span class="picked" id="pEnergy">No file chosen</span>
-      </label>
-      <label class="cat">
-        <span class="cat-h"><span class="num">2</span> BMS manual</span>
-        <span class="cat-d">The building's user or O&amp;M manual. Its text describes the control functions.</span>
-        <input type="file" id="fManual" accept=".pdf,.txt,.md">
-        <span class="picked" id="pManual">No file chosen</span>
-      </label>
-      <label class="cat">
-        <span class="cat-h"><span class="num">3</span> BMS points <small>(leave empty)</small></span>
-        <span class="cat-d">Leave empty on every PC. Built-in filled AIRAH + ASHRAE G36 matrices load automatically. Do not upload an empty AIRAH “specs” template.</span>
-        <input type="file" id="fPoints" accept=".csv,.txt,.tsv,.xlsx,.xlsm">
-        <span class="picked" id="pPoints">Using default AIRAH + ASHRAE G36 matrices</span>
-      </label>
-    </div>
-
-    <h2>Site settings</h2>
-    <p class="muted" id="siteHelp">These are read from the BMS manual as soon as you choose it. Type a value only to
-      override what the manual says. Annual kWh is read from the energy report when you upload one.</p>
-    <p class="muted" id="siteFound" role="status" hidden></p>
-    <div class="fields">
-      <label>Building name <input id="fName" maxlength="200" placeholder="from the BMS manual" data-site="name"></label>
-      <label>Annual kWh (optional) <input id="fKwh" type="number" min="0" step="any" placeholder="from the energy report or the manual" data-site="annual_kwh"></label>
-      <label>Currency <select id="fCur">
-          <option value="A$|en-AU">A$ · Australian dollar</option>
-          <option value="£|en-GB">£ · UK pound</option>
-          <option value="₹|en-IN">₹ · Indian rupee</option>
-        </select></label>
-      <label><span>Energy rate (<span id="curRate">A$</span>/kWh)</span> <input id="fRate" type="number" min="0" step="0.001" placeholder="from the BMS manual" data-site="rate"></label>
-      <label>Floor area (m²) <input id="fArea" type="number" min="0" step="any" placeholder="from the BMS manual" data-site="area"></label>
-      <label>Service fee (%) <input id="fFee" type="number" min="0" max="100" step="0.1" value="0">
-        <small>Shown for now. Not used in the calculations yet.</small></label>
-    </div>
-
-    <div class="actions">
-      <label class="toggle-opt">
-        <input type="checkbox" id="fAiManual" checked>
-        <span>Wait for the local AI (Qwen) to read the BMS manual <small>(about 3–10 min; every fact is quoted from the manual with its page)</small></span>
-      </label>
-      <label class="toggle-opt">
-        <input type="checkbox" id="fAiNarrative">
-        <span>Include AI narrative summary <small>(adds ~2–3 min with local Ollama)</small></span>
-      </label>
-      <button id="go" class="btn primary" type="button">Generate both reports</button>
-    </div>
-  </section>
-
-  <section id="progress" class="card" aria-labelledby="anTitle" hidden>
-    <h1 id="anTitle">Analysing</h1>
-    <p class="muted">This can take a few minutes. Keep this page open.</p>
-    <ol id="steps" class="steps-list"></ol>
-    <div class="actions">
-      <button id="back" class="btn" type="button" hidden>Back to the form</button>
-    </div>
-  </section>
-
-  <section id="reports" class="card" aria-labelledby="rpTitle" hidden>
-    <h1 id="rpTitle">Your reports</h1>
-    <p class="muted">Preview either report, or download it. Both come from the same analysis run.</p>
-    <div id="enrichBar" class="enrich-bar" hidden>
-      <div class="enrich-h">
-        <span id="enrichLabel">AI findings enrichment</span>
-        <span id="enrichStat" class="muted"></span>
+    <div class="panel">
+      <div class="panel-h"><h3><span class="idx">01</span>Energy report</h3><span class="chip info">PDF · CSV</span></div>
+      <div class="panel-b">
+        <label class="cat drop">
+          <span class="cat-d">12 to 24 months of electricity bills. Or enter the annual kWh in site settings.</span>
+          <span class="drop-cta"><strong>Choose files</strong> or drop them here</span>
+          <input type="file" id="fEnergy" multiple accept=".pdf,.csv,.txt,.tsv">
+          <span class="picked" id="pEnergy">No file chosen</span>
+        </label>
       </div>
-      <div class="bar-track"><div id="enrichFill" class="bar-fill" style="width:0%"></div></div>
-      <button id="enrichUpdate" class="btn" type="button" hidden>Update both reports with the AI findings</button>
-    </div>
-    <div id="reportList" class="reports"></div>
-
-    <div id="manualFacts" class="chat-box" hidden>
-      <h2>What Qwen read from the BMS manual</h2>
-      <p class="muted" id="manualFactsNote"></p>
-      <div id="manualFactsList"></div>
     </div>
 
-    <div id="chatBox" class="chat-box" hidden>
-      <h2>Ask about this building</h2>
-      <p class="muted">Answered in real time from your uploaded documents with citations.</p>
-      <div id="chatLog" class="chat-log"></div>
-      <form id="chatForm" class="chat-form">
-        <input id="chatIn" type="text" placeholder="e.g. What chillers and AHU control sequences are in the manual?" autocomplete="off" minlength="3" maxlength="2000">
-        <button id="chatSend" class="btn primary small" type="submit">Ask</button>
-      </form>
+    <div class="panel">
+      <div class="panel-h"><h3><span class="idx">02</span>BMS manual</h3><span class="chip info">PDF · TXT · MD</span></div>
+      <div class="panel-b">
+        <label class="cat drop">
+          <span class="cat-d">The building's user or O&amp;M manual. Its text describes the control functions.</span>
+          <span class="drop-cta"><strong>Choose a file</strong> or drop it here</span>
+          <input type="file" id="fManual" accept=".pdf,.txt,.md">
+          <span class="picked" id="pManual">No file chosen</span>
+        </label>
+      </div>
     </div>
 
-    <div class="actions">
-      <button id="again" class="btn" type="button">Start again</button>
+    <div class="panel">
+      <div class="panel-h"><h3><span class="idx">03</span>BMS points</h3><span class="chip na">Leave empty</span></div>
+      <div class="panel-b">
+        <label class="cat drop">
+          <span class="cat-d">Built-in filled AIRAH + ASHRAE G36 matrices load automatically. Do not upload an empty AIRAH “specs” template.</span>
+          <span class="drop-cta"><strong>Optional:</strong> CSV, TXT or XLSX</span>
+          <input type="file" id="fPoints" accept=".csv,.txt,.tsv,.xlsx,.xlsm">
+          <span class="picked" id="pPoints">Using default AIRAH + ASHRAE G36 matrices</span>
+        </label>
+      </div>
     </div>
+
+    <div class="panel">
+      <div class="panel-h"><h3><span class="idx">04</span>Site settings</h3></div>
+      <div class="panel-b">
+        <p class="meta" id="siteHelp">Read from the BMS manual as soon as you choose it. Type a value only to override
+          the manual. Annual kWh is read from the energy report when you upload one.</p>
+        <p class="meta found" id="siteFound" role="status" hidden></p>
+        <div class="fields">
+          <label class="wide">Building name <input id="fName" maxlength="200" placeholder="from the BMS manual" data-site="name"></label>
+          <label>Annual kWh <input id="fKwh" type="number" min="0" step="any" placeholder="from bills or the manual" data-site="annual_kwh"></label>
+          <label>Currency <select id="fCur">
+              <option value="A$|en-AU">A$ · Australian dollar</option>
+              <option value="£|en-GB">£ · UK pound</option>
+              <option value="₹|en-IN">₹ · Indian rupee</option>
+            </select></label>
+          <label><span>Energy rate (<span id="curRate">A$</span>/kWh)</span> <input id="fRate" type="number" min="0" step="0.001" placeholder="from the BMS manual" data-site="rate"></label>
+          <label>Floor area (m²) <input id="fArea" type="number" min="0" step="any" placeholder="from the BMS manual" data-site="area"></label>
+          <label class="wide">Service fee (%) <input id="fFee" type="number" min="0" max="100" step="0.1" value="0">
+            <small>Shown for now. Not used in the calculations yet.</small></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h"><h3><span class="idx">05</span>Analysis options</h3></div>
+      <div class="panel-b">
+        <label class="toggle-opt">
+          <input type="checkbox" id="fAiManual" checked>
+          <span>Wait for the local AI (Qwen) to read the BMS manual
+            <small>About 3–10 min. Every fact is quoted from the manual with its page.</small></span>
+        </label>
+        <label class="toggle-opt">
+          <input type="checkbox" id="fAiNarrative">
+          <span>Include AI narrative summary <small>Adds about 2–3 min with local Ollama.</small></span>
+        </label>
+      </div>
+    </div>
+
+    <button id="go" class="btn primary" type="button">Generate both reports</button>
   </section>
-</main>
+
+  <!-- status board -->
+  <div id="board" class="board">
+    <section id="idle" class="panel" aria-labelledby="idleTitle">
+      <div class="sec-h"><h2 id="idleTitle">Ready to analyse</h2><span class="chip na">Waiting for documents</span></div>
+      <div class="panel-b">
+        <p class="note">Add the energy report and the BMS manual on the left, check the site settings, then press
+          <b>Generate both reports</b>. One analysis run produces both reports.</p>
+        <div class="kpis">
+          <div class="kpi"><span class="eyebrow">Input</span><span class="v">Bills</span><span class="s">12–24 months of kWh, demand and cost</span></div>
+          <div class="kpi"><span class="eyebrow">Input</span><span class="v">Manual</span><span class="s">Control functions, plant and site facts</span></div>
+          <div class="kpi"><span class="eyebrow">Basis</span><span class="v">DA28 + G36</span><span class="s">Built-in points traceability matrices</span></div>
+        </div>
+        <div class="out-list">
+          <div class="out"><span class="out-bar"></span><div><b>Executive report</b><span class="meta">Headline savings, NABERS indicative and recommended actions for decision makers.</span></div></div>
+          <div class="out"><span class="out-bar alt"></span><div><b>Detailed gap analysis</b><span class="meta">Strategy-by-strategy point gaps, evidence from the manual and costed fixes.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="progress" class="panel" aria-labelledby="anTitle" hidden>
+      <div class="sec-h"><h2 id="anTitle">Analysing</h2><span class="chip warn">Running</span></div>
+      <div class="panel-b">
+        <p class="note">This can take a few minutes. Keep this page open.</p>
+        <ol id="steps" class="steps-list"></ol>
+        <div class="actions">
+          <button id="back" class="btn" type="button" hidden>Back to the form</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="reports" class="panel" aria-labelledby="rpTitle" hidden>
+      <div class="sec-h"><h2 id="rpTitle">Your reports</h2><span class="chip ok">Ready</span></div>
+      <div class="panel-b">
+        <p class="note">Preview either report, or download it. Both come from the same analysis run.</p>
+        <div id="enrichBar" class="enrich-bar" hidden>
+          <div class="enrich-h">
+            <span id="enrichLabel">AI findings enrichment</span>
+            <span id="enrichStat" class="meta"></span>
+          </div>
+          <div class="bar-track"><div id="enrichFill" class="bar-fill" style="width:0%"></div></div>
+          <button id="enrichUpdate" class="btn" type="button" hidden>Update both reports with the AI findings</button>
+        </div>
+        <div id="reportList" class="reports"></div>
+
+        <div id="manualFacts" class="chat-box" hidden>
+          <h3>What Qwen read from the BMS manual</h3>
+          <p class="meta" id="manualFactsNote"></p>
+          <div id="manualFactsList"></div>
+        </div>
+
+        <div id="chatBox" class="chat-box" hidden>
+          <h3>Ask about this building</h3>
+          <p class="meta">Answered in real time from your uploaded documents with citations.</p>
+          <div id="chatLog" class="chat-log"></div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatIn" type="text" placeholder="e.g. What chillers and AHU control sequences are in the manual?" autocomplete="off" minlength="3" maxlength="2000">
+            <button id="chatSend" class="btn small accent" type="submit">Ask</button>
+          </form>
+        </div>
+
+        <div class="actions">
+          <button id="again" class="btn" type="button">Start again</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</div>
 
 <dialog id="previewDlg" class="preview" aria-label="Report preview">
   <div class="preview-h">
     <span id="previewTitle"></span>
-    <button id="previewClose" class="btn small ghost" type="button">Close</button>
+    <button id="previewClose" class="btn small" type="button">Close</button>
   </div>
   <iframe id="previewFrame" title="Report preview"></iframe>
 </dialog>
@@ -147,8 +203,8 @@
   <label>API key <input id="keyIn" type="password" autocomplete="off" spellcheck="false"></label>
   <p id="keyErr" class="err" hidden></p>
   <div class="actions">
-    <button id="keyCancel" class="btn ghost" type="button">Cancel</button>
-    <button id="keyOk" class="btn primary" type="button">Connect</button>
+    <button id="keyCancel" class="btn" type="button">Cancel</button>
+    <button id="keyOk" class="btn accent" type="button">Connect</button>
   </div>
 </dialog>
 </body>

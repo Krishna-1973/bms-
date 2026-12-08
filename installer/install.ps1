@@ -425,7 +425,13 @@ function Test-Installation($Cfg) {
             else { Write-Warn 'No PDF engine: reports download as HTML.' }
         } catch { Write-Warn "Could not check the PDF engine: $($_.Exception.Message)" }
 
-        Repair-LegacyPiccadillyReports $base $headers
+        # Only seed the labelled demonstration / sample reports when explicitly requested.
+        # Never put real client buildings into a fresh customer DB by default.
+        if ($EnableDemo) {
+            Repair-LegacyPiccadillyReports $base $headers
+        } else {
+            Write-Info 'Sample report seed skipped (pass -EnableDemo to load demonstration reports).'
+        }
     } finally {
         Stop-ProcessTree $server.Id
     }
@@ -491,6 +497,7 @@ function Write-AppConfig($Existing, [hashtable]$Models, [string]$Tesseract) {
         CELERY_EAGER = 'true'
         FRONTEND_DIR = $Frontend
         CORS_ORIGINS = Get-CorsOrigins $cfg['CORS_ORIGINS'] $port
+        TRUSTED_HOSTS = 'localhost,127.0.0.1,[::1]'
         OLLAMA_BASE_URL = $OllamaUrl
         OLLAMA_MODEL = $Models.Chat
         OLLAMA_FALLBACK_MODEL = $Models.Fallback

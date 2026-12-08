@@ -39,7 +39,14 @@ from ..repositories import AnalysisRepository, BuildingRepository, EquipmentRepo
 log = logging.getLogger("bvd.findings")
 BILL_KINDS = ("electricity_bill", "gas_bill", "water_bill")
 RANK = {ev.VERIFIED: 4, ev.MAPPED_UNVERIFIED: 3, ev.INFERRED: 2, ev.MISSING: 1}
-_FIGURE = re.compile(r"(?:[$£€¥₹]\s?\d[\d,.]*\s?(?:k|m|bn)?|\d[\d,.]*\s?(?:kWh|MWh|GWh|GJ|MJ|tCO2e?|t CO2e?|kgCO2e?)\b)", re.I)
+# Reject invented money/energy figures and bare percentages / score claims (engine owns those numbers).
+_FIGURE = re.compile(
+    r"(?:[$£€¥₹]\s?\d[\d,.]*\s?(?:k|m|bn)?"
+    r"|\d[\d,.]*\s?(?:kWh|MWh|GWh|GJ|MJ|tCO2e?|t CO2e?|kgCO2e?)\b"
+    r"|\d[\d,.]*\s*%"
+    r"|(?:score|readiness|overall)\s*[:=]?\s*\d[\d.]*)",
+    re.I,
+)
 _TEXT_FIELDS = ("finding_title", "expected_condition", "actual_condition", "gap_description", "recommended_action",
                 "verification_method")
 

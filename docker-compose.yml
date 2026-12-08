@@ -19,16 +19,25 @@ x-backend-env: &backend-env
   CELERY_EAGER: "false"
   CELERY_BROKER_URL: redis://redis:6379/0
   CELERY_RESULT_BACKEND: redis://redis:6379/1
-  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
+  TRUSTED_HOSTS: ${TRUSTED_HOSTS:-localhost,127.0.0.1,[::1],backend,frontend}
+  # Required for compose: backend is reachable from the Docker network; never leave it open without a key.
+  API_KEY: ${API_KEY:?Set API_KEY in .env (min 16 characters)}
+  API_KEY_LOCAL_EXEMPT: ${API_KEY_LOCAL_EXEMPT:-false}
   MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-40}
   ENABLE_DEMO: ${ENABLE_DEMO:-false}
   AI_ENABLED: ${AI_ENABLED:-true}
+  AI_PROVIDER: ${AI_PROVIDER:-ollama}
+  GROQ_API_KEY: ${GROQ_API_KEY:-}
   OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
   OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:27b}
   OLLAMA_FALLBACK_MODEL: ${OLLAMA_FALLBACK_MODEL:-qwen3.5:9b}
   OLLAMA_EMBEDDING_MODEL: ${OLLAMA_EMBEDDING_MODEL:-bge-m3}
   OLLAMA_NUM_CTX: ${OLLAMA_NUM_CTX:-8192}
   OLLAMA_TIMEOUT_S: ${OLLAMA_TIMEOUT_S:-300}
+  OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:-30m}
+  OLLAMA_NUM_PREDICT: ${OLLAMA_NUM_PREDICT:-2048}
+  OLLAMA_EMBED_ON_CPU: ${OLLAMA_EMBED_ON_CPU:-true}
   AI_MAX_TARGETS: ${AI_MAX_TARGETS:-30}
   OCR_ENABLED: ${OCR_ENABLED:-true}
   OCR_LANGUAGE: ${OCR_LANGUAGE:-eng}
@@ -117,8 +126,9 @@ services:
         condition: service_healthy
       minio-init:
         condition: service_completed_successfully
+    # Loopback only — use nginx on :8080 for the UI. Direct API: http://127.0.0.1:8000 with X-API-Key.
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/ready', timeout=5)"]
       interval: 15s

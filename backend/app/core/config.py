@@ -33,8 +33,10 @@ class Settings(BaseSettings):
     celery_result_backend: str = "redis://localhost:6379/1"
     celery_eager: bool = True
 
-    cors_origins: str = "http://localhost:8080"
+    cors_origins: str = "http://localhost:8080,http://127.0.0.1:8080,http://localhost:8000,http://127.0.0.1:8000"
     max_upload_mb: int = Field(40, ge=1, le=500)
+    # Host header allow-list (comma-separated). Empty = localhost / 127.0.0.1 / [::1] only.
+    trusted_hosts: str = "localhost,127.0.0.1,[::1]"
 
     # shared key other applications send in X-API-Key (see core/auth.py); unset = no key required
     api_key: str | None = Field(default=None, min_length=16)
@@ -102,6 +104,11 @@ class Settings(BaseSettings):
     @property
     def cors_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    @property
+    def trusted_host_list(self) -> list[str]:
+        hosts = [h.strip() for h in self.trusted_hosts.split(",") if h.strip()]
+        return hosts or ["localhost", "127.0.0.1", "[::1]"]
 
     @property
     def cloud_chat(self) -> bool:

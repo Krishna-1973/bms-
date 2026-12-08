@@ -36,3 +36,7 @@ dist/
 
 # real project documents for tests/test_real_documents.py (client data)
 samples/
+
+# accidental nested project copy (must never be committed)
+/bmzs/
+.claude/

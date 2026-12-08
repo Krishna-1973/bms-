@@ -23,9 +23,10 @@ FrameworkQuery = Query(..., description="airah or ashrae-g36 (AIRAH / G36 also a
                          "matches them to the framework tags. A matched tag becomes Mapped, never Verified.")
 async def import_points(b: BuildingDep, db: DB, actor: ActorDep, file: UploadFile = File(...),
                         frameworks: str = Query("airah,ashrae-g36", description="Comma-separated frameworks to match")):
+    from fastapi.concurrency import run_in_threadpool
     name, data = await read_upload(file)
     fws = [framework(f.strip()) for f in frameworks.split(",") if f.strip()]
-    return document_service.import_point_list(db, b, name, data, fws, actor)
+    return await run_in_threadpool(document_service.import_point_list, db, b, name, data, fws, actor)
 
 
 @router.post("/buildings/{building_id}/points/import-defaults", status_code=201,

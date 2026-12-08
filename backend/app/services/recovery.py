@@ -34,7 +34,7 @@ def recover(db: Session) -> dict[str, int]:
 
     # AI findings: redo only the newest run of each building and framework; older interrupted ones are superseded
     stuck = list(db.scalars(select(AnalysisRun).where(AnalysisRun.status == "succeeded",
-                                                      AnalysisRun.ai_status.in_(("running", "queued")))
+                                                      AnalysisRun.ai_status.in_(("running", "queued", "pending")))
                             .order_by(AnalysisRun.created_at.desc())))
     seen: set[tuple] = set()
     redo: list[str] = []

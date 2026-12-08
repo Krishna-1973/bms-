@@ -30,15 +30,19 @@ def list_matrices(b: BuildingDep, db: DB):
 @router.post("/buildings/{building_id}/matrices/airah", response_model=UploadResult, status_code=201,
              summary="Upload a filled AIRAH DA28 points-traceability matrix (.xlsx, .xlsm, .xls)")
 async def upload_airah(b: BuildingDep, db: DB, actor: ActorDep, file: UploadFile = File(...)):
+    from fastapi.concurrency import run_in_threadpool
     name, data = await read_upload(file)
-    return _result(db, b, document_service.upload_matrix(db, b, "AIRAH", name, data, actor))
+    out = await run_in_threadpool(document_service.upload_matrix, db, b, "AIRAH", name, data, actor)
+    return _result(db, b, out)
 
 
 @router.post("/buildings/{building_id}/matrices/ashrae-g36", response_model=UploadResult, status_code=201,
              summary="Upload an ASHRAE G36 point-mapping workbook (Point_Mapping sheet, optional clause statuses)")
 async def upload_g36(b: BuildingDep, db: DB, actor: ActorDep, file: UploadFile = File(...)):
+    from fastapi.concurrency import run_in_threadpool
     name, data = await read_upload(file)
-    return _result(db, b, document_service.upload_matrix(db, b, "G36", name, data, actor))
+    out = await run_in_threadpool(document_service.upload_matrix, db, b, "G36", name, data, actor)
+    return _result(db, b, out)
 
 
 @router.post("/buildings/{building_id}/matrices/{framework_slug}/reset", response_model=MatrixUploadOut,

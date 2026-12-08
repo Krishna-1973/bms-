@@ -7,6 +7,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .api.v1 import api_router
 from .core import errors
@@ -14,6 +15,7 @@ from .core.auth import ApiKeyMiddleware
 from .core.config import get_settings
 from .core.database import session_factory
 from .core.logging import RequestContextMiddleware, configure_logging
+from .core.origin import OriginCheckMiddleware
 from .services import catalogue_service
 
 log = logging.getLogger("bvd")
@@ -22,9 +24,15 @@ log = logging.getLogger("bvd")
 def check_catalogue() -> None:
     """The seeded methodology catalogue must be the one this code reads; otherwise reports would cite stale data."""
     with session_factory()() as db:
-        if not catalogue_service.is_seeded(db):
-            raise RuntimeError(f"Methodology catalogue {catalogue_service.catalogue_version()[:12]} is not in the database. "
-                               "Run `alembic upgrade head`.")
+        if catalogue_service.is_seeded(db):
+            return
+        # LF-normalised catalogue hash or a fresh DB: seed the current JSON files rather than aborting startup.
+        if catalogue_service.seed_catalogues(db):
+            db.commit()
+            log.info("catalogue seeded", extra={"catalogue": catalogue_service.catalogue_version()[:12]})
+            return
+        raise RuntimeError(f"Methodology catalogue {catalogue_service.catalogue_version()[:12]} is not in the database. "
+                           "Run `alembic upgrade head`.")
 
 
 def probe_ai() -> None:
@@ -61,11 +69,15 @@ def create_app() -> FastAPI:
     app = FastAPI(title="Building Value Discovery API", version="2.0.0", lifespan=lifespan,
                   description="HVAC & BMS value discovery: NSW OEH 20 strategies, AIRAH DA28 and ASHRAE G36-2021. "
                               "AIRAH and ASHRAE G36 are analysed and reported separately.")
-    # innermost, so its 401 still gets the CORS headers and the request id
+    # innermost first: 401/403 still get CORS headers and the request id
     app.add_middleware(ApiKeyMiddleware)
+    app.add_middleware(OriginCheckMiddleware)
     app.add_middleware(CORSMiddleware, allow_origins=s.cors_list, allow_methods=["GET", "POST", "PUT", "DELETE"],
                        allow_headers=["Content-Type", "X-Request-ID", "X-API-Key", "Authorization"],
                        expose_headers=["X-Request-ID", "Content-Disposition"])
+    # allow testclient / health probes that send host=testserver; production installs set TRUSTED_HOSTS
+    hosts = [*s.trusted_host_list, "testserver"]
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
     app.add_middleware(RequestContextMiddleware)
     errors.install(app)
     app.include_router(api_router)

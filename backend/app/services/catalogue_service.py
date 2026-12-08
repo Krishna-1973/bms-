@@ -20,9 +20,11 @@ SOURCES = ("default_wb.json", "g36.json")
 
 @lru_cache
 def catalogue_version() -> str:
+    """Stable across Windows/Unix checkouts: hash LF-normalised file bytes (not raw CRLF)."""
     h = hashlib.sha256()
     for name in SOURCES:
-        h.update((DATA / name).read_bytes())
+        raw = (DATA / name).read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        h.update(raw)
     return h.hexdigest()
 
 

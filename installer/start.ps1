@@ -104,9 +104,9 @@ function Wait-TrayLoop {
             $script:ServerDied = Test-Path $script:ServerFile
             [System.Windows.Forms.Application]::ExitThread()
         } elseif ($script:WindowOpened) {
-            # the application window was open and has been closed: that closes the application, like a desktop program
+            # Keep the server running in the tray after the window closes so long analyses,
+            # AI reads and report renders can finish. Stop via the tray menu or Stop.bat.
             if (Test-AppWindowOpen) { $script:WindowSeen = $true }
-            elseif ($script:WindowSeen) { [System.Windows.Forms.Application]::ExitThread() }
         }
     })
     $timer.Start()
@@ -174,6 +174,7 @@ try {
     # the local origins follow the port; origins added for other applications are kept
     $env:CORS_ORIGINS = (@("http://localhost:$Port", "http://127.0.0.1:$Port") + (Split-List $cfg['CORS_ORIGINS']) |
         Select-Object -Unique) -join ','
+    $env:TRUSTED_HOSTS = if ($cfg['TRUSTED_HOSTS']) { $cfg['TRUSTED_HOSTS'] } else { 'localhost,127.0.0.1,[::1]' }
     # rewritten on every start: the PC's network address can change
     $script:NetworkUrl = if ($network) { Write-ConnectionInfo $cfg $Port } else { $null }
 

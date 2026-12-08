@@ -24,10 +24,11 @@ def get_bills(b: BuildingDep, db: DB):
                          "single CSV on an empty table is kept as typed. The same file uploaded twice is detected by "
                          "checksum and the stored copy reused.")
 async def upload_bills(utility: Utility, b: BuildingDep, db: DB, actor: ActorDep, files: list[UploadFile] = File(...)):
+    from fastapi.concurrency import run_in_threadpool
     if len(files) > MAX_BILL_FILES:
         raise ValidationFailed(f"Upload at most {MAX_BILL_FILES} bill files at a time.")
     got = [await read_upload(f) for f in files]
-    out = document_service.upload_bills(db, b, utility, got, actor)
+    out = await run_in_threadpool(document_service.upload_bills, db, b, utility, got, actor)
     d = building_service.detail(db, b)
     return UploadResult(documents=[DocumentOut.model_validate(x) for x in out.documents], duplicates=out.duplicates,
                         messages=out.messages, warnings=out.warnings, toast=out.toast, profile=d.profile, state=d.state)

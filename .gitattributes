@@ -2,3 +2,4 @@
 Dockerfile text eol=lf
 *.conf text eol=lf
 *.yml text eol=lf
+*.json text eol=lf

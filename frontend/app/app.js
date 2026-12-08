@@ -123,6 +123,13 @@
     return new ApiError((err && err.message) || `Request failed (${res.status})`, res.status, err ? err.code : 'error');
   }
 
+  let runBusy = false;
+  window.addEventListener('beforeunload', (e) => {
+    if (!runBusy) return;
+    e.preventDefault();
+    e.returnValue = '';
+  });
+
   // raw: return the response itself (for file downloads)
   async function call(path, opts = {}, retry = true) {
     const { method = 'GET', json, form, query, raw = false } = opts;
@@ -136,9 +143,15 @@
     if (form) init.body = form;
 
     let res;
-    try {
-      res = await fetch(url(path, query), init);
-    } catch (e) {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        res = await fetch(url(path, query), init);
+        break;
+      } catch (e) {
+        if (attempt < 3) await sleep(500 * (attempt + 1));
+      }
+    }
+    if (!res) {
       throw new ApiError('Cannot reach Building Value Discovery. Check that it is running on this computer.', 0, 'network');
     }
     if (res.status === 401 && retry && await askForKey()) return call(path, opts, false);
@@ -152,12 +165,23 @@
   // onTick(seconds) is called after each unfinished check, so the step can show how long it has been running.
   async function poll(check, what, limitMs, onTick) {
     const started = Date.now();
+    let netFails = 0;
     for (;;) {
-      const r = await check();
-      if (r.done) return r.value;
+      try {
+        const r = await check();
+        netFails = 0;
+        if (r.done) return r.value;
+      } catch (e) {
+        // Tolerate brief network blips during long runs; hard errors still stop the poll.
+        if (e && e.code === 'network' && netFails < 8) {
+          netFails += 1;
+        } else {
+          throw e;
+        }
+      }
       const secs = Math.round((Date.now() - started) / 1000);
       if (Date.now() - started > limitMs) {
-        throw new ApiError(`${what} is still not finished after ${Math.round(limitMs / 60000)} minutes. Check it in the full workspace.`, 0, 'timeout');
+        throw new ApiError(`${what} is still not finished after ${Math.round(limitMs / 60000)} minutes. Keep this page open and try again, or check the server log.`, 0, 'timeout');
       }
       if (onTick) onTick(secs);
       await sleep(POLL_MS);
@@ -189,6 +213,8 @@
             if (!settled) { finish(); resolve(r); }
           }
         } catch (e) {
+          // Keep waiting on brief network errors; only fail the report wait for hard API errors.
+          if (e && e.code === 'network') return;
           if (!settled) { finish(); reject(e); }
         }
       };
@@ -284,8 +310,33 @@
     if (msg) b.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
+  // The inputs rail (#form) stays on screen; the board on the right shows idle, progress or reports.
   function show(id) {
-    ['form', 'progress', 'reports'].forEach(s => { $(s).hidden = s !== id; });
+    const board = id === 'form' ? 'idle' : id;
+    ['idle', 'progress', 'reports'].forEach(s => { $(s).hidden = s !== board; });
+    $('form').inert = id === 'progress';
+    if (id !== 'form' && window.matchMedia('(max-width: 980px)').matches) {
+      $('board').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  // Theme: auto (follows the system), light or dark. Remembered in this browser.
+  const THEME_STORE = 'bvd.theme';
+  function wireTheme() {
+    const order = ['auto', 'light', 'dark'];
+    const apply = t => {
+      if (t === 'auto') delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = t;
+      $('themeBtn').textContent = `Theme: ${t}`;
+    };
+    let cur = 'auto';
+    try { const saved = localStorage.getItem(THEME_STORE); if (order.includes(saved)) cur = saved; } catch (e) { /* storage blocked */ }
+    apply(cur);
+    $('themeBtn').addEventListener('click', () => {
+      cur = order[(order.indexOf(cur) + 1) % order.length];
+      apply(cur);
+      try { localStorage.setItem(THEME_STORE, cur); } catch (e) { /* not remembered */ }
+    });
   }
 
   function setStage(n) {
@@ -391,7 +442,7 @@
       input.parentElement.append(hint);
     }
     hint.textContent = text;
-    hint.style.color = tone === 'warn' ? '#e0a63a' : '';
+    hint.style.color = tone === 'warn' ? 'var(--warn)' : '';
   }
 
   function resetSiteFromManual() {
@@ -399,7 +450,7 @@
     SITE_FIELDS.forEach(id => {
       const input = $(id);
       if (input.dataset.edited !== '1') input.value = '';
-      input.placeholder = id === 'fKwh' ? 'from the energy report or the manual' : 'from the BMS manual';
+      input.placeholder = id === 'fKwh' ? 'from bills or the manual' : 'from the BMS manual';
       setSiteHint(id, '');
     });
     $('siteFound').hidden = true;
@@ -480,6 +531,7 @@
     banner('');
     // Only what the user typed is an override. Everything else is read from the BMS manual (or the energy report) by
     // the server, so the report can say where each value came from.
+    runBusy = true;
     const name = $('fName').value.trim() || 'My Building';
     const nameOverride = edited('fName') ? name : null;
     const kwh = edited('fKwh') ? numberOf('fKwh') : null;
@@ -678,6 +730,7 @@
       banner(e.message || 'Something went wrong.');
       $('back').hidden = false;
     } finally {
+      runBusy = false;
       $('go').disabled = false;
     }
   }
@@ -944,6 +997,7 @@
   }
 
   function boot() {
+    wireTheme();
     wireCurrency();
     wireBox('fEnergy', 'pEnergy');
     wireBox('fManual', 'pManual');
